@@ -27,3 +27,10 @@
 - Changed: no code changes were needed after the smoke test.
 - Test before: the server had not been started through its HTTP routes in this step.
 - Test after: `/api/read`, `/api/diagnose`, and `/api/answer` all returned HTTP 200 for Mia, Leo, Ada, Noah, and Sam. Outcomes were `fits`, `fits`, `fits`, `nearly`, and `none`; Noah's misfits were exactly `19 + 27` and `39 + 37`. An own photo without a key returned HTTP 400 with the clear `NO_KEY` message.
+
+## Part 1, step 5: final validation
+
+- Task: verify a clean dependency install, run the full test suite, and audit the repository state.
+- Changed: no production code changes; recorded the final validation here.
+- Test before: the engine and route smoke tests were passing.
+- Test after: `npm ci && npm test` passed 21 of 21 tests with 0 failures; `npm ci` reported 0 vulnerabilities. `git diff --check` was clean, the working tree was clean, and the four commit messages contain no co-author lines. `uji/` and `design/` remain ignored and untracked.
