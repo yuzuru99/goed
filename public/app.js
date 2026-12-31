@@ -365,7 +365,7 @@ export function renderRule(diagnosis = state.diagnosis, reading = state.reading)
         ${guess?.q ? `
           <h2 id="guess-title">See if we are right</h2>
           <p>Ask ${escapeHtml(name)} to do this one on paper. Our guess is under the flap.</p>
-          <div class="guess-equation${guess.q.length > 10 ? ' long-guess' : ''}"><span>${escapeHtml(guess.q)}</span><span>=</span><div class="answer-box" id="answer-box"><span class="answer-value handwritten" id="answer-value" aria-hidden="true">${escapeHtml(guess.child)}</span><div class="flap" id="guess-flap" aria-hidden="true">Our guess is under here</div></div></div>
+          <div class="guess-equation${guess.q.length > 15 ? ' long-guess' : guess.q.length > 10 ? ' medium-guess' : ''}"><span>${escapeHtml(guess.q)}</span><span>=</span><div class="answer-box" id="answer-box"><span class="answer-value handwritten" id="answer-value" aria-hidden="true">${escapeHtml(guess.child)}</span><div class="flap" id="guess-flap" aria-hidden="true"><span>Our guess is under here</span></div></div></div>
           <label class="answer-label" for="child-answer">What did ${escapeHtml(name)} write?</label>
           <input class="child-answer handwritten" id="child-answer" autocomplete="off">
           <p class="answer-feedback" id="answer-feedback" role="status"></p>

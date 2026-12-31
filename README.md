@@ -69,7 +69,7 @@ export STEP_API_KEY="your-key-here"
 npm start
 ```
 
-Open <http://localhost:3000>. Set `PORT` to use a port other than 3000.
+Open <http://localhost:3000>. Set `PORT` to use a port other than 3000. Goed listens only on `127.0.0.1` by default; for a phone in the same network set `HOST=0.0.0.0`, but **warning: anyone on that network can use the server and spend your Step 5 credit**.
 
 ### Tests and benchmark
 

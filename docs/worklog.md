@@ -429,3 +429,11 @@ Final validation: `npm test` passed 515 of 515 tests with no failures, skips, or
 - Reason: the old overview mixed photos with pages and changed denominators per side, `photo-11` included a 1,202-second resumed gap, and local textbook timing made the committed report machine-dependent.
 - Test before: the new report, timing, and determinism regressions failed on the old denominator, wall-clock span, and textbook milliseconds; README assertions found pending page results.
 - Test after: `npm run bench` reports Step 5 25/25 perfect rule pages and 239/239 next answers, textbook 15/25 and 151/239, with 9/9 versus 7/9 correct claims. The fresh-checkout test reproduced the report twice without a key. `npm test` passed 560 of 560 tests.
+
+## Job 4: loopback by default and one-line validation questions — 2026-12-31
+
+- Task: avoid exposing the key-backed server to the network by accident and keep every validation question on one line at the requested widths.
+- Changed: added `startServer` with a `127.0.0.1` default and explicit `HOST=0.0.0.0` opt-in, documented the credit warning, and added length-based equation type and answer-box sizes. The question never wraps; the flap label wraps inside its smaller box.
+- Reason: the old default listened on every interface, and `511 - 463` wrapped at 1280 pixels and on a phone.
+- Test before: the host/layout regression failed because `DEFAULT_HOST` and `startServer` did not exist; the old CSS allowed the question to wrap.
+- Test after: the host regression confirms loopback by default and `0.0.0.0` only on request. Chromium checked `511 - 463`, `10:30 + 50`, `three hundred five`, and `1/2 + 1/3` at 1280, 1024, 768, 390, and 360 pixels: one text line each, inside the panel, no page overflow, smaller long-question type, and an unclipped flap. `npm test` passed 562 of 562 tests.

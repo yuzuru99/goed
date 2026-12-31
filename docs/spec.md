@@ -25,6 +25,7 @@ The name: a child who writes "goed" instead of "went" is not careless. The child
 ## Technical frame
 
 - Node 20 or newer. One server file with the built-in `http` module, plain JavaScript modules, plain HTML and CSS in the browser. No build step. The server's only runtime dependency is `quickjs-emscripten`; font packages supply local static assets.
+- The server listens on `127.0.0.1` by default. `HOST=0.0.0.0` deliberately exposes it to the local network for a phone; the README warns that anyone on that network can use the key-backed server.
 - Must work on Windows and on Linux. `npm install`, `npm test`, `npm start`.
 - Step 5 is called from the server only: `POST https://api.stepfun.ai/v1/chat/completions`, model `step-5`, key from the environment variable `STEP_API_KEY`. Photos go in as a base64 data URL with `detail: "high"` (the default `low` is too coarse for handwriting). Reading keeps `response_format: {"type":"json_object"}`, `reasoning_effort: "high"`, and its original 150-second limit for both the reader and copyist. Rules use the measured paper-first prompt, `reasoning_effort: "high"`, `max_tokens: 18000`, no `response_format`, and a 200-second limit. The JSON is taken from the last fenced block; without a fence, the last complete JSON object in the text is used. A cut-off reply or one without complete JSON counts as finding nothing.
 - Two questions may fail independently. One usable reply is enough; if both fail, the existing clear key, credit, busy, timeout, or server messages reach the adult. Stop aborts both upstream calls.
@@ -76,6 +77,7 @@ The five sample pages work without a key, from their recorded replies of Step 5.
 3. An adult can correct every reading. A correction starts the check again.
 4. While Step 5 works, the page says what it is doing in plain words, and it can be stopped.
 5. "Print a page" prints only the three questions, without answers.
+6. Validation questions stay on one line at 360, 390, 768, 1024, and 1280 pixels, with smaller type for longer questions.
 
 ## Done when: part 3, the comparison
 

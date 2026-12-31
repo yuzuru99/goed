@@ -12,6 +12,7 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const SAMPLES_DIR = path.join(ROOT, 'samples');
 const MAX_BODY = 25 * 1024 * 1024;
+export const DEFAULT_HOST = '127.0.0.1';
 
 function sendJson(res, status, value) {
   const body = JSON.stringify(value);
@@ -149,9 +150,14 @@ export function createServer({ apiKey = process.env.STEP_API_KEY, fetchImpl = gl
   });
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const port = Number(process.env.PORT || 3000);
-  createServer().listen(port, () => {
-    console.log(`Goed is running on http://localhost:${port}`);
+export function startServer({ port = Number(process.env.PORT || 3000), host = process.env.HOST || DEFAULT_HOST, log = true } = {}) {
+  const server = createServer();
+  server.listen(port, host, () => {
+    if (log) console.log(`Goed is running on http://localhost:${server.address().port}${host === '0.0.0.0' ? ' (network access enabled)' : ''}`);
   });
+  return server;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  startServer();
 }
