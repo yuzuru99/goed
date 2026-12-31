@@ -79,6 +79,20 @@ test('feedback includes the candidate function and its actual outputs', async ()
   assert.deepEqual(calls[1].misfits.map((item) => item.child), ['0', '0', '0', '0']);
 });
 
+test('a page of endless rules has a shared one-second budget', async () => {
+  const items = Array.from({ length: 10 }, (_, i) => ({ q: `${i} + 1`, a: `${i + 1}`, unsure: false }));
+  const started = Date.now();
+  const result = await diagnose({
+    items,
+    step5: async () => ({
+      rules: Array.from({ length: 3 }, () => ({ rule: 'Loop.', steps: [], js: 's=>{while(true){}}' })),
+      proposals: []
+    })
+  });
+  assert.equal(result.outcome, 'none');
+  assert.ok(Date.now() - started < 1500, `page took ${Date.now() - started}ms`);
+});
+
 test('two fitting rules are separated by the guess and the answer drops one', async () => {
   const add = 's=>{let p=s.split(" + ");return String(Number(p[0])+Number(p[1]));}';
   const multiply = 's=>{let p=s.split(" + ");return String(Number(p[0])*Number(p[1]));}';

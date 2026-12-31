@@ -66,3 +66,9 @@
 - Test before: the new arithmetic test was refused on a page with answers `2, 1, 10, 0, 5, 7` because `% 10`, `p[0]`, and `p[1]` were counted as remembered answers.
 - Changed: ignore bracketed index expressions and numbers used directly after `%` when scanning for numeric answer literals; quoted answer lists are still refused.
 - Test after: `npm test` passed 26 of 26 tests.
+
+### 6. Shared page timeout
+
+- Test before: the new 10-item, 3-rule, 4-round endless-loop test took 24,186 ms and failed the 1.5-second limit.
+- Changed: give the whole diagnosis one one-second sandbox budget, share it with question checking, cap each QuickJS call by the remaining budget, and yield between items so other requests can run.
+- Test after: `npm test` passed 27 of 27 tests; the endless page completed in about 1,001 ms.
