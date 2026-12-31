@@ -245,3 +245,11 @@
 - Reason: the previous README stopped at the missing comparison and did not explain the product, evidence, licenses, or operating boundaries.
 - Test before: all five new README regressions failed against the old file.
 - Test after: README regressions passed 5 of 5; the screenshot and both license files exist, and the comparison numbers remain explicitly pending the user’s live run.
+
+## Part 3, step 4: blind textbook mistake list
+
+- Task: add a fixed, model-free opponent for the public comparison across all thirteen homework subjects.
+- Changed: added `bench/textbook.js` with 162 sourced mistake functions and `test/textbook.test.js` with two hand-worked examples per function, thirty-item no-throw and separation sets per subject, and QuickJS self-containment checks.
+- Reason: the comparison needs a broad, reproducible baseline rather than a short list of guesses.
+- Blindness: a first list was thrown away because it had been written with the answer key in view; this one was written blind.
+- Result: `npm test` passed 251 of 251 tests; `git diff --check` was clean.
