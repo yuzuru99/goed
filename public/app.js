@@ -6,6 +6,7 @@ import { misfitContext } from './misfits.js';
 import { noRuleAdvice, whyExplanation } from './explanations.js';
 import { preparePhoto } from './photo.js';
 import { sampleMisfitPhoto } from './misfit-photo.js';
+import { diagnosisProgress } from './progress.js';
 
 const main = document.querySelector('#main');
 const live = document.querySelector('#live');
@@ -49,9 +50,9 @@ function renderStart() {
     </section>`;
 }
 
-function renderLoading(message) {
+function renderLoading(message, detail = 'This can take a little while. You can stop and return to the start.') {
   document.title = 'Checking the page — Goed';
-  main.innerHTML = `<section class="loading-panel" aria-labelledby="loading-title"><div class="spinner" aria-hidden="true"></div><h1 id="loading-title">${escapeHtml(message)}</h1><p>This can take a little while. You can stop and return to the start.</p><button class="button button-light" data-action="cancel" type="button">Stop checking</button></section>`;
+  main.innerHTML = `<section class="loading-panel" aria-labelledby="loading-title"><div class="spinner" aria-hidden="true"></div><h1 id="loading-title">${escapeHtml(message)}</h1><p>${escapeHtml(detail)}</p><button class="button button-light" data-action="cancel" type="button">Stop checking</button></section>`;
   say(message);
 }
 
@@ -236,7 +237,8 @@ async function startDiagnosis() {
   const controller = new AbortController();
   state.controller = controller;
   state.busy = true;
-  renderLoading(`Checking ${childPossessive(state.reading.name)} answers and testing possible rules`);
+  const progress = diagnosisProgress(state.reading.name);
+  renderLoading(progress.title, progress.detail);
   try {
     const body = state.sample ? { sample: state.sample, items: state.reading.items } : { items: state.reading.items, image: state.image, subject: state.reading.subject };
     await runRequest((signal) => api('/api/diagnose', body, signal), {

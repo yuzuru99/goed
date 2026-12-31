@@ -290,3 +290,11 @@ The two single replies that failed: one said that everything is right about a pa
 - Reason: the measured pair solved every practice page with a rule, while a single reply could falsely claim all-correct or give up.
 - Test before: five of seven new race tests failed: no cancellation signal, one failure aborted the page, a wrong page was called right, nearly selection ran four rounds, and empty replies caused only one question. Older loop tests also failed against the new two-round contract.
 - Test after: focused diagnosis, race, sample, reasoning, and question tests passed 28 of 28; `npm test` passed 263 of 263. All five recorded samples still produce `fits`, `fits`, `fits`, `nearly`, `none`.
+
+## Measured engine, step 3: stopping and honest progress
+
+- Task: make Stop cancel both upstream questions, including at Step 5, and explain the wait honestly on screen.
+- Changed: `server.js` owns an AbortController for each API request and passes its signal to reading and rules calls; `public/progress.js` supplies plain-language diagnosis progress; `public/app.js` shows it. The copy names two independent questions, about half a minute for most pages, and two minutes or more for hard ones.
+- Reason: browser cancellation alone did not abort the server's two upstream requests, and “a little while” understated the measured wait.
+- Test before: the progress module did not exist, and the HTTP cancellation regression showed neither Step 5 signal aborted (its first run also timed out while the server kept the unanswered request).
+- Test after: progress and HTTP cancellation tests passed 2 of 2; both upstream signals were aborted after Stop. `npm test` passed 265 of 265.

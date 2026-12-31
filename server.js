@@ -87,6 +87,10 @@ export function createServer({ apiKey = process.env.STEP_API_KEY, fetchImpl = gl
     if (req.method === 'GET') return serveStatic(req, res, url.pathname);
     if (req.method !== 'POST' || !url.pathname.startsWith('/api/')) return error(res, 404, 'NOT_FOUND', 'That route could not be found.');
 
+    const controller = new AbortController();
+    const abort = () => controller.abort();
+    req.once('aborted', abort);
+    res.once('close', abort);
     try {
       const body = await readJson(req);
       if (url.pathname === '/api/read') {
@@ -98,7 +102,7 @@ export function createServer({ apiKey = process.env.STEP_API_KEY, fetchImpl = gl
         if (typeof body.image !== 'string' || !body.image.startsWith('data:image/')) {
           return error(res, 400, 'IMAGE', 'Choose a photo to read.');
         }
-        const reply = await callStep5(readPrompt(body.image), { apiKey, fetchImpl });
+        const reply = await callStep5(readPrompt(body.image), { apiKey, fetchImpl, signal: controller.signal });
         return sendJson(res, 200, reply);
       }
 
@@ -111,7 +115,7 @@ export function createServer({ apiKey = process.env.STEP_API_KEY, fetchImpl = gl
           step5 = recordedStep5(sample);
         } else {
           if (!apiKey) return error(res, 400, 'NO_KEY', 'Add STEP_API_KEY to check your own pages. Saved sample pages still work.');
-          step5 = async (request) => callStep5(rulesPrompt({ ...request, subject: body.subject, image: body.image }), { apiKey, fetchImpl });
+          step5 = async (request) => callStep5(rulesPrompt({ ...request, subject: body.subject, image: body.image }), { apiKey, fetchImpl, signal: controller.signal });
         }
         if (!Array.isArray(items)) return error(res, 400, 'ITEMS', 'Send the readings that need checking.');
         const result = await diagnose({ items, step5 });
@@ -127,8 +131,12 @@ export function createServer({ apiKey = process.env.STEP_API_KEY, fetchImpl = gl
 
       return error(res, 404, 'NOT_FOUND', 'That route could not be found.');
     } catch (caught) {
+      if (controller.signal.aborted) return;
       if (caught.code) return error(res, caught.status || 400, caught.code, caught.message);
       return error(res, 500, 'SERVER', 'Something went wrong. Please try again.');
+    } finally {
+      req.removeListener('aborted', abort);
+      res.removeListener('close', abort);
     }
   });
 }
