@@ -72,11 +72,11 @@ test('the README reports the real page and second photo numbers', () => {
   assert.match(readme, /9\/9 \| 7\/9/);
   assert.match(readme, /32\.98 s/);
   assert.doesNotMatch(readme, /pending/i);
-  assert.match(readme, /Photo answers read exactly \| 83\/95 \| Perfect reading/);
+  assert.match(readme, /Photo answers read exactly \| 83\/95 \| Cannot read photos/);
   assert.match(readme, /Misread photo answers marked for the adult \| 5\/13/);
-  assert.match(readme, /Next wrong answers from photos, nobody looking \| 80\/100 \| 100\/100/);
-  assert.match(readme, /Next wrong answers from photos, adult settled marked answers \| 90\/100 \| 100\/100/);
-  assert.match(readme, /The textbook list cannot read a photo; it was given the perfect reading\./);
+  assert.match(readme, /Next wrong answers from photos, nobody looking \| 80\/100 \| Cannot read photos/);
+  assert.match(readme, /Next wrong answers from photos, adult settled marked answers \| 90\/100 \| Cannot read photos/);
+  assert.match(readme, /The textbook list cannot read a photo\.[^\n]*without a single reading mistake, it predicted 100 of 100/);
   assert.match(readme, /digits written back to front/i);
   assert.match(readme, /first set[^\n]*before the second reading was added[^\n]*bench\/first-photos\/[^\n]*74 of 100/);
   assert.ok((readme.match(/digits written back to front/gi) || []).length >= 2);

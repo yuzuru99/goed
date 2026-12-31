@@ -30,12 +30,12 @@ The sealed benchmark gives Step 5 and a fixed list of 363 known mistakes, from r
 | Pages without a rule or all right, called correctly | 9/9 | 7/9 |
 | Median time per page | 32.98 s | Not reported |
 | Average price per page | $0.0335 | $0 (local) |
-| Photo answers read exactly | 83/95 | Perfect reading |
+| Photo answers read exactly | 83/95 | Cannot read photos |
 | Misread photo answers marked for the adult | 5/13 | — |
-| Next wrong answers from photos, nobody looking | 80/100 | 100/100 |
-| Next wrong answers from photos, adult settled marked answers | 90/100 | 100/100 |
+| Next wrong answers from photos, nobody looking | 80/100 | Cannot read photos |
+| Next wrong answers from photos, adult settled marked answers | 90/100 | Cannot read photos |
 
-The textbook list cannot read a photo; it was given the perfect reading. The weak spot is digits written back to front, where both readings can make the same mistake and no disagreement is marked.
+The textbook list cannot read a photo. When we typed the answers in for it without a single reading mistake, it predicted 100 of 100: all ten photos show mistakes that are on the list, so they test the reading, not the rules. The weak spot is digits written back to front, where both readings can make the same mistake and no disagreement is marked.
 
 On the practice pages, JSON mode without thinking predicted 91 of 226 next wrong answers; working on paper first predicted 224 of 226. The photo tests also changed the app: the reader quietly calculated right answers instead of copying wrong ones, so Goed now compares it with a mark-by-mark copyist and asks an adult to settle disagreements.
 
