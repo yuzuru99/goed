@@ -1,0 +1,1330 @@
+{
+ "page-01": {
+  "kind": "common mistake",
+  "rule": "Puts an s behind every word.",
+  "next": [
+   {
+    "q": "bench",
+    "child": "benchs",
+    "right": "benches"
+   },
+   {
+    "q": "city",
+    "child": "citys",
+    "right": "cities"
+   },
+   {
+    "q": "fox",
+    "child": "foxs",
+    "right": "foxes"
+   },
+   {
+    "q": "box",
+    "child": "boxs",
+    "right": "boxes"
+   },
+   {
+    "q": "tooth",
+    "child": "tooths",
+    "right": "teeth"
+   },
+   {
+    "q": "party",
+    "child": "partys",
+    "right": "parties"
+   },
+   {
+    "q": "bus",
+    "child": "buss",
+    "right": "buses"
+   },
+   {
+    "q": "watch",
+    "child": "watchs",
+    "right": "watches"
+   },
+   {
+    "q": "class",
+    "child": "classs",
+    "right": "classes"
+   },
+   {
+    "q": "foot",
+    "child": "foots",
+    "right": "feet"
+   }
+  ]
+ },
+ "page-02": {
+  "kind": "common mistake",
+  "rule": "In every column the smaller digit is taken from the bigger one, whichever is on top.",
+  "next": [
+   {
+    "q": "705 - 626",
+    "child": "121",
+    "right": "79"
+   },
+   {
+    "q": "332 - 24",
+    "child": "312",
+    "right": "308"
+   },
+   {
+    "q": "328 - 46",
+    "child": "322",
+    "right": "282"
+   },
+   {
+    "q": "952 - 74",
+    "child": "922",
+    "right": "878"
+   },
+   {
+    "q": "650 - 21",
+    "child": "631",
+    "right": "629"
+   },
+   {
+    "q": "503 - 304",
+    "child": "201",
+    "right": "199"
+   },
+   {
+    "q": "784 - 58",
+    "child": "734",
+    "right": "726"
+   },
+   {
+    "q": "730 - 346",
+    "child": "416",
+    "right": "384"
+   },
+   {
+    "q": "737 - 475",
+    "child": "342",
+    "right": "262"
+   },
+   {
+    "q": "455 - 46",
+    "child": "411",
+    "right": "409"
+   }
+  ]
+ },
+ "page-03": {
+  "kind": "common mistake",
+  "rule": "Adds the carried digit to the tens before multiplying them.",
+  "next": [
+   {
+    "q": "79 x 6",
+    "child": "724",
+    "right": "474"
+   },
+   {
+    "q": "55 x 7",
+    "child": "565",
+    "right": "385"
+   },
+   {
+    "q": "84 x 8",
+    "child": "882",
+    "right": "672"
+   },
+   {
+    "q": "28 x 4",
+    "child": "202",
+    "right": "112"
+   },
+   {
+    "q": "49 x 3",
+    "child": "187",
+    "right": "147"
+   },
+   {
+    "q": "25 x 9",
+    "child": "545",
+    "right": "225"
+   },
+   {
+    "q": "19 x 8",
+    "child": "642",
+    "right": "152"
+   },
+   {
+    "q": "14 x 9",
+    "child": "366",
+    "right": "126"
+   },
+   {
+    "q": "33 x 9",
+    "child": "457",
+    "right": "297"
+   },
+   {
+    "q": "24 x 8",
+    "child": "402",
+    "right": "192"
+   }
+  ]
+ },
+ "page-04": {
+  "kind": "no single rule",
+  "rule": null,
+  "next": []
+ },
+ "page-05": {
+  "kind": "common mistake",
+  "rule": "Borrows ten when it is needed, but forgets that the next digit is now one less.",
+  "next": [
+   {
+    "q": "807 - 83",
+    "child": "824",
+    "right": "724"
+   },
+   {
+    "q": "721 - 75",
+    "child": "756",
+    "right": "646"
+   },
+   {
+    "q": "862 - 47",
+    "child": "825",
+    "right": "815"
+   },
+   {
+    "q": "311 - 35",
+    "child": "386",
+    "right": "276"
+   },
+   {
+    "q": "608 - 491",
+    "child": "217",
+    "right": "117"
+   },
+   {
+    "q": "443 - 373",
+    "child": "170",
+    "right": "70"
+   },
+   {
+    "q": "204 - 99",
+    "child": "215",
+    "right": "105"
+   },
+   {
+    "q": "531 - 53",
+    "child": "588",
+    "right": "478"
+   },
+   {
+    "q": "750 - 89",
+    "child": "771",
+    "right": "661"
+   },
+   {
+    "q": "617 - 293",
+    "child": "424",
+    "right": "324"
+   }
+  ]
+ },
+ "page-06": {
+  "kind": "common mistake",
+  "rule": "Goes by the first letter, not by the first sound.",
+  "next": [
+   {
+    "q": "one-way street",
+    "child": "an",
+    "right": "a"
+   },
+   {
+    "q": "useful tool",
+    "child": "an",
+    "right": "a"
+   },
+   {
+    "q": "uniform",
+    "child": "an",
+    "right": "a"
+   },
+   {
+    "q": "unicorn",
+    "child": "an",
+    "right": "a"
+   },
+   {
+    "q": "European",
+    "child": "an",
+    "right": "a"
+   },
+   {
+    "q": "X-ray",
+    "child": "a",
+    "right": "an"
+   }
+  ]
+ },
+ "page-07": {
+  "kind": "common mistake",
+  "rule": "Writes the whole sum of every column next to each other.",
+  "next": [
+   {
+    "q": "47 + 38",
+    "child": "715",
+    "right": "85"
+   },
+   {
+    "q": "38 + 58",
+    "child": "816",
+    "right": "96"
+   },
+   {
+    "q": "99 + 24",
+    "child": "1113",
+    "right": "123"
+   },
+   {
+    "q": "88 + 64",
+    "child": "1412",
+    "right": "152"
+   },
+   {
+    "q": "31 + 79",
+    "child": "1010",
+    "right": "110"
+   },
+   {
+    "q": "39 + 84",
+    "child": "1113",
+    "right": "123"
+   },
+   {
+    "q": "57 + 88",
+    "child": "1315",
+    "right": "145"
+   },
+   {
+    "q": "17 + 17",
+    "child": "214",
+    "right": "34"
+   },
+   {
+    "q": "76 + 84",
+    "child": "1510",
+    "right": "160"
+   },
+   {
+    "q": "38 + 97",
+    "child": "1215",
+    "right": "135"
+   }
+  ]
+ },
+ "page-08": {
+  "kind": "unusual mistake",
+  "rule": "Rounds to the nearest ten first, and then that to the nearest hundred.",
+  "next": [
+   {
+    "q": "345",
+    "child": "400",
+    "right": "300"
+   },
+   {
+    "q": "645",
+    "child": "700",
+    "right": "600"
+   },
+   {
+    "q": "146",
+    "child": "200",
+    "right": "100"
+   },
+   {
+    "q": "846",
+    "child": "900",
+    "right": "800"
+   },
+   {
+    "q": "549",
+    "child": "600",
+    "right": "500"
+   },
+   {
+    "q": "147",
+    "child": "200",
+    "right": "100"
+   },
+   {
+    "q": "746",
+    "child": "800",
+    "right": "700"
+   },
+   {
+    "q": "246",
+    "child": "300",
+    "right": "200"
+   },
+   {
+    "q": "749",
+    "child": "800",
+    "right": "700"
+   },
+   {
+    "q": "547",
+    "child": "600",
+    "right": "500"
+   }
+  ]
+ },
+ "page-09": {
+  "kind": "common mistake",
+  "rule": "Puts ed behind every verb, and only d after an e.",
+  "next": [
+   {
+    "q": "run",
+    "child": "runed",
+    "right": "ran"
+   },
+   {
+    "q": "study",
+    "child": "studyed",
+    "right": "studied"
+   },
+   {
+    "q": "cry",
+    "child": "cryed",
+    "right": "cried"
+   },
+   {
+    "q": "plan",
+    "child": "planed",
+    "right": "planned"
+   },
+   {
+    "q": "sit",
+    "child": "sited",
+    "right": "sat"
+   },
+   {
+    "q": "stop",
+    "child": "stoped",
+    "right": "stopped"
+   },
+   {
+    "q": "drop",
+    "child": "droped",
+    "right": "dropped"
+   },
+   {
+    "q": "see",
+    "child": "seed",
+    "right": "saw"
+   },
+   {
+    "q": "try",
+    "child": "tryed",
+    "right": "tried"
+   },
+   {
+    "q": "make",
+    "child": "maked",
+    "right": "made"
+   }
+  ]
+ },
+ "page-10": {
+  "kind": "common mistake",
+  "rule": "Adds every column and forgets the ones that should be carried.",
+  "next": [
+   {
+    "q": "257 + 619",
+    "child": "866",
+    "right": "876"
+   },
+   {
+    "q": "172 + 431",
+    "child": "503",
+    "right": "603"
+   },
+   {
+    "q": "864 + 509",
+    "child": "1363",
+    "right": "1373"
+   },
+   {
+    "q": "737 + 414",
+    "child": "1141",
+    "right": "1151"
+   },
+   {
+    "q": "272 + 285",
+    "child": "457",
+    "right": "557"
+   },
+   {
+    "q": "567 + 739",
+    "child": "1296",
+    "right": "1306"
+   },
+   {
+    "q": "379 + 795",
+    "child": "1064",
+    "right": "1174"
+   },
+   {
+    "q": "561 + 646",
+    "child": "1107",
+    "right": "1207"
+   },
+   {
+    "q": "739 + 824",
+    "child": "1553",
+    "right": "1563"
+   },
+   {
+    "q": "279 + 881",
+    "child": "1050",
+    "right": "1160"
+   }
+  ]
+ },
+ "page-11": {
+  "kind": "common mistake",
+  "rule": "Multiplies tens and ones and forgets the carried digit.",
+  "next": [
+   {
+    "q": "89 x 9",
+    "child": "721",
+    "right": "801"
+   },
+   {
+    "q": "69 x 7",
+    "child": "423",
+    "right": "483"
+   },
+   {
+    "q": "47 x 9",
+    "child": "363",
+    "right": "423"
+   },
+   {
+    "q": "89 x 7",
+    "child": "563",
+    "right": "623"
+   },
+   {
+    "q": "22 x 9",
+    "child": "188",
+    "right": "198"
+   },
+   {
+    "q": "68 x 4",
+    "child": "242",
+    "right": "272"
+   },
+   {
+    "q": "37 x 3",
+    "child": "91",
+    "right": "111"
+   },
+   {
+    "q": "88 x 6",
+    "child": "488",
+    "right": "528"
+   },
+   {
+    "q": "55 x 9",
+    "child": "455",
+    "right": "495"
+   },
+   {
+    "q": "27 x 4",
+    "child": "88",
+    "right": "108"
+   }
+  ]
+ },
+ "page-12": {
+  "kind": "no single rule",
+  "rule": null,
+  "next": []
+ },
+ "page-13": {
+  "kind": "common mistake",
+  "rule": "When the top digit is 0, writes 0.",
+  "next": [
+   {
+    "q": "430 - 399",
+    "child": "40",
+    "right": "31"
+   },
+   {
+    "q": "370 - 86",
+    "child": "290",
+    "right": "284"
+   },
+   {
+    "q": "930 - 799",
+    "child": "140",
+    "right": "131"
+   },
+   {
+    "q": "680 - 125",
+    "child": "560",
+    "right": "555"
+   },
+   {
+    "q": "306 - 23",
+    "child": "303",
+    "right": "283"
+   },
+   {
+    "q": "740 - 52",
+    "child": "690",
+    "right": "688"
+   },
+   {
+    "q": "950 - 331",
+    "child": "620",
+    "right": "619"
+   },
+   {
+    "q": "890 - 21",
+    "child": "870",
+    "right": "869"
+   },
+   {
+    "q": "710 - 44",
+    "child": "670",
+    "right": "666"
+   },
+   {
+    "q": "308 - 78",
+    "child": "300",
+    "right": "230"
+   }
+  ]
+ },
+ "page-14": {
+  "kind": "common mistake",
+  "rule": "Adds what is before and what is behind the point as two separate whole numbers.",
+  "next": [
+   {
+    "q": "8.62 + 1.5",
+    "child": "9.67",
+    "right": "10.12"
+   },
+   {
+    "q": "5.3 + 4.52",
+    "child": "9.55",
+    "right": "9.82"
+   },
+   {
+    "q": "8.6 + 5.11",
+    "child": "13.17",
+    "right": "13.71"
+   },
+   {
+    "q": "8.4 + 8.35",
+    "child": "16.39",
+    "right": "16.75"
+   },
+   {
+    "q": "2.9 + 3.8",
+    "child": "5.17",
+    "right": "6.7"
+   },
+   {
+    "q": "9.9 + 6.7",
+    "child": "15.16",
+    "right": "16.6"
+   },
+   {
+    "q": "6.77 + 2.37",
+    "child": "8.114",
+    "right": "9.14"
+   },
+   {
+    "q": "2.8 + 5.4",
+    "child": "7.12",
+    "right": "8.2"
+   },
+   {
+    "q": "8.9 + 8.7",
+    "child": "16.16",
+    "right": "17.6"
+   },
+   {
+    "q": "1.2 + 7.55",
+    "child": "8.57",
+    "right": "8.75"
+   }
+  ]
+ },
+ "page-15": {
+  "kind": "unusual mistake",
+  "rule": "Borrowing adds nine instead of ten.",
+  "next": [
+   {
+    "q": "556 - 382",
+    "child": "164",
+    "right": "174"
+   },
+   {
+    "q": "662 - 370",
+    "child": "282",
+    "right": "292"
+   },
+   {
+    "q": "681 - 64",
+    "child": "616",
+    "right": "617"
+   },
+   {
+    "q": "535 - 77",
+    "child": "447",
+    "right": "458"
+   },
+   {
+    "q": "751 - 119",
+    "child": "631",
+    "right": "632"
+   },
+   {
+    "q": "592 - 583",
+    "child": "8",
+    "right": "9"
+   },
+   {
+    "q": "283 - 37",
+    "child": "245",
+    "right": "246"
+   },
+   {
+    "q": "810 - 533",
+    "child": "266",
+    "right": "277"
+   },
+   {
+    "q": "908 - 555",
+    "child": "343",
+    "right": "353"
+   },
+   {
+    "q": "633 - 56",
+    "child": "566",
+    "right": "577"
+   }
+  ]
+ },
+ "page-16": {
+  "kind": "common mistake",
+  "rule": "Adds the minutes as in a plain sum and lets them go past 60.",
+  "next": [
+   {
+    "q": "9:15 + 45",
+    "child": "9:60",
+    "right": "10:00"
+   },
+   {
+    "q": "12:35 + 30",
+    "child": "12:65",
+    "right": "1:05"
+   },
+   {
+    "q": "6:55 + 40",
+    "child": "6:95",
+    "right": "7:35"
+   },
+   {
+    "q": "12:35 + 40",
+    "child": "12:75",
+    "right": "1:15"
+   },
+   {
+    "q": "10:40 + 40",
+    "child": "10:80",
+    "right": "11:20"
+   },
+   {
+    "q": "6:25 + 45",
+    "child": "6:70",
+    "right": "7:10"
+   },
+   {
+    "q": "9:45 + 30",
+    "child": "9:75",
+    "right": "10:15"
+   },
+   {
+    "q": "3:15 + 55",
+    "child": "3:70",
+    "right": "4:10"
+   },
+   {
+    "q": "6:30 + 30",
+    "child": "6:60",
+    "right": "7:00"
+   },
+   {
+    "q": "12:45 + 45",
+    "child": "12:90",
+    "right": "1:30"
+   }
+  ]
+ },
+ "page-17": {
+  "kind": "no single rule",
+  "rule": null,
+  "next": []
+ },
+ "page-18": {
+  "kind": "unusual mistake",
+  "rule": "Turns the digits round in the ones only; borrows correctly in the other columns.",
+  "next": [
+   {
+    "q": "811 - 55",
+    "child": "764",
+    "right": "756"
+   },
+   {
+    "q": "560 - 388",
+    "child": "188",
+    "right": "172"
+   },
+   {
+    "q": "430 - 57",
+    "child": "387",
+    "right": "373"
+   },
+   {
+    "q": "748 - 529",
+    "child": "221",
+    "right": "219"
+   },
+   {
+    "q": "828 - 749",
+    "child": "81",
+    "right": "79"
+   },
+   {
+    "q": "243 - 167",
+    "child": "84",
+    "right": "76"
+   },
+   {
+    "q": "370 - 217",
+    "child": "167",
+    "right": "153"
+   },
+   {
+    "q": "901 - 546",
+    "child": "365",
+    "right": "355"
+   },
+   {
+    "q": "860 - 418",
+    "child": "458",
+    "right": "442"
+   },
+   {
+    "q": "432 - 299",
+    "child": "147",
+    "right": "133"
+   }
+  ]
+ },
+ "page-19": {
+  "kind": "common mistake",
+  "rule": "When the top digit is 0, writes the bottom digit.",
+  "next": [
+   {
+    "q": "905 - 634",
+    "child": "331",
+    "right": "271"
+   },
+   {
+    "q": "403 - 312",
+    "child": "111",
+    "right": "91"
+   },
+   {
+    "q": "930 - 423",
+    "child": "513",
+    "right": "507"
+   },
+   {
+    "q": "830 - 522",
+    "child": "312",
+    "right": "308"
+   },
+   {
+    "q": "650 - 92",
+    "child": "562",
+    "right": "558"
+   },
+   {
+    "q": "805 - 111",
+    "child": "714",
+    "right": "694"
+   },
+   {
+    "q": "212 - 36",
+    "child": "236",
+    "right": "176"
+   },
+   {
+    "q": "440 - 47",
+    "child": "407",
+    "right": "393"
+   },
+   {
+    "q": "770 - 732",
+    "child": "42",
+    "right": "38"
+   },
+   {
+    "q": "240 - 24",
+    "child": "224",
+    "right": "216"
+   }
+  ]
+ },
+ "page-20": {
+  "kind": "common mistake",
+  "rule": "When borrowing across a 0, skips the 0 and leaves it as it is.",
+  "next": [
+   {
+    "q": "800 - 291",
+    "child": "419",
+    "right": "509"
+   },
+   {
+    "q": "402 - 27",
+    "child": "285",
+    "right": "375"
+   },
+   {
+    "q": "900 - 506",
+    "child": "304",
+    "right": "394"
+   },
+   {
+    "q": "800 - 83",
+    "child": "627",
+    "right": "717"
+   },
+   {
+    "q": "402 - 137",
+    "child": "175",
+    "right": "265"
+   },
+   {
+    "q": "300 - 28",
+    "child": "182",
+    "right": "272"
+   },
+   {
+    "q": "503 - 78",
+    "child": "335",
+    "right": "425"
+   },
+   {
+    "q": "501 - 147",
+    "child": "264",
+    "right": "354"
+   },
+   {
+    "q": "507 - 78",
+    "child": "339",
+    "right": "429"
+   },
+   {
+    "q": "401 - 133",
+    "child": "178",
+    "right": "268"
+   }
+  ]
+ },
+ "page-21": {
+  "kind": "common mistake",
+  "rule": "Works from left to right, also when there is a times sign later on.",
+  "next": [
+   {
+    "q": "9 + 5 x 9",
+    "child": "126",
+    "right": "54"
+   },
+   {
+    "q": "6 + 6 x 9",
+    "child": "108",
+    "right": "60"
+   },
+   {
+    "q": "8 + 2 x 7",
+    "child": "70",
+    "right": "22"
+   },
+   {
+    "q": "6 - 3 x 2",
+    "child": "6",
+    "right": "0"
+   },
+   {
+    "q": "5 + 2 x 6",
+    "child": "42",
+    "right": "17"
+   },
+   {
+    "q": "9 + 7 x 9",
+    "child": "144",
+    "right": "72"
+   },
+   {
+    "q": "5 + 8 x 6",
+    "child": "78",
+    "right": "53"
+   },
+   {
+    "q": "9 + 3 x 7",
+    "child": "84",
+    "right": "30"
+   },
+   {
+    "q": "3 + 6 x 6",
+    "child": "54",
+    "right": "39"
+   },
+   {
+    "q": "7 + 8 x 3",
+    "child": "45",
+    "right": "31"
+   }
+  ]
+ },
+ "page-22": {
+  "kind": "unusual mistake",
+  "rule": "Borrowing takes two from the next digit instead of one.",
+  "next": [
+   {
+    "q": "640 - 360",
+    "child": "180",
+    "right": "280"
+   },
+   {
+    "q": "446 - 284",
+    "child": "62",
+    "right": "162"
+   },
+   {
+    "q": "214 - 56",
+    "child": "58",
+    "right": "158"
+   },
+   {
+    "q": "802 - 133",
+    "child": "579",
+    "right": "669"
+   },
+   {
+    "q": "833 - 27",
+    "child": "696",
+    "right": "806"
+   },
+   {
+    "q": "813 - 81",
+    "child": "632",
+    "right": "732"
+   },
+   {
+    "q": "313 - 183",
+    "child": "30",
+    "right": "130"
+   },
+   {
+    "q": "650 - 45",
+    "child": "495",
+    "right": "605"
+   },
+   {
+    "q": "400 - 162",
+    "child": "148",
+    "right": "238"
+   },
+   {
+    "q": "450 - 221",
+    "child": "219",
+    "right": "229"
+   }
+  ]
+ },
+ "page-23": {
+  "kind": "common mistake",
+  "rule": "When borrowing from a 0, makes it a 9 and does not go on to the next digit.",
+  "next": [
+   {
+    "q": "505 - 478",
+    "child": "127",
+    "right": "27"
+   },
+   {
+    "q": "201 - 172",
+    "child": "129",
+    "right": "29"
+   },
+   {
+    "q": "304 - 297",
+    "child": "107",
+    "right": "7"
+   },
+   {
+    "q": "602 - 448",
+    "child": "254",
+    "right": "154"
+   },
+   {
+    "q": "603 - 118",
+    "child": "585",
+    "right": "485"
+   },
+   {
+    "q": "601 - 307",
+    "child": "394",
+    "right": "294"
+   },
+   {
+    "q": "505 - 296",
+    "child": "309",
+    "right": "209"
+   },
+   {
+    "q": "600 - 183",
+    "child": "517",
+    "right": "417"
+   },
+   {
+    "q": "505 - 269",
+    "child": "336",
+    "right": "236"
+   },
+   {
+    "q": "503 - 406",
+    "child": "197",
+    "right": "97"
+   }
+  ]
+ },
+ "page-24": {
+  "kind": "common mistake",
+  "rule": "Takes the decimal with more digits for the larger one.",
+  "next": [
+   {
+    "q": "0.285 or 0.60",
+    "child": "0.285",
+    "right": "0.60"
+   },
+   {
+    "q": "0.312 or 0.8",
+    "child": "0.312",
+    "right": "0.8"
+   },
+   {
+    "q": "0.9 or 0.491",
+    "child": "0.491",
+    "right": "0.9"
+   },
+   {
+    "q": "0.40 or 0.7",
+    "child": "0.40",
+    "right": "0.7"
+   },
+   {
+    "q": "0.88 or 0.191",
+    "child": "0.191",
+    "right": "0.88"
+   },
+   {
+    "q": "0.77 or 0.8",
+    "child": "0.77",
+    "right": "0.8"
+   },
+   {
+    "q": "0.8 or 0.47",
+    "child": "0.47",
+    "right": "0.8"
+   },
+   {
+    "q": "0.8 or 0.379",
+    "child": "0.379",
+    "right": "0.8"
+   },
+   {
+    "q": "0.206 or 0.5",
+    "child": "0.206",
+    "right": "0.5"
+   },
+   {
+    "q": "0.9 or 0.88",
+    "child": "0.88",
+    "right": "0.9"
+   }
+  ]
+ },
+ "page-25": {
+  "kind": "unusual mistake",
+  "rule": "When the top digit is smaller, writes 0 and goes on.",
+  "next": [
+   {
+    "q": "630 - 565",
+    "child": "100",
+    "right": "65"
+   },
+   {
+    "q": "790 - 33",
+    "child": "760",
+    "right": "757"
+   },
+   {
+    "q": "400 - 21",
+    "child": "400",
+    "right": "379"
+   },
+   {
+    "q": "710 - 77",
+    "child": "700",
+    "right": "633"
+   },
+   {
+    "q": "676 - 87",
+    "child": "600",
+    "right": "589"
+   },
+   {
+    "q": "602 - 40",
+    "child": "602",
+    "right": "562"
+   },
+   {
+    "q": "814 - 254",
+    "child": "600",
+    "right": "560"
+   },
+   {
+    "q": "533 - 398",
+    "child": "200",
+    "right": "135"
+   },
+   {
+    "q": "838 - 776",
+    "child": "102",
+    "right": "62"
+   },
+   {
+    "q": "529 - 30",
+    "child": "509",
+    "right": "499"
+   }
+  ]
+ },
+ "page-26": {
+  "kind": "all right",
+  "rule": null,
+  "next": []
+ },
+ "page-27": {
+  "kind": "unusual mistake",
+  "rule": "Writes the ten of a column sum and carries its ones.",
+  "next": [
+   {
+    "q": "719 + 129",
+    "child": "911",
+    "right": "848"
+   },
+   {
+    "q": "829 + 884",
+    "child": "1911",
+    "right": "1713"
+   },
+   {
+    "q": "470 + 864",
+    "child": "1514",
+    "right": "1334"
+   },
+   {
+    "q": "643 + 785",
+    "child": "1518",
+    "right": "1428"
+   },
+   {
+    "q": "669 + 711",
+    "child": "1371",
+    "right": "1380"
+   },
+   {
+    "q": "161 + 389",
+    "child": "811",
+    "right": "550"
+   },
+   {
+    "q": "271 + 534",
+    "child": "715",
+    "right": "805"
+   },
+   {
+    "q": "581 + 849",
+    "child": "1511",
+    "right": "1430"
+   },
+   {
+    "q": "147 + 638",
+    "child": "911",
+    "right": "785"
+   },
+   {
+    "q": "145 + 576",
+    "child": "811",
+    "right": "721"
+   }
+  ]
+ },
+ "page-28": {
+  "kind": "no single rule",
+  "rule": null,
+  "next": []
+ },
+ "page-29": {
+  "kind": "no single rule",
+  "rule": null,
+  "next": []
+ },
+ "page-30": {
+  "kind": "no single rule",
+  "rule": null,
+  "next": []
+ },
+ "page-31": {
+  "kind": "no single rule",
+  "rule": null,
+  "next": []
+ },
+ "page-32": {
+  "kind": "no single rule",
+  "rule": null,
+  "next": []
+ },
+ "page-33": {
+  "kind": "no single rule",
+  "rule": null,
+  "next": []
+ },
+ "page-34": {
+  "kind": "no single rule",
+  "rule": null,
+  "next": []
+ },
+ "page-35": {
+  "kind": "no single rule",
+  "rule": null,
+  "next": []
+ }
+}
