@@ -39,14 +39,25 @@ test('non-JSON gets a clear message', async () => {
 });
 
 test('a timeout gets a clear message', async () => {
+  let calls = 0;
   await assert.rejects(
-    callStep5(request, {
+    callStep5({ ...request, kind: 'rules' }, {
       apiKey: 'test-key',
       timeoutMs: 20,
-      fetchImpl: () => new Promise(() => {})
+      fetchImpl: () => { calls += 1; return new Promise(() => {}); }
     }),
     (error) => error.code === 'TIMEOUT' && /too long/i.test(error.message)
   );
+  assert.equal(calls, 1);
+});
+
+test('a reading timeout keeps the existing retry', async () => {
+  let calls = 0;
+  await assert.rejects(callStep5(request, {
+    apiKey: 'test-key', timeoutMs: 20,
+    fetchImpl: () => { calls += 1; return new Promise(() => {}); }
+  }), (error) => error.code === 'TIMEOUT');
+  assert.equal(calls, 2);
 });
 
 for (const [status, code] of [[401, 'UNAUTHORIZED'], [402, 'PAYMENT'], [429, 'BUSY']]) {

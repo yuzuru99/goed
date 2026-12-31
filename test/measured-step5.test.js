@@ -54,3 +54,9 @@ test('cut-off or missing JSON means found nothing, not an adult-facing error', a
 test('one question may take 200 seconds', () => {
   assert.equal(DEFAULT_TIMEOUT_MS, 200000);
 });
+
+test('a cut-off reading is still an error rather than a null reading', async () => {
+  await assert.rejects(callStep5(readPrompt('data:image/jpeg;base64,AA=='), {
+    apiKey: 'test-key', fetchImpl: async () => envelope('{"items":[', 'length')
+  }), (error) => error.code === 'BAD_JSON');
+});

@@ -18,6 +18,10 @@ test('the README explains the workflow, Step 5 boundary, and comparison link', (
   assert.match(readme, /## Comparison/);
   assert.match(readme, /\[bench\/results\.md\]\(bench\/results\.md\)/);
   assert.match(readme, /failed page|went wrong/i);
+  assert.match(readme, /Two independent Step 5 questions/i);
+  assert.match(readme, /at most two rounds/i);
+  assert.doesNotMatch(readme, /up to four rounds/i);
+  assert.doesNotMatch(readme, /made-up fixture data/i);
 });
 
 test('the README has cross-platform run steps and benchmark commands', () => {

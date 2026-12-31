@@ -305,4 +305,36 @@ The two single replies that failed: one said that everything is right about a pa
 - Changed: documented paired questions, local confirmation, two-round feedback, fenced JSON, 200-second rules calls, honest progress, cancellation, sample replay, benchmark commands, hashes, scoring, and cost accounting.
 - Reason: the specification still promised four rounds, bare JSON, and an unspecified comparison.
 - Test before: both new specification regressions failed against the old text.
-- Test after: pending final run with the benchmark work.
+- Test after: specification tests passed 2 of 2; `npm test` passed 267 of 267.
+
+## Measured engine, step 5: winner cancellation and timeout boundary
+
+- Task: cancel the losing upstream request when the other reply wins, and keep the 200-second limit to one rules question without changing reading retries.
+- Changed: `server.js` combines the HTTP Stop signal with each question's signal; `lib/step5.js` does not retry a rules timeout, while reading keeps its existing retry. The regression also checks that a cut-off reading remains an error.
+- Reason: the engine cancelled its losing controller, but the server had not forwarded that signal to Step 5; retrying a rules timeout could also double the measured wait.
+- Test before: the new HTTP winner test failed with the losing Step 5 signal still open and then timed out; the timeout tests showed two rules attempts and no reading-retry coverage.
+- Test after: HTTP cancellation and client timeout tests passed 12 of 12; `npm test` passed 299 of 299 after the benchmark tests were added.
+
+## Part 4, step 1: sealed inputs
+
+- Task: record the final JSON hashes before the answer key exists.
+- Changed: added `bench/SEALED.md`, `bench/sealed.js`, and hash verification tests. JPEG hashes are checked from each photo record.
+- Reason: the comparison code must be finished and committed before it can see the final pages.
+- Test before: the sealing test failed because `bench/sealed.js` did not exist.
+- Test after: sealing tests passed 2 of 2.
+
+## Part 4, step 2: scoring and textbook adapter
+
+- Task: score exact next wrong answers with the app's own checks and thresholds, including textbook majority votes and photo reading.
+- Changed: exported `checkRules` and `nearlyThreshold` from `lib/diagnose.js`; added `bench/textbook-adapter.js`, `bench/score.js`, and `bench/report.js`. The adapter runs committed textbook functions through the same sandbox and thresholds; equally fitting rules vote per new question. Reports include both sides, claims, photos, time, tokens, and price.
+- Reason: copying the engine would let the comparison drift from the app, and averaging only Step 5 failures would hide textbook failures.
+- Test before: scoring tests failed because the modules did not exist. The first scoring run then exposed a zero denominator for `none`, and the first report test exposed a textbook-only wrong page being omitted.
+- Test after: focused scoring and report tests passed 8 of 8; all benchmark tests passed 21 of 21 before the final command tests.
+
+## Part 4, step 3: durable replay and live commands
+
+- Task: add offline replay, resumable live and try commands, immediate reply storage, four-request limiting, busy retries, and clear account errors.
+- Changed: added `bench/replies.js`, `bench/run.js`, `lib/limit.js`, npm scripts, and synthetic command tests. Replies are atomic per question and fingerprinted with the exact prompt and settings; missing cancelled siblings replay as pending until the winner aborts them. `npm run bench` writes `bench/results.md` and needs no key.
+- Reason: a cut-off live run must resume exactly, and offline scoring must never invent a reply or call the network.
+- Test before: runner tests failed on missing modules, stale prompt hashes, an incomplete run without a top-level message, resume making four extra calls, and busy retries ignoring the test delay. The first replay test also exposed item normalization changing the prompt hash.
+- Test after: runner, replay, and scoring tests passed 21 of 21; `npm test` passed 299 of 299. `npm run bench` printed “No saved replies yet” and wrote that sentence to `bench/results.md`.

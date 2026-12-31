@@ -9,8 +9,8 @@ Goed helps **parents and teachers of children aged 6–11** understand the rule 
 ## How it works
 
 1. **Read the page.** Step 5 reads a homework photo and records each question and the child's exact answer, including mistakes.
-2. **Find candidate rules.** Step 5 proposes up to three rules, each written as a small `s => text` function that predicts what the child would write.
-3. **Check the rules.** Goed runs those functions in a QuickJS sandbox and compares their outputs with the page. Mismatches go back to Step 5 for up to four rounds; the model cannot simply declare itself correct.
+2. **Find candidate rules.** Two independent Step 5 questions work through the page on paper and propose up to three rules each, written as small `s => text` functions that predict what the child would write.
+3. **Check the rules.** Goed runs those functions in a QuickJS sandbox and compares their outputs with the page. The first rule confirmed on every item wins and cancels the other question. Otherwise the better nearly-right rule goes back for feedback, with two questions again, for at most two rounds; the model cannot simply declare itself correct.
 4. **Make a testable guess.** Goed chooses a new question where a candidate rule gives a wrong answer. When two rules fit, it chooses a question on which their predictions differ.
 5. **Practise.** Three questions expose the difference between the rule and the correct approach, with a prompt that helps the child notice it independently.
 
@@ -28,7 +28,7 @@ The benchmark gives Step 5 and a fixed list of published textbook mistakes the s
 | Photo answers read exactly | Pending the live run |
 | Every failed page and why | [bench/results.md](bench/results.md) |
 
-The checked-in report is clearly marked as made-up fixture data until the live replies replace it. The final report keeps bad pages in the open rather than averaging them away.
+Until the sealed final inputs and live replies are available, `npm run bench` says that there are no saved replies yet. The final report keeps bad pages in the open rather than averaging them away.
 
 ## Run it in two minutes
 
