@@ -58,7 +58,10 @@ test('arithmetic proposal keys are corrected by our own calculation', async () =
   const cases = [
     ['52 - 38', '15', '14'],
     ['0.1 + 0.2', '0.4', '0.3'],
-    ['1:50 + 20', '1:70', '2:10']
+    ['1:50 + 20', '1:70', '2:10'],
+    ['11:50 + 20', '12:70', '12:10'],
+    ['12:40 + 35', '13:15', '1:15'],
+    ['12:00 + 0', '12:00', '12:00']
   ];
   for (const [q, wrongRight, expectedRight] of cases) {
     const result = await pickQuestions({
