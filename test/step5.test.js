@@ -1,12 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { callStep5 } from '../lib/step5.js';
+import { callStep5, DEFAULT_TIMEOUT_MS } from '../lib/step5.js';
 
 const request = { system: 'system', prompt: 'prompt' };
 
 const realReply = (value) => new Response(JSON.stringify({
   choices: [{ message: { content: JSON.stringify(value) } }]
 }), { status: 200 });
+
+test('the default timeout allows a two-minute high-effort reply', () => {
+  assert.ok(DEFAULT_TIMEOUT_MS >= 120000);
+});
 
 test('returns parsed JSON from Step 5', async () => {
   const result = await callStep5(request, {

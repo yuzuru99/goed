@@ -72,3 +72,9 @@
 - Test before: the new 10-item, 3-rule, 4-round endless-loop test took 24,186 ms and failed the 1.5-second limit.
 - Changed: give the whole diagnosis one one-second sandbox budget, share it with question checking, cap each QuickJS call by the remaining budget, and yield between items so other requests can run.
 - Test after: `npm test` passed 27 of 27 tests; the endless page completed in about 1,001 ms.
+
+### 7. Longer Step 5 timeout
+
+- Test before: the new timeout test failed because `DEFAULT_TIMEOUT_MS` did not exist and the default was 30 seconds.
+- Changed: export a 150-second default timeout so a two-minute high-effort reply can finish.
+- Test after: `npm test` passed 28 of 28 tests.
