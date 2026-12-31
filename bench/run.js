@@ -175,8 +175,11 @@ export async function runBenchmark({
   if (live) {
     const limit = createLimiter(4);
     const limitedFetch = (url, options) => limit(() => fetchImpl(url, options));
-    for (const page of selectedPages) {
-      await diagnose({ items: page.items, step5: liveQuestion(repliesDir, page.id, page, { apiKey, fetchImpl: limitedFetch, retryDelayMs }) });
+    for (let index = 0; index < selectedPages.length; index += 2) {
+      await Promise.all(selectedPages.slice(index, index + 2).map((page) => diagnose({
+        items: page.items,
+        step5: liveQuestion(repliesDir, page.id, page, { apiKey, fetchImpl: limitedFetch, retryDelayMs })
+      })));
     }
     for (const photo of selectedPhotos) {
       const options = { apiKey, fetchImpl: limitedFetch, retryDelayMs };
@@ -196,7 +199,7 @@ export async function runBenchmark({
     diagnose: (page) => replayDiagnosis(repliesDir, page.id, page)
   });
   incomplete.push(...step5.errors);
-  const textbook = await scorePages({ pages, keys, diagnose: diagnoseTextbook });
+  const textbook = await scorePages({ pages, keys, diagnose: diagnoseTextbook, stopOnError: true });
   const step5Photos = await scorePhotos({
     photos,
     read: replayReader(repliesDir),
@@ -206,7 +209,8 @@ export async function runBenchmark({
   const textbookPhotos = await scorePhotos({
     photos,
     read: async (photo) => ({ items: photo.items }),
-    diagnose: diagnoseTextbook
+    diagnose: diagnoseTextbook,
+    stopOnError: true
   });
   const metrics = new Map();
   for (const item of [...pages, ...photos]) metrics.set(item.id, await pageMetrics(repliesDir, item.id, allFiles));

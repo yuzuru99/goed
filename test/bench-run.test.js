@@ -197,6 +197,33 @@ test('busy responses are waited out in live mode', async () => {
   }
 });
 
+test('live mode asks about two pages at the same time', async () => {
+  const f = await fixture({ pageCount: 4 });
+  try {
+    const reply = { rules: [{ rule: 'Add two.', steps: [], js: 's=>{let p=s.split(" - ");return String(Number(p[0])-Number(p[1])+2);}' }], proposals: [] };
+    let active = 0;
+    let maximum = 0;
+    let release;
+    const gate = new Promise((resolve) => { release = resolve; });
+    const timer = setTimeout(release, 100);
+    await runBenchmark({
+      benchDir: f.benchDir, hashes: f.hashes, live: true, apiKey: 'test-key',
+      fetchImpl: async () => {
+        active += 1;
+        maximum = Math.max(maximum, active);
+        if (active === 4) release();
+        await gate;
+        active -= 1;
+        return new Response(JSON.stringify({ choices: [{ message: { content: `\`\`\`json\n${JSON.stringify(reply)}\n\`\`\`` }, finish_reason: 'stop' }], usage: {} }), { status: 200 });
+      }
+    });
+    clearTimeout(timer);
+    assert.equal(maximum, 4);
+  } finally {
+    await rm(f.root, { recursive: true, force: true });
+  }
+});
+
 test('photo diagnosis uses the subject returned by the reading call', async () => {
   const f = await fixture({ pageCount: 0, photoCount: 1 });
   try {
@@ -232,6 +259,19 @@ test('input hashes are verified before any scoring', async () => {
   try {
     await writeFile(path.join(f.benchDir, 'pages.json'), '[]');
     await assert.rejects(loadInputs(f.benchDir, f.hashes), /sha-256|sealed|changed/i);
+  } finally {
+    await rm(f.root, { recursive: true, force: true });
+  }
+});
+
+test('a page subject without a textbook list stops the run clearly', async () => {
+  const f = await fixture();
+  try {
+    f.pages[0].subject = 'unknown subject';
+    await writeFile(path.join(f.benchDir, 'pages.json'), JSON.stringify(f.pages));
+    f.hashes['pages.json'] = createHash('sha256').update(JSON.stringify(f.pages)).digest('hex');
+    await saveRules(f.repliesDir, 'p1', { rules: [], proposals: [] });
+    await assert.rejects(runBenchmark({ benchDir: f.benchDir, hashes: f.hashes }), /p1: No textbook list for subject "unknown subject"/);
   } finally {
     await rm(f.root, { recursive: true, force: true });
   }

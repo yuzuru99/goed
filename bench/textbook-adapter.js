@@ -10,7 +10,11 @@ export async function textbookCandidates(page) {
   const rules = textbook
     .filter((rule) => rule.subject === page.subject)
     .map((rule) => ({ rule: rule.rule, steps: [], js: `s=>(${rule.fn.toString()})(s)`, source: rule.source, id: rule.id }));
-  return checkRules(rules, page.items, { remaining: 1000 });
+  const checked = [];
+  for (const rule of rules) {
+    checked.push(...await checkRules([rule], page.items, { remaining: 1000 }, { stopOnError: true }));
+  }
+  return checked;
 }
 
 export async function diagnoseTextbook(page) {

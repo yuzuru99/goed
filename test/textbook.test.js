@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { textbook } from '../bench/textbook.js';
 import { runFunction } from '../lib/sandbox.js';
-import { diagnoseTextbook } from '../bench/textbook-adapter.js';
+import { diagnoseTextbook, textbookCandidates } from '../bench/textbook-adapter.js';
 import { secondPassExamples } from './textbook-examples.js';
 
 // Expected answers were worked out from each stated rule, not from another rule.
@@ -2170,5 +2170,36 @@ test('every practice page and photo subject has a textbook list', async () => {
   const { pages, photos } = { pages: await read('pages'), photos: await read('photos') };
   for (const page of [...pages, ...photos]) {
     assert.ok(textbook.some((rule) => rule.subject === page.subject), `${page.id}: ${page.subject}`);
+  }
+});
+
+test('each textbook function gets its own full checking budget', async () => {
+  const originals = textbook.slice(0, 2);
+  const slow = (s) => { const start = Date.now(); while (Date.now() - start < 120) {} return s; };
+  try {
+    textbook.splice(0, 2, ...originals.map((rule) => ({ ...rule, fn: slow })));
+    const started = Date.now();
+    const candidates = await textbookCandidates({ subject: originals[0].subject, items: Array.from({ length: 5 }, (_, index) => ({ q: `1 + ${index}`, a: `1 + ${index}` })) });
+    assert.ok(candidates.length > 2);
+    assert.ok(candidates.slice(0, 2).every((rule) => rule.misfits.length === 0));
+    assert.ok(Date.now() - started >= 1100, 'both functions must have run for their own budget');
+  } finally {
+    textbook.splice(0, 2, ...originals);
+  }
+});
+
+test('a refused or throwing textbook function stops with its name and reason', async () => {
+  const original = textbook[0];
+  try {
+    for (const fn of [(s) => '["1","2","3","4"][0]', () => { throw new Error('broken textbook function'); }]) {
+      textbook[0] = { ...original, fn };
+      await assert.rejects(textbookCandidates({ subject: original.subject, items: Array.from({ length: 4 }, (_, index) => ({ q: `${index} + 1`, a: String(index + 1) })) }), (error) => {
+        assert.match(error.message, new RegExp(original.id));
+        assert.match(error.message, /remember|broken textbook function/i);
+        return true;
+      });
+    }
+  } finally {
+    textbook[0] = original;
   }
 });

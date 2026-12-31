@@ -35,7 +35,7 @@ function blankTotals() {
   return { pages: 0, hit: 0, total: 0 };
 }
 
-export async function scorePages({ pages, keys, diagnose }) {
+export async function scorePages({ pages, keys, diagnose, stopOnError = false }) {
   const totals = { common: blankTotals(), unusual: blankTotals(), all: blankTotals() };
   const claims = [];
   const rows = [];
@@ -47,6 +47,7 @@ export async function scorePages({ pages, keys, diagnose }) {
     try {
       diagnosis = await diagnose(page);
     } catch (error) {
+      if (stopOnError) throw new Error(`${page.id}: ${error.message}`);
       errors.push(`${page.id}: ${error.message}`);
       continue;
     }
@@ -78,7 +79,7 @@ export async function scorePages({ pages, keys, diagnose }) {
   return { pages: rows, claims, totals, errors };
 }
 
-export async function scorePhotos({ photos, diagnose, read }) {
+export async function scorePhotos({ photos, diagnose, read, stopOnError = false }) {
   const reading = { exact: 0, misread: 0, unsure: 0 };
   const rows = [];
   const errors = [];
@@ -95,6 +96,7 @@ export async function scorePhotos({ photos, diagnose, read }) {
         items: Array.isArray(actual?.items) ? actual.items : []
       });
     } catch (error) {
+      if (stopOnError) throw new Error(`${photo.id}: ${error.message}`);
       errors.push(`${photo.id}: ${error.message}`);
       continue;
     }
