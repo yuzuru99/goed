@@ -1,6 +1,7 @@
 import { childName, childPossessive, they } from './text.js';
 import { chooseWorkedExample, localAnswer, ruleSummary } from './reasoning.js';
 import { runRequest } from './request.js';
+import { errorActions, normaliseReading } from './recovery.js';
 
 const main = document.querySelector('#main');
 const live = document.querySelector('#live');
@@ -52,7 +53,8 @@ function renderLoading(message) {
 
 function renderError(message) {
   document.title = 'Something went wrong — Goed';
-  main.innerHTML = `<section class="panel error-panel" role="alert"><h1>We could not finish that check.</h1><p>${escapeHtml(message)}</p><div class="button-row"><button class="button" data-action="home" type="button">Start again</button><button class="button button-light" data-action="back-reading" type="button">Fix what it read</button></div></section>`;
+  const actions = errorActions({ hasReading: Boolean(state.reading), hasImage: Boolean(state.image), hasSample: Boolean(state.sample) });
+  main.innerHTML = `<section class="panel error-panel" role="alert"><h1>We could not finish that check.</h1><p>${escapeHtml(message)}</p><input class="visually-hidden" id="photo-input" type="file" accept="image/*" capture="environment" aria-label="Choose a homework photo"><div class="button-row">${actions.map((item, index) => `<button class="button${index ? ' button-light' : ''}" data-action="${item.action}" type="button">${item.label}</button>`).join('')}</div></section>`;
 }
 
 async function api(path, body, signal) {
@@ -78,6 +80,8 @@ main.addEventListener('click', async (event) => {
   if (button.dataset.sample) {
     state.sample = button.dataset.sample;
     state.image = null;
+    state.reading = null;
+    state.diagnosis = null;
     await readSample();
   }
   if (button.dataset.misfit !== undefined && button.dataset.choice) {
@@ -96,6 +100,16 @@ main.addEventListener('click', async (event) => {
   }
   if (button.dataset.action === 'show-rule') return renderRule();
   if (button.dataset.action === 'back-reading') return renderReading();
+  if (button.dataset.action === 'retry-read') return state.sample ? readSample() : readPhoto();
+  if (button.dataset.action === 'retry-diagnosis') return startDiagnosis();
+  if (button.dataset.action === 'add-reading') {
+    const form = main.querySelector('#reading-form');
+    state.reading.items = state.reading.items.map((item, index) => ({ ...item, q: form.elements[`question-${index}`].value.trim(), a: form.elements[`answer-${index}`].value.trim() }));
+    state.reading.items.push({ q: '', a: '', unsure: false });
+    renderReading();
+    main.querySelector(`#question-${state.reading.items.length - 1}`).focus();
+    return;
+  }
   if (button.dataset.action === 'practice') return renderPractice();
   if (button.dataset.action === 'print') return window.print();
   if (button.dataset.action === 'home' || button.dataset.action === 'cancel') {
@@ -114,6 +128,8 @@ main.addEventListener('change', async (event) => {
   if (event.target.id !== 'photo-input' || !event.target.files[0]) return;
   const file = event.target.files[0];
   if (!file.type.startsWith('image/')) return renderError('Choose an image file.');
+  state.reading = null;
+  state.diagnosis = null;
   const reader = new FileReader();
   reader.addEventListener('load', async () => {
     state.image = reader.result;
@@ -131,7 +147,7 @@ async function readSample() {
   try {
     await runRequest((signal) => api('/api/read', { sample: state.sample }, signal), {
       signal: controller.signal,
-      onResult: (reading) => { state.reading = reading; renderReading(); }
+      onResult: (reading) => { state.reading = normaliseReading(reading); renderReading(); }
     });
   } catch (error) {
     if (error.name !== 'AbortError') renderError(error.message);
@@ -151,7 +167,7 @@ async function readPhoto() {
   try {
     await runRequest((signal) => api('/api/read', { image: state.image }, signal), {
       signal: controller.signal,
-      onResult: (reading) => { state.reading = reading; renderReading(); }
+      onResult: (reading) => { state.reading = normaliseReading(reading); renderReading(); }
     });
   } catch (error) {
     if (error.name !== 'AbortError') renderError(error.message);
@@ -168,13 +184,14 @@ function renderReading() {
   const name = childName(state.reading.name);
   const image = state.sample ? `/samples/${state.sample}.jpg` : state.image;
   const uncertainCount = items.filter((item) => item.unsure).length;
-  document.title = `Check ${name}’s reading — Goed`;
+  const empty = items.length === 0;
+  document.title = `${empty ? 'Type the answers' : `Check ${name}’s reading`} — Goed`;
   main.innerHTML = `
     <section class="reading-layout" aria-labelledby="reading-title">
       <div class="reading-photo paper-frame"><img src="${escapeHtml(image)}" alt="${escapeHtml(name)}’s homework page"></div>
       <div>
-        <h1 id="reading-title">Is this what ${escapeHtml(name)} wrote?</h1>
-        <p class="lede">Goed read ${pronoun(name)} handwriting. ${uncertainCount ? `It is not sure about ${uncertainCount === 1 ? 'the answer' : `the ${uncertainCount} answers`} in yellow, so look at ${uncertainCount === 1 ? 'that' : 'those'} first.` : 'Check that every question and answer was read correctly.'} Change anything it got wrong, but leave ${escapeHtml(name)}’s mistakes in.</p>
+        <h1 id="reading-title">${empty ? 'Type the questions and answers' : `Is this what ${escapeHtml(name)} wrote?`}</h1>
+        <p class="lede">${empty ? 'Goed could not read any answers. Type at least four questions and exactly what your child wrote. Use “Add a question” for each new line.' : `Goed read their handwriting. ${uncertainCount ? `It is not sure about ${uncertainCount === 1 ? 'the answer' : `the ${uncertainCount} answers`} in yellow, so look at ${uncertainCount === 1 ? 'that' : 'those'} first.` : 'Check that every question and answer was read correctly.'} Change anything it got wrong, but leave ${escapeHtml(name)}’s mistakes in.`}</p>
         <form id="reading-form" class="panel reading-panel" novalidate>
           <div class="reading-list">
             ${items.map((item, index) => `
@@ -186,7 +203,7 @@ function renderReading() {
                 <input class="answer-input handwritten" id="answer-${index}" name="answer-${index}" value="${escapeHtml(item.a)}" autocomplete="off" required>
               </div>`).join('')}
           </div>
-          <div class="reading-actions"><button class="button" type="submit">Yes, find their rule</button><button class="button button-light" type="button" data-action="home">Check another page</button></div>
+          <div class="reading-actions"><button class="button" type="submit"${empty ? ' disabled' : ''}>${empty ? 'Check these answers' : 'Yes, find their rule'}</button><button class="button button-light" type="button" data-action="add-reading">Add a question</button><button class="button button-light" type="button" data-action="home">Check another page</button></div>
         </form>
       </div>
     </section>`;

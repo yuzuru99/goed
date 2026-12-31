@@ -168,3 +168,9 @@
 - Changed: photo reading now owns an AbortController like diagnosis, and a shared request guard suppresses any result that arrives after cancellation. Each request only clears its own busy state.
 - Reason: Stop previously aborted diagnosis but not photo reading, so a slow reading response could replace the start screen after the adult stopped.
 - Retest: the new request regression failed before the guard existed and now proves a late result cannot call its update callback. Chromium used a 1.2-second slow photo-read stand-in, pressed Stop, waited past the response, and confirmed only the start screen remained; the same check passed for a slow diagnosis. `npm test` passed 42 of 42 tests.
+
+## Part 2 audit 4: reading failure recovery
+
+- Changed: error actions now depend on whether a reading exists: first-read failures can retry the same photo/sample or choose another photo, while check failures can edit the reading or retry the check. Empty readings open a manual-entry form with “Add a question”, and malformed/missing item lists are normalized safely.
+- Reason: “Fix what it read” threw when no reading existed, the same photo could not be retried directly, and an empty Step 5 result gave no practical way to enter answers.
+- Retest: the new recovery regression failed before the module existed and now passes. Chromium used a failing read stand-in, retried the identical photo successfully, typed four questions into an empty reading, and submitted them; a separate failing-check stand-in recovered through both edit and retry actions. `npm test` passed 45 of 45 tests.
