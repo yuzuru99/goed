@@ -3,9 +3,10 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { callStep5 } from './lib/step5.js';
-import { readPrompt, rulesPrompt } from './lib/prompts.js';
+import { rulesPrompt } from './lib/prompts.js';
 import { diagnose, applyAnswer } from './lib/diagnose.js';
 import { combineSignals } from './lib/signals.js';
+import { readPage } from './lib/read-page.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -103,7 +104,11 @@ export function createServer({ apiKey = process.env.STEP_API_KEY, fetchImpl = gl
         if (typeof body.image !== 'string' || !body.image.startsWith('data:image/')) {
           return error(res, 400, 'IMAGE', 'Choose a photo to read.');
         }
-        const reply = await callStep5(readPrompt(body.image), { apiKey, fetchImpl, signal: controller.signal });
+        const reply = await readPage({
+          image: body.image,
+          signal: controller.signal,
+          call: (request, options) => callStep5(request, { apiKey, fetchImpl, ...options })
+        });
         return sendJson(res, 200, reply);
       }
 

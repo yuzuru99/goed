@@ -405,3 +405,11 @@ Final validation: `npm test` passed 515 of 515 tests with no failures, skips, or
 - Reason: the previous code initialized the maximum from the first qualifying function, so a 6-of-9 match could hide a later 9-of-9 match.
 - Test before: the new regression failed with `nearly` instead of `fits`.
 - Test after: the focused regression passed, and `npm test` passed 539 of 539 tests. A temporary direct function-by-function solver matched `scorePages` on all 35 practice pages: 226/226 next answers across 23 ruled pages, with identical outcomes and claims; the script was deleted.
+
+## Job 1: two readings, without correcting the child — 2026-12-31
+
+- Task: ask the unchanged reader and the measured copyist together, compare them locally, and let an adult settle disagreements.
+- Changed: added the verbatim copyist prompt and `lib/read-page.js`; `/api/read` now starts both JSON-mode high-effort calls with one abort signal, normalises questions, joins copied marks, marks disagreements and one-sided/blank conflicts, and prefers the non-calculated value when exactly one reading is right. The reading screen shows the reason and both answer buttons beside the yellow answer; one tap adopts a value and clears the mark.
+- Reason: the reader had replaced `710`, `610`, `1011`, and `1214` with `80`, `70`, `111`, and `134`, erasing the child’s rule before diagnosis.
+- Test before: the new reader/comparator and route tests failed because the module did not exist; the source regression found no alternative-reading controls.
+- Test after: focused tests passed 42 of 42. Chromium at 390 px showed both alternatives on the yellow row; one tap adopted `80`, removed the mark, and caused no horizontal overflow. `npm test` passed 551 of 551 tests.

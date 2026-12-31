@@ -7,6 +7,7 @@ import { noRuleAdvice, whyExplanation } from './explanations.js';
 import { preparePhoto } from './photo.js';
 import { sampleMisfitPhoto } from './misfit-photo.js';
 import { diagnosisProgress } from './progress.js';
+import { answerAlternatives } from './reading.js';
 
 const main = document.querySelector('#main');
 const live = document.querySelector('#live');
@@ -107,6 +108,22 @@ main.addEventListener('click', async (event) => {
   if (button.dataset.action === 'back-reading') return renderReading();
   if (button.dataset.action === 'retry-read') return state.sample ? readSample() : readPhoto();
   if (button.dataset.action === 'retry-diagnosis') return startDiagnosis();
+  if (button.dataset.action === 'use-reading-choice' && button.dataset.readingIndex !== undefined) {
+    const index = Number(button.dataset.readingIndex);
+    const item = state.reading.items[index];
+    item.a = button.dataset.choice;
+    item.unsure = false;
+    item.alternatives = [];
+    const input = main.querySelector(`#answer-${index}`);
+    input.value = item.a;
+    const row = input.closest('.reading-item');
+    row.querySelector('.reading-row').classList.remove('unsure');
+    input.removeAttribute('aria-describedby');
+    row.querySelector('.reading-note')?.remove();
+    row.querySelector('.reading-choices')?.remove();
+    input.focus();
+    return;
+  }
   if (button.dataset.action === 'add-reading') {
     const form = main.querySelector('#reading-form');
     state.reading.items = state.reading.items.map((item, index) => ({ ...item, q: form.elements[`question-${index}`].value.trim(), a: form.elements[`answer-${index}`].value.trim() }));
@@ -206,14 +223,19 @@ function renderReading() {
         <p class="lede">${manual ? 'Goed could not read any answers. Type at least four questions and exactly what your child wrote. Use “Add a question” for each new line.' : `Goed read their handwriting. ${uncertainCount ? `It is not sure about ${uncertainCount === 1 ? 'the answer' : `the ${uncertainCount} answers`} in yellow, so look at ${uncertainCount === 1 ? 'that' : 'those'} first.` : 'Check that every question and answer was read correctly.'} Change anything it got wrong, but leave ${escapeHtml(name)}’s mistakes in.`}</p>
         <form id="reading-form" class="panel reading-panel" novalidate>
           <div class="reading-list">
-            ${items.map((item, index) => `
+            ${items.map((item, index) => {
+              const choices = answerAlternatives(item);
+              return `<div class="reading-item">
               <div class="reading-row${item.unsure ? ' unsure' : ''}">
                 <label class="visually-hidden" for="question-${index}">Question ${index + 1}</label>
                 <input id="question-${index}" name="question-${index}" value="${escapeHtml(item.q)}" autocomplete="off" required>
                 <span aria-hidden="true">=</span>
                 <label class="visually-hidden" for="answer-${index}">${escapeHtml(name)}’s answer to ${escapeHtml(item.q)}</label>
-                <input class="answer-input handwritten" id="answer-${index}" name="answer-${index}" value="${escapeHtml(item.a)}" autocomplete="off" required>
-              </div>`).join('')}
+                <input class="answer-input handwritten" id="answer-${index}" name="answer-${index}" value="${escapeHtml(item.a)}" autocomplete="off" required${item.unsure ? ` aria-describedby="reading-note-${index}"` : ''}>
+              </div>
+              ${item.unsure ? `<div class="reading-note" id="reading-note-${index}">${escapeHtml(item.unsure)}</div>${choices.length > 1 ? `<div class="reading-choices" role="group" aria-label="Choose the reading for ${escapeHtml(item.q)}">${choices.map((choice) => `<button class="reading-choice" type="button" data-action="use-reading-choice" data-reading-index="${index}" data-choice="${escapeHtml(choice)}">${escapeHtml(choice)}</button>`).join('')}</div>` : ''}` : ''}
+            </div>`;
+            }).join('')}
           </div>
           <div class="reading-actions"><button class="button" type="submit"${empty ? ' disabled' : ''}>${manual ? 'Check these answers' : 'Yes, find their rule'}</button><button class="button button-light" type="button" data-action="add-reading">Add a question</button><button class="button button-light" type="button" data-action="home">Check another page</button></div>
         </form>
@@ -319,7 +341,7 @@ function misfitPhoto(item, readingIndex) {
 
 function updateReading(oldQuestion, changes) {
   const index = state.reading.items.findIndex((item) => item.q === oldQuestion);
-  if (index >= 0) state.reading.items[index] = { ...state.reading.items[index], ...changes, unsure: false };
+  if (index >= 0) state.reading.items[index] = { ...state.reading.items[index], ...changes, unsure: false, alternatives: [] };
 }
 
 export function renderRule(diagnosis = state.diagnosis, reading = state.reading) {

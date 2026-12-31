@@ -4,7 +4,8 @@ export function normaliseReading(reading) {
   const items = manual ? Array.from({ length: 4 }, () => ({ q: '', a: '', unsure: false })) : sourceItems.map((item) => ({
     q: String(item?.q ?? '').trim(),
     a: String(item?.a ?? '').trim(),
-    unsure: item?.unsure ?? false
+    unsure: item?.unsure ?? false,
+    alternatives: Array.isArray(item?.alternatives) ? item.alternatives.map(String) : []
   }));
   return {
     name: String(reading?.name ?? '').trim(),
