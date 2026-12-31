@@ -417,7 +417,34 @@ function whyText(item) {
 }
 
 function renderOutcome() {
-  main.innerHTML = '<section class="panel"><h1>Result screen</h1><p>Next: explain this result and offer a way forward.</p></section>';
+  const { name } = state.reading;
+  const outcome = state.diagnosis.outcome;
+  if (outcome === 'none') {
+    const examples = state.reading.items.filter((item) => {
+      const parts = item.q.match(/^(\d+)\s*-\s*(\d+)$/);
+      return parts && item.a !== localAnswer(item.q) && Number(parts[1]) % 10 >= Number(parts[2]) % 10;
+    }).slice(0, 2);
+    const advice = examples.length === 2
+      ? `Sit with ${pronoun(name)} for two of these and ask ${pronoun(name)} to say each step out loud: ${examples[0].q.replace('-', '−')} and ${examples[1].q.replace('-', '−')}. ${name} missed both, and neither needs a ten swapped.`
+      : `Sit with ${name} for two of these and ask ${pronoun(name)} to say each step out loud. Work out together where the first step becomes uncertain.`;
+    document.title = `No single rule for ${name} — Goed`;
+    main.innerHTML = `
+      <section class="outcome-layout" aria-labelledby="outcome-title">
+        <div class="reading-photo paper-frame"><img src="${escapeHtml(state.sample ? `/samples/${state.sample}.jpg` : state.image)}" alt="${escapeHtml(name)}’s homework page"></div>
+        <div><h1 id="outcome-title">There is no single rule behind ${escapeHtml(name)}’s page.</h1>
+          <p class="lede">Goed tried several, and none of them gives all ${possessive(name)} answers. ${escapeHtml(name)}’s mistakes are off by a different amount each time, which looks more like guessing or rushing than a habit.</p>
+          <section class="panel advice-panel" aria-labelledby="advice-title"><h2 id="advice-title">What to do instead</h2><p>${escapeHtml(advice)}</p></section>
+          <div class="button-row"><button class="button" type="button" data-action="home">Check another page</button><button class="button button-light" type="button" data-action="back-reading">Fix what it read</button></div>
+        </div>
+      </section>`;
+  } else if (outcome === 'right') {
+    document.title = `Nothing to fix for ${name} — Goed`;
+    main.innerHTML = `<section class="panel centered-outcome"><h1>Nothing to fix here.</h1><p class="lede">Every answer on ${escapeHtml(name)}’s page is right. There is no wrong rule to work on.</p><div class="button-row"><button class="button" type="button" data-action="home">Check another page</button><button class="button button-light" type="button" data-action="back-reading">Fix what it read</button></div></section>`;
+  } else {
+    document.title = `Could not read ${name}’s page — Goed`;
+    main.innerHTML = `<section class="panel centered-outcome"><h1>We could not read enough answers.</h1><p class="lede">Try a photo taken from straight above, with the whole page visible and no shadows. You can also type the questions and answers yourself.</p><div class="button-row"><button class="button" type="button" data-action="back-reading">Type the answers</button><button class="button button-light" type="button" data-action="home">Try another photo</button></div></section>`;
+  }
+  focusMain();
 }
 
 renderStart();

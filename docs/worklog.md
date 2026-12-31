@@ -137,3 +137,9 @@
 - Changed: added the three-question practice screen, count-up circles for close subtraction questions, a borrowing explanation, and print/restart actions. Added a print-only sheet containing just the three questions and blank answer lines. Updated Mia’s proposals to the designed practice set and locked the questions and answer keys with sample assertions.
 - Reason: the child needs to discover the missing step without being told the answer, while the adult needs a clean page to print.
 - Retest: Chromium walked Mia through the flap to practice at 390, 820 and 1280 pixels with no horizontal overflow or page errors. Count-up circles and all three designed questions were visible. The print button called `window.print`; print-media emulation exposed exactly three question lines and no rule answers, count-up help, or feedback. `npm test` passed 34 of 34 tests.
+
+## Part 2, step 6: no single rule and other outcomes
+
+- Changed: added Sam’s no-single-rule screen with the page photo, an explanation, two practical next steps, and recovery actions. Added clear all-correct and not-enough-readings outcomes with routes back to the start or editable reading.
+- Reason: a failed rule search is useful guidance rather than a dead end, and correct or unreadable pages need different, encouraging next actions.
+- Retest: Chromium walked Sam to the no-single-rule screen at 390, 820 and 1280 pixels with no horizontal overflow or page errors. Fix-what-it-read returned to the editable page. Mocked all-correct and unreadable outcomes also rendered without overflow and recovered to the reading screen. `npm test` passed 34 of 34 tests.

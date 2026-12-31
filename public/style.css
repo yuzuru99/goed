@@ -150,3 +150,9 @@ main:focus{outline:none}
   #print-sheet h1{font-size:24pt;margin-bottom:30mm}
   .print-question{font-size:20pt;margin:0 0 20mm;white-space:nowrap}
 }
+.outcome-layout{display:grid;grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,70px);align-items:start}
+.outcome-layout .reading-photo{padding:18px}
+.advice-panel{margin:30px 0}
+.centered-outcome{max-width:760px;margin:70px auto;padding:44px}
+.centered-outcome .button-row{justify-content:center}
+@media(max-width:800px){.outcome-layout{grid-template-columns:1fr}.outcome-layout .reading-photo{max-width:430px;width:100%;margin:auto}.centered-outcome{margin:30px auto;padding:30px}}
