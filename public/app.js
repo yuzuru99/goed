@@ -322,11 +322,10 @@ function updateReading(oldQuestion, changes) {
   if (index >= 0) state.reading.items[index] = { ...state.reading.items[index], ...changes, unsure: false };
 }
 
-function renderRule() {
-  const name = childName(state.reading.name);
-  const diagnosis = state.diagnosis;
+export function renderRule(diagnosis = state.diagnosis, reading = state.reading) {
+  const name = childName(reading.name);
   const guess = diagnosis.guess;
-  const example = chooseWorkedExample(state.reading.items);
+  const example = chooseWorkedExample(reading.items);
   document.title = `${name}’s rule — Goed`;
   main.innerHTML = `
     <section class="rule-layout" aria-labelledby="rule-title">
@@ -338,20 +337,27 @@ function renderRule() {
             <ol class="rule-steps">${diagnosis.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol>
           </div>
         </div>
-        <p class="rule-summary">${ruleSummary({ outcome: diagnosis.outcome, items: state.reading.items, misfits: diagnosis.misfits })}</p>
+        <p class="rule-summary">${ruleSummary({ outcome: diagnosis.outcome, items: reading.items, misfits: diagnosis.misfits })}</p>
       </div>
       <section class="panel guess-panel" aria-labelledby="guess-title">
-        <h2 id="guess-title">See if we are right</h2>
-        <p>Ask ${escapeHtml(name)} to do this one on paper. Our guess is under the flap.</p>
-        <div class="guess-equation${guess.q.length > 10 ? ' long-guess' : ''}"><span>${escapeHtml(guess.q)}</span><span>=</span><div class="answer-box" id="answer-box"><span class="answer-value handwritten" id="answer-value" aria-hidden="true">${escapeHtml(guess.child)}</span><div class="flap" id="guess-flap" aria-hidden="true">Our guess is under here</div></div></div>
-        <label class="answer-label" for="child-answer">What did ${escapeHtml(name)} write?</label>
-        <input class="child-answer handwritten" id="child-answer" autocomplete="off">
-        <p class="answer-feedback" id="answer-feedback" role="status"></p>
-        <div class="guess-actions"><button class="button" id="flap-button" type="button" aria-expanded="false" aria-controls="guess-flap">Lift the flap</button><button class="button button-light" id="practice-button" type="button" data-action="practice" hidden>Get practice for ${escapeHtml(name)}</button><button class="button button-light" id="close-flap" type="button" hidden>Close the flap</button></div>
+        ${guess?.q ? `
+          <h2 id="guess-title">See if we are right</h2>
+          <p>Ask ${escapeHtml(name)} to do this one on paper. Our guess is under the flap.</p>
+          <div class="guess-equation${guess.q.length > 10 ? ' long-guess' : ''}"><span>${escapeHtml(guess.q)}</span><span>=</span><div class="answer-box" id="answer-box"><span class="answer-value handwritten" id="answer-value" aria-hidden="true">${escapeHtml(guess.child)}</span><div class="flap" id="guess-flap" aria-hidden="true">Our guess is under here</div></div></div>
+          <label class="answer-label" for="child-answer">What did ${escapeHtml(name)} write?</label>
+          <input class="child-answer handwritten" id="child-answer" autocomplete="off">
+          <p class="answer-feedback" id="answer-feedback" role="status"></p>
+          <div class="guess-actions"><button class="button" id="flap-button" type="button" aria-expanded="false" aria-controls="guess-flap">Lift the flap</button><button class="button button-light" id="practice-button" type="button" data-action="practice" hidden>Get practice for ${escapeHtml(name)}</button><button class="button button-light" id="close-flap" type="button" hidden>Close the flap</button></div>
+        ` : `
+          <h2 id="guess-title">No new question yet</h2>
+          <p>We do not have a new question that tests this rule. Ask ${escapeHtml(name)} for another example before using the rule to predict an answer.</p>
+        `}
       </section>
     </section>`;
-  main.querySelector('#flap-button').addEventListener('click', () => openFlap());
-  main.querySelector('#close-flap').addEventListener('click', () => closeFlap());
+  if (guess?.q) {
+    main.querySelector('#flap-button').addEventListener('click', () => openFlap());
+    main.querySelector('#close-flap').addEventListener('click', () => closeFlap());
+  }
   focusMain();
 }
 
