@@ -253,3 +253,24 @@
 - Reason: the comparison needs a broad, reproducible baseline rather than a short list of guesses.
 - Blindness: a first list was thrown away because it had been written with the answer key in view; this one was written blind.
 - Result: `npm test` passed 251 of 251 tests; `git diff --check` was clean.
+
+## Measured Step 5 wording and settings (31 December 2026)
+
+The practice pages in `bench/practice/` helped choose this wording and are excluded from the final comparison. We asked Step 5 about 27 practice pages with a known answer key, outside this repository, using the app's prompt and alternatives.
+
+| How the rules call was made | Next wrong answers predicted | Notes |
+|---|---:|---|
+| as now: JSON mode, effort high | 91 of 226 | `reasoning_tokens` is 0 in every reply: with `response_format: json_object` Step 5 writes the answer without thinking |
+| no JSON mode, same prompt | – | it thinks for about 150 tokens and gives up |
+| no JSON mode, told to work on paper first | 224 of 226 | 35 seconds in the middle, 90 at most, about 6,000 tokens. But two pages without a rule ran into the timeout, and for a third it invented a patchwork of special cases |
+| the same, with limits (the text below), asked twice | every one of 12 pages with a rule was solved by at least one of the two replies | 11 pages without a rule: none of the 22 replies claimed one |
+
+The two single replies that failed: one said that everything is right about a page with wrong answers, one gave up on a page with a rule. Photos: JSON mode reads as well as two other ways (90 of 95 answers) and takes 3 seconds. The reading call stays as it is.
+
+### Baseline before the measured-engine change
+
+- Task: inspect the current implementation and record the evidence before changing it.
+- Changed: this worklog section only; production behavior is still the baseline.
+- Reason: the two-question experiment is the evidence for every prompt, timeout, parsing, and cancellation decision below.
+- Test before: `npm test` passed 251 of 251 tests, 0 failures. `git status --short` was empty.
+- Test after: pending; no production change has been made in this step.
