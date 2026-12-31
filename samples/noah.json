@@ -1,0 +1,43 @@
+{
+  "name": "Noah",
+  "subject": "addition",
+  "read": {
+    "name": "Noah",
+    "subject": "addition",
+    "items": [
+      { "q": "85 + 60", "a": "145", "unsure": false },
+      { "q": "39 + 93", "a": "1212", "unsure": false },
+      { "q": "65 + 65", "a": "1210", "unsure": false },
+      { "q": "19 + 27", "a": "310", "unsure": true },
+      { "q": "96 + 69", "a": "1515", "unsure": false },
+      { "q": "95 + 70", "a": "165", "unsure": false },
+      { "q": "39 + 37", "a": "1016", "unsure": true },
+      { "q": "67 + 31", "a": "98", "unsure": false },
+      { "q": "44 + 49", "a": "813", "unsure": false }
+    ]
+  },
+  "replies": [
+    {
+      "allRight": false,
+      "rules": [
+        {
+          "rule": "Noah adds the tens digits and the ones digits separately without carrying, then writes the tens answer followed by the ones answer.",
+          "steps": [
+            "Add the tens digits.",
+            "Add the ones digits.",
+            "Write the tens answer first and the ones answer second, without carrying."
+          ],
+          "js": "s=>{let p=s.split(' + '),a=String(p[0]),b=String(p[1]),r='';for(let i=0;i<a.length;i++)r+=Number(a[i])+Number(b[i]);return String(Number(r));}"
+        }
+      ],
+      "proposals": [
+        { "q": "28 + 46", "right": "74", "notice": "Check whether the ones add up to ten or more." },
+        { "q": "37 + 58", "right": "95", "notice": "Add the ones first and decide whether to carry." },
+        { "q": "49 + 27", "right": "76", "notice": "Compare separate column answers with a direct count." },
+        { "q": "56 + 37", "right": "93", "notice": "Look for ten ones that should move to the tens column." },
+        { "q": "68 + 25", "right": "93", "notice": "Check the ones column before joining the digits." },
+        { "q": "47 + 39", "right": "86", "notice": "Use a place-value chart to check the carry." }
+      ]
+    }
+  ]
+}

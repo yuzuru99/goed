@@ -1,0 +1,45 @@
+{
+  "name": "Ada",
+  "subject": "clock times",
+  "read": {
+    "name": "Ada",
+    "subject": "clock times",
+    "items": [
+      { "q": "1:55 + 20", "a": "1:75", "unsure": false },
+      { "q": "5:40 + 25", "a": "5:65", "unsure": false },
+      { "q": "9:20 + 30", "a": "9:50", "unsure": false },
+      { "q": "7:35 + 20", "a": "7:55", "unsure": false },
+      { "q": "10:20 + 35", "a": "10:55", "unsure": false },
+      { "q": "8:55 + 40", "a": "8:95", "unsure": false },
+      { "q": "2:10 + 40", "a": "2:50", "unsure": false },
+      { "q": "12:40 + 35", "a": "12:75", "unsure": false },
+      { "q": "5:05 + 35", "a": "5:40", "unsure": false },
+      { "q": "8:15 + 55", "a": "8:70", "unsure": false }
+    ]
+  },
+  "replies": [
+    {
+      "allRight": false,
+      "slip": "10:20 + 35",
+      "rules": [
+        {
+          "rule": "Ada keeps the hour and adds the minutes without starting a new hour when the minutes reach sixty.",
+          "steps": [
+            "Keep the hour the same.",
+            "Add the minutes.",
+            "If the minutes reach sixty, write the number over sixty instead of starting the next hour."
+          ],
+          "js": "s=>{let p=s.split(' + '),t=p[0].split(':'),m=Number(t[1])+Number(p[1]);return t[0]+':'+(m<10?'0':'')+m;}"
+        }
+      ],
+      "proposals": [
+        { "q": "1:50 + 20", "right": "2:10", "notice": "Use sixty minutes to make the next hour." },
+        { "q": "4:45 + 30", "right": "5:15", "notice": "Count fifteen minutes to the next hour, then keep going." },
+        { "q": "7:50 + 25", "right": "8:15", "notice": "Check what happens when the minutes pass sixty." },
+        { "q": "10:55 + 10", "right": "11:05", "notice": "Sixty minutes make one new hour." },
+        { "q": "2:55 + 15", "right": "3:10", "notice": "Add the minutes across the hour." },
+        { "q": "9:40 + 35", "right": "10:15", "notice": "Compare your answer with a clock face." }
+      ]
+    }
+  ]
+}

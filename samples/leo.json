@@ -1,0 +1,44 @@
+{
+  "name": "Leo",
+  "subject": "past tense",
+  "read": {
+    "name": "Leo",
+    "subject": "past tense",
+    "items": [
+      { "q": "smile", "a": "smiled", "unsure": false },
+      { "q": "drop", "a": "droped", "unsure": false },
+      { "q": "see", "a": "seed", "unsure": false },
+      { "q": "sit", "a": "sited", "unsure": false },
+      { "q": "make", "a": "maked", "unsure": false },
+      { "q": "worry", "a": "worryed", "unsure": false },
+      { "q": "go", "a": "goed", "unsure": false },
+      { "q": "jump", "a": "jumped", "unsure": false },
+      { "q": "bake", "a": "baked", "unsure": false },
+      { "q": "stop", "a": "stoped", "unsure": false }
+    ]
+  },
+  "replies": [
+    {
+      "allRight": false,
+      "rules": [
+        {
+          "rule": "Leo adds d to a verb ending in e and adds ed to every other verb.",
+          "steps": [
+            "Look at the last letter of the verb.",
+            "If it is e, add d.",
+            "Otherwise add ed."
+          ],
+          "js": "s=>s+(s.endsWith('e')?'d':'ed')"
+        }
+      ],
+      "proposals": [
+        { "q": "try", "right": "tried", "notice": "Say the word with -ed and listen to the ending." },
+        { "q": "carry", "right": "carried", "notice": "A consonant followed by y often changes before -ed." },
+        { "q": "study", "right": "studied", "notice": "Check what happens to the y before -ed." },
+        { "q": "clap", "right": "clapped", "notice": "Listen for the short vowel and the doubled ending." },
+        { "q": "prefer", "right": "preferred", "notice": "Some short verbs double their last consonant." },
+        { "q": "jog", "right": "jogged", "notice": "Try the word aloud before choosing the ending." }
+      ]
+    }
+  ]
+}

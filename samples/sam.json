@@ -1,0 +1,27 @@
+{
+  "name": "Sam",
+  "subject": "subtraction",
+  "read": {
+    "name": "Sam",
+    "subject": "subtraction",
+    "items": [
+      { "q": "35 - 23", "a": "11", "unsure": false },
+      { "q": "70 - 61", "a": "20", "unsure": false },
+      { "q": "67 - 54", "a": "13", "unsure": false },
+      { "q": "50 - 46", "a": "8", "unsure": false },
+      { "q": "48 - 20", "a": "37", "unsure": false },
+      { "q": "91 - 31", "a": "56", "unsure": false },
+      { "q": "47 - 29", "a": "29", "unsure": false },
+      { "q": "37 - 35", "a": "2", "unsure": false },
+      { "q": "64 - 54", "a": "13", "unsure": false },
+      { "q": "62 - 34", "a": "26", "unsure": false }
+    ]
+  },
+  "replies": [
+    {
+      "allRight": false,
+      "rules": [],
+      "proposals": []
+    }
+  ]
+}

@@ -49,10 +49,10 @@ test('two fitting rules are separated by the guess and the answer drops one', as
   const add = 's=>{let p=s.split(" + ");return String(Number(p[0])+Number(p[1]));}';
   const multiply = 's=>{let p=s.split(" + ");return String(Number(p[0])*Number(p[1]));}';
   const fittingPage = [
-    { q: '1 + 1', a: '2', unsure: false },
+    { q: '0 + 0', a: '0', unsure: false },
     { q: '2 + 2', a: '4', unsure: false },
-    { q: '3 + 3', a: '6', unsure: false },
-    { q: '4 + 4', a: '8', unsure: false }
+    { q: '0 + 0', a: '0', unsure: false },
+    { q: '2 + 2', a: '4', unsure: false }
   ];
   const result = await diagnose({
     items: fittingPage,
@@ -70,5 +70,5 @@ test('two fitting rules are separated by the guess and the answer drops one', as
   const answered = applyAnswer(result, result.rules[1].guess);
   assert.equal(answered.holds, false);
   assert.equal(answered.rules.length, 1);
-  assert.equal(answered.rules[0].rule, 'Add.');
+  assert.equal(answered.rules[0].rule, 'Multiply.');
 });
