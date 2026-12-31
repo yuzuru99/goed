@@ -1,0 +1,224 @@
+import { readFile, readdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { diagnose } from '../lib/diagnose.js';
+import { callStep5Detailed } from '../lib/step5.js';
+import { readPrompt, rulesPrompt } from '../lib/prompts.js';
+import { createLimiter } from '../lib/limit.js';
+import { SEALED, verifySealed } from './sealed.js';
+import { diagnoseTextbook } from './textbook-adapter.js';
+import { scorePages, scorePhotos } from './score.js';
+import { renderReport } from './report.js';
+import { loadReply, readPath, replayQuestion, requestHash, saveReply } from './replies.js';
+
+const hashes = (bytes) => createHash('sha256').update(bytes).digest('hex');
+
+export async function loadInputs(benchDir, expected = SEALED) {
+  const values = {};
+  for (const name of ['pages.json', 'next.json', 'photos.json']) {
+    let bytes;
+    try {
+      bytes = await readFile(path.join(benchDir, name));
+    } catch (error) {
+      if (error.code === 'ENOENT') throw new Error(`The sealed final input ${name} is not available yet.`);
+      throw error;
+    }
+    if (!await verifySealed(name, bytes, expected)) throw new Error(`${name} failed its sealed SHA-256 check. The final inputs changed after the code was sealed.`);
+    values[name] = JSON.parse(bytes);
+  }
+  for (const photo of values['photos.json']) {
+    const bytes = await readFile(path.join(benchDir, 'photos', `${photo.id}.jpg`));
+    if (hashes(bytes) !== photo.sha256) throw new Error(`${photo.id}.jpg failed its sealed SHA-256 check.`);
+  }
+  return { pages: values['pages.json'], keys: values['next.json'], photos: values['photos.json'] };
+}
+
+async function savedFiles(repliesDir) {
+  try {
+    return (await readdir(repliesDir)).filter((name) => name.endsWith('.json'));
+  } catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
+}
+
+function savedRecord(file, prompt) {
+  return loadReply(file).then((record) => {
+    if (record && record.requestHash !== requestHash(prompt)) {
+      throw Object.assign(new Error(`Saved reply ${path.basename(file)} does not match the current prompt. Run bench:live again.`), { code: 'STALE_REPLY' });
+    }
+    return record;
+  });
+}
+
+function liveReader(repliesDir, { apiKey, fetchImpl }) {
+  return async (photo) => {
+    const image = `data:image/jpeg;base64,${(await readFile(path.join(repliesDir, '..', 'photos', `${photo.id}.jpg`))).toString('base64')}`;
+    const prompt = readPrompt(image);
+    const file = readPath(repliesDir, photo.id);
+    const saved = await savedRecord(file, prompt);
+    if (saved) {
+      if (saved.error) {
+        if (['UNAUTHORIZED', 'PAYMENT', 'NO_KEY'].includes(saved.error.code)) throw Object.assign(new Error(saved.error.message), { code: saved.error.code });
+      } else {
+        return saved.reply;
+      }
+    }
+    const startedAt = Date.now();
+    try {
+      const detail = await callStep5Detailed(prompt, { apiKey, fetchImpl });
+      await saveReply(file, { requestHash: requestHash(prompt), ...detail, startedAt, finishedAt: Date.now() });
+      return detail.reply;
+    } catch (error) {
+      if (error.name !== 'AbortError') await saveReply(file, { requestHash: requestHash(prompt), error: { code: error.code || 'STEP5', message: error.message }, startedAt, finishedAt: Date.now() });
+      throw error;
+    }
+  };
+}
+
+function liveQuestion(repliesDir, id, page, { apiKey, fetchImpl, retryDelayMs }) {
+  return async (request, options = {}) => {
+    const prompt = rulesPrompt({ ...request, subject: page.subject, image: page.image });
+    const file = path.join(repliesDir, `${id}.r${request.round}.q${options.question}.json`);
+    const saved = await savedRecord(file, prompt);
+    if (saved) {
+      if (saved.error) {
+        if (['UNAUTHORIZED', 'PAYMENT', 'NO_KEY'].includes(saved.error.code)) throw Object.assign(new Error(saved.error.message), { code: saved.error.code });
+      } else {
+        return saved.reply;
+      }
+    }
+    const startedAt = Date.now();
+    try {
+      const detail = await callStep5Detailed(prompt, {
+        apiKey, fetchImpl, signal: options.signal, retryDelayMs, maxAttempts: 6
+      });
+      await saveReply(file, { requestHash: requestHash(prompt), ...detail, startedAt, finishedAt: Date.now() });
+      return detail.reply;
+    } catch (error) {
+      if (error.name !== 'AbortError') await saveReply(file, { requestHash: requestHash(prompt), error: { code: error.code || 'STEP5', message: error.message }, startedAt, finishedAt: Date.now() });
+      throw error;
+    }
+  };
+}
+
+async function replayReader(repliesDir) {
+  return async (photo) => {
+    const image = `data:image/jpeg;base64,${(await readFile(path.join(repliesDir, '..', 'photos', `${photo.id}.jpg`))).toString('base64')}`;
+    const record = await savedRecord(readPath(repliesDir, photo.id), readPrompt(image));
+    if (!record) throw Object.assign(new Error(`No saved reading for ${photo.id}.`), { code: 'INCOMPLETE' });
+    if (record.error) throw Object.assign(new Error(record.error.message), { code: record.error.code });
+    return record.reply;
+  };
+}
+
+async function replayDiagnosis(repliesDir, id, page) {
+  let incomplete = false;
+  const step5 = async (request, options) => {
+    try {
+      let image = page.image;
+      if (!image && page.sha256) {
+        image = `data:image/jpeg;base64,${(await readFile(path.join(repliesDir, '..', 'photos', `${id}.jpg`))).toString('base64')}`;
+      }
+      const prompt = { ...rulesPrompt({ ...request, subject: page.subject, image }), round: request.round };
+      return await replayQuestion(repliesDir, id)(prompt, options);
+    } catch (error) {
+      if (error.code === 'INCOMPLETE') incomplete = true;
+      throw error;
+    }
+  };
+  const result = await diagnose({ items: page.items, step5 });
+  if (incomplete) {
+    throw Object.assign(new Error(`Saved run is incomplete for ${id}.`), { code: 'INCOMPLETE' });
+  }
+  return result;
+}
+
+async function pageMetrics(repliesDir, id, files) {
+  const records = [];
+  for (const file of files.filter((name) => name.startsWith(`${id}.`))) {
+    const record = await loadReply(path.join(repliesDir, file));
+    if (record) records.push(record);
+  }
+  const timed = records.filter((record) => record.startedAt && record.finishedAt);
+  const elapsedMs = timed.length
+    ? Math.max(...timed.map((record) => record.finishedAt)) - Math.min(...timed.map((record) => record.startedAt))
+    : records.reduce((sum, record) => sum + (record.elapsedMs || 0), 0);
+  return records.reduce((sum, record) => {
+    const usage = record.usage || {};
+    sum.input += usage.prompt_tokens || usage.input_tokens || 0;
+    sum.output += usage.completion_tokens || usage.output_tokens || 0;
+    sum.reasoning += usage.completion_tokens_details?.reasoning_tokens || usage.reasoning_tokens || 0;
+    return sum;
+  }, { elapsedMs, input: 0, output: 0, reasoning: 0 });
+}
+
+export async function runBenchmark({
+  benchDir = path.resolve('bench'), live = false, tryOnly = false,
+  apiKey = process.env.STEP_API_KEY, fetchImpl = globalThis.fetch, hashes: expectedHashes,
+  retryDelayMs = 2000
+} = {}) {
+  const repliesDir = path.join(benchDir, 'replies');
+  const files = await savedFiles(repliesDir);
+  if (!live && !files.length) {
+    const message = 'No saved replies yet. Run npm run bench:live (or npm run bench:try) when the sealed final inputs are available.';
+    const markdown = renderReport({ message });
+    await writeFile(path.join(benchDir, 'results.md'), markdown);
+    return { message, markdown };
+  }
+  if (live && !apiKey) throw Object.assign(new Error('Add STEP_API_KEY to ask Step 5. Offline npm run bench needs no key.'), { code: 'NO_KEY' });
+  const { pages, keys, photos } = await loadInputs(benchDir, expectedHashes);
+  const selectedPages = tryOnly ? pages.slice(0, 2) : pages;
+  const selectedPhotos = tryOnly ? photos.slice(0, 1) : photos;
+
+  if (live) {
+    const limit = createLimiter(4);
+    const limitedFetch = (url, options) => limit(() => fetchImpl(url, options));
+    for (const page of selectedPages) {
+      await diagnose({ items: page.items, step5: liveQuestion(repliesDir, page.id, page, { apiKey, fetchImpl: limitedFetch, retryDelayMs }) });
+    }
+    for (const photo of selectedPhotos) {
+      const options = { apiKey, fetchImpl: limitedFetch, retryDelayMs };
+      const reading = await liveReader(repliesDir, options)(photo);
+      const image = `data:image/jpeg;base64,${(await readFile(path.join(benchDir, 'photos', `${photo.id}.jpg`))).toString('base64')}`;
+      await diagnose({ items: reading.items, step5: liveQuestion(repliesDir, photo.id, { ...photo, image }, options) });
+    }
+  }
+
+  const allFiles = await savedFiles(repliesDir);
+  const incomplete = [];
+  const step5 = await scorePages({
+    pages, keys,
+    diagnose: (page) => replayDiagnosis(repliesDir, page.id, page)
+  });
+  incomplete.push(...step5.errors);
+  const textbook = await scorePages({ pages, keys, diagnose: diagnoseTextbook });
+  const step5Photos = await scorePhotos({
+    photos,
+    read: replayReader(repliesDir),
+    diagnose: (page) => replayDiagnosis(repliesDir, page.id, page)
+  });
+  incomplete.push(...step5Photos.errors);
+  const textbookPhotos = await scorePhotos({
+    photos,
+    read: async (photo) => ({ items: photo.items }),
+    diagnose: diagnoseTextbook
+  });
+  const metrics = new Map();
+  for (const item of [...pages, ...photos]) metrics.set(item.id, await pageMetrics(repliesDir, item.id, allFiles));
+  const markdown = renderReport({ step5, textbook, step5Photos, textbookPhotos, metrics, incomplete });
+  await writeFile(path.join(benchDir, 'results.md'), markdown);
+  const message = incomplete.length ? `Saved run incomplete: ${incomplete.join('; ')}` : undefined;
+  return { markdown, step5, textbook, step5Photos, textbookPhotos, metrics, incomplete, message };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) {
+  try {
+    const result = await runBenchmark({ live: process.argv.includes('--live'), tryOnly: process.argv.includes('--try') });
+    console.log(result.markdown);
+    if (result.message) console.log(result.message);
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}

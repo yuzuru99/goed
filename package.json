@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "bench": "node bench/run.js",
+    "bench:live": "node bench/run.js --live",
+    "bench:try": "node bench/run.js --live --try"
   },
   "engines": {
     "node": ">=20"
