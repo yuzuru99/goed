@@ -21,17 +21,17 @@ const good = {
   proposals
 };
 
-test('wrong replies are sent back until the third round fits', async () => {
+test('wrong replies are sent back until the second round fits', async () => {
   let round = 0;
   const result = await diagnose({
     items: page,
     step5: async () => (++round < 3 ? { rules: [{ rule: 'Wrong.', steps: [], js: 's=>"0"' }], proposals } : good)
   });
   assert.equal(result.outcome, 'fits');
-  assert.equal(result.rounds, 3);
+  assert.equal(result.rounds, 2);
 });
 
-test('the loop stops after four rounds', async () => {
+test('the loop stops after two rounds', async () => {
   let calls = 0;
   const result = await diagnose({
     items: page,
@@ -41,7 +41,7 @@ test('the loop stops after four rounds', async () => {
     }
   });
   assert.equal(calls, 4);
-  assert.equal(result.rounds, 4);
+  assert.equal(result.rounds, 2);
   assert.equal(result.outcome, 'none');
 });
 
@@ -57,7 +57,7 @@ test('a nearly right first rule does not stop a later full rule', async () => {
   };
   const result = await diagnose({
     items: page,
-    step5: async () => (++call === 1 ? near : good)
+    step5: async () => (++call <= 2 ? near : good)
   });
   assert.equal(result.outcome, 'fits');
   assert.equal(result.rounds, 2);
@@ -70,13 +70,13 @@ test('feedback includes the candidate function and its actual outputs', async ()
     items: page,
     step5: async (request) => {
       calls.push(request);
-      return calls.length === 1
+      return calls.length <= 2
         ? { rules: [{ rule: 'Wrong.', steps: [], js: wrongJs }], proposals }
         : good;
     }
   });
-  assert.equal(calls[1].candidate.js, wrongJs);
-  assert.deepEqual(calls[1].misfits.map((item) => item.child), ['0', '0', '0', '0']);
+  assert.equal(calls[2].candidate.js, wrongJs);
+  assert.deepEqual(calls[2].misfits.map((item) => item.child), ['0', '0', '0', '0']);
 });
 
 test('a page of endless rules has a shared one-second budget', async () => {

@@ -282,3 +282,11 @@ The two single replies that failed: one said that everything is right about a pa
 - Reason: JSON mode produced no reasoning tokens; fenced output permits paper work, and a cut-off answer must not frighten the adult.
 - Test before: all five new tests in `test/measured-step5.test.js` failed: old system text, JSON mode on rules, bare-JSON-only parsing, `BAD_JSON` for cut-off/missing JSON, and a 150-second limit.
 - Test after: focused prompt/client tests passed 15 of 15; `npm test` passed 256 of 256.
+
+## Measured engine, step 2: two questions and local confirmation
+
+- Task: race two independent questions, accept only locally confirmed rules, keep the better nearly rule for one feedback round, and never trust a false all-correct claim.
+- Changed: `lib/diagnose.js` now asks two questions per round for at most two rounds, cancels the loser as soon as one rule fits every item, tolerates one failed question, merges proposals, and chooses the best nearly rule by checked matches. `allRight` is ignored wherever arithmetic or known verb answers contradict it. Shared local answer calculation moved to `lib/answers.js`; `public/reasoning.js` uses it too. Existing loop tests now assert the measured two-round/four-question limit.
+- Reason: the measured pair solved every practice page with a rule, while a single reply could falsely claim all-correct or give up.
+- Test before: five of seven new race tests failed: no cancellation signal, one failure aborted the page, a wrong page was called right, nearly selection ran four rounds, and empty replies caused only one question. Older loop tests also failed against the new two-round contract.
+- Test after: focused diagnosis, race, sample, reasoning, and question tests passed 28 of 28; `npm test` passed 263 of 263. All five recorded samples still produce `fits`, `fits`, `fits`, `nearly`, `none`.
