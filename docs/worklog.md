@@ -186,3 +186,9 @@
 - Changed: replaced the generic “use the notice” paragraph with worked explanations for borrowing, carrying, clock rollover, and past-tense spelling. Sam’s no-rule advice now comes from the same tested module and names two real non-borrowing mistakes.
 - Reason: the paragraph did not explain the actual mistake for Leo, Ada, or Noah, and a generic instruction was not concrete enough for a child.
 - Retest: the new explanation regression failed before the module existed and now passes for Mia, Leo, Ada, Noah, and Sam. Chromium showed a ten-swap explanation, `carry → carried`, the 4:45-to-5:15 clock rollover, the 7 + 8 carry calculation, and Sam’s two named questions. `npm test` passed 48 of 48 tests.
+
+## Part 2 audit 7: phone photo preparation
+
+- Changed: uploaded photos are decoded with EXIF orientation, drawn upright to a canvas, resized to a 1600-pixel longest edge without upscaling, and re-encoded as 0.85-quality JPEG before the data URL is stored or sent.
+- Reason: a 12-megapixel phone photo was sent at full resolution and could arrive sideways, making Step 5’s reading work harder and less reliable.
+- Retest: the new photo regression failed before the module existed and now checks landscape and portrait 12MP dimensions plus orientation and JPEG settings. Chromium generated a 4000 × 3000 JPEG with EXIF orientation 6, uploaded it, and decoded the actual request payload: it was upright at 1200 × 1600 with the original top on the right. `npm test` passed 50 of 50 tests.

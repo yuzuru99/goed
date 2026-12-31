@@ -4,6 +4,7 @@ import { runRequest } from './request.js';
 import { errorActions, normaliseReading } from './recovery.js';
 import { misfitContext } from './misfits.js';
 import { noRuleAdvice, whyExplanation } from './explanations.js';
+import { preparePhoto } from './photo.js';
 
 const main = document.querySelector('#main');
 const live = document.querySelector('#live');
@@ -132,13 +133,19 @@ main.addEventListener('change', async (event) => {
   if (!file.type.startsWith('image/')) return renderError('Choose an image file.');
   state.reading = null;
   state.diagnosis = null;
+  let blob;
+  try {
+    blob = await preparePhoto(file);
+  } catch (error) {
+    return renderError(error.message);
+  }
   const reader = new FileReader();
   reader.addEventListener('load', async () => {
     state.image = reader.result;
     state.sample = null;
     await readPhoto();
   });
-  reader.readAsDataURL(file);
+  reader.readAsDataURL(blob);
 });
 
 async function readSample() {
