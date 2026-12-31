@@ -21,6 +21,14 @@ test('a rule with a new wrong question keeps the guess and flap', () => {
   assert.match(main.innerHTML, /2 \+ 2/);
 });
 
+test('worked examples keep the whole question on one line with the guess type sizes', () => {
+  for (const [q, size] of [['10:30 + 50', ''], ['three hundred five', ' long-guess'], ['1/2 + 1/3', '']]) {
+    renderRule({ outcome: 'fits', rule: 'Add one.', steps: [], misfits: [], guess: null, practice: [] }, { name: 'Mia', items: [{ q, a: 'wrong' }] });
+    assert.match(main.innerHTML, new RegExp(`<div class="worked-example handwritten${size}"[^>]*><span>${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</span>`));
+    assert.doesNotMatch(main.innerHTML, /<span>→<\/span>/);
+  }
+});
+
 test('practice wording and actions match the number of available questions', () => {
   renderPractice([], { name: 'Mia', subject: 'subtraction' });
   assert.match(main.innerHTML, /No practice questions yet/);

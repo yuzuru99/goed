@@ -51,7 +51,7 @@ export function renderReport({ step5, textbook, step5Photos, textbookPhotos, met
   if (message) return `# Goed comparison\n\n${message}\n`;
   const lines = [
     '# Goed comparison', '',
-    `We tested Step 5 and a fixed list of ${textbookCatalog.length} published textbook mistakes on the same sealed homework pages, with the same sandbox and fit thresholds. The textbook list was written with the practice pages in view and cannot read a photo. The sums were pushed in commit \`357a29f\`, before the pages were added in the next commit.`, '',
+    `We tested Step 5 and a fixed list of ${textbookCatalog.length} known mistakes, from research and classroom experience, on the same sealed homework pages, with the same sandbox and fit thresholds. The textbook list was written with the practice pages in view and cannot read a photo. The sums were pushed in commit \`357a29f\`, before the pages were added in the next commit.`, '',
     ...overview({ step5, textbook, metrics }),
     'Exact next wrong answers. A page ending `none`, `right`, or `unreadable` predicts nothing.', '',
     '| Kind | Step 5 | Step 5 % | Textbook | Textbook % |',

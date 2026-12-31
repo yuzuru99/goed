@@ -56,6 +56,9 @@ test('the README states limitations and has no Still missing section', () => {
 });
 
 test('the README reports the real page numbers and pending second photo set', () => {
+  assert.match(readme, /363 known mistakes, from research and classroom experience/);
+  assert.doesNotMatch(readme, /published textbook mistakes/);
+  assert.match(readme, /Average price per page/);
   assert.match(readme, /239\/239 \| 151\/239/);
   assert.match(readme, /140\/140 \| 90\/140/);
   assert.match(readme, /99\/99 \| 61\/99/);

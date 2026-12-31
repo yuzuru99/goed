@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { scorePages, scorePhotos, majorityAnswer, predictNext } from '../bench/score.js';
+import { scorePages, scorePhotos, settleMarkedReadings, majorityAnswer, predictNext } from '../bench/score.js';
 import { textbookCandidates } from '../bench/textbook-adapter.js';
 import { renderReport } from '../bench/report.js';
 
@@ -144,7 +144,7 @@ test('photo readings match by question text first and unmatched items are misrea
   assert.deepEqual(result.reading, { exact: 2, misread: 1, marked: 0, unmarked: 1, rightMarked: 0 });
 });
 
-test('unmatched photo readings fall back to the first remaining position', async () => {
+test('photo readings reserve exact matches before pairing the rest in order', async () => {
   const result = await scorePhotos({
     photos: [{ id: 'p', subject: 'subtraction', items: [
       { q: '51 - 23', a: '28' }, { q: '42 - 21', a: '21' }, { q: '35 - 14', a: '21' }
@@ -154,7 +154,45 @@ test('unmatched photo readings fall back to the first remaining position', async
       { q: '42 - 21', a: '21' }, { q: 'changed question', a: '28' }, { q: '35 - 14', a: '21' }
     ] })
   });
-  assert.deepEqual(result.reading, { exact: 1, misread: 2, marked: 0, unmarked: 2, rightMarked: 0 });
+  assert.deepEqual(result.reading, { exact: 2, misread: 1, marked: 0, unmarked: 1, rightMarked: 0 });
+});
+
+test('marked settlement reserves exact matches before pairing marked leftovers in order', () => {
+  const photo = { items: [
+    { q: '51 - 23', a: '28' }, { q: '42 - 21', a: '21' }, { q: '35 - 14', a: '21' }
+  ] };
+  const actual = { items: [
+    { q: '42 - 21', a: '99', unsure: true },
+    { q: 'changed question', a: '28', unsure: true },
+    { q: '35 - 14', a: '21', unsure: true }
+  ] };
+  const result = settleMarkedReadings(photo, actual);
+  assert.deepEqual(result.items.map((item) => item.q), ['42 - 21', '51 - 23', '35 - 14']);
+  assert.deepEqual(result.items.map((item) => item.a), ['21', '28', '21']);
+  assert.equal(result.corrections, 2);
+  assert.ok(result.items.every((item) => item.unsure === false));
+});
+
+test('marked settlement never consumes an unmarked reading in the second pass', () => {
+  const photo = { items: [{ q: '51 - 23', a: '28' }, { q: '42 - 21', a: '21' }] };
+  const actual = { items: [
+    { q: '42 - 21', a: '99', unsure: false },
+    { q: 'changed question', a: '28', unsure: true }
+  ] };
+  const result = settleMarkedReadings(photo, actual);
+  assert.equal(result.items[0].a, '99');
+  assert.equal(result.items[0].unsure, false);
+  assert.deepEqual(result.items[1], { q: '51 - 23', a: '28', unsure: false, alternatives: [] });
+  assert.equal(result.corrections, 1);
+});
+
+test('marked settlement removes an answered empty question that is not on the page', () => {
+  const result = settleMarkedReadings(
+    { items: [{ q: '51 - 23', a: '28' }] },
+    { items: [{ q: '', a: '28', unsure: true }] }
+  );
+  assert.deepEqual(result.items, []);
+  assert.equal(result.corrections, 1);
 });
 
 test('photo items without any remaining partner are misread', async () => {

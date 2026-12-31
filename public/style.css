@@ -115,9 +115,9 @@ main:focus{outline:none}
 .rule-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);gap:clamp(28px,4vw,56px);align-items:start}
 .worked-panel{padding:26px}
 .worked-grid{display:grid;grid-template-columns:minmax(150px,.75fr) minmax(0,1fr);gap:30px;align-items:center;min-height:300px;background-color:#fff;background-image:linear-gradient(#e1ebf3 1px,transparent 1px),linear-gradient(90deg,#e1ebf3 1px,transparent 1px);background-size:32px 32px}
-.worked-example{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;font-size:64px;line-height:1.05;padding:20px}
+.worked-example{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;font-size:clamp(24px,3.2vw,44px);line-height:1.05;padding:20px;min-width:0}
+.worked-example>span{white-space:nowrap;flex-shrink:0}
 .worked-line{border-top:3px solid var(--ink);width:100%;text-align:right;margin-top:8px;padding-top:4px}
-.worked-arrow{font-size:44px}
 .rule-steps{padding-left:30px;margin:0;display:grid;gap:16px}
 .rule-steps li{padding-left:4px}
 .rule-summary{margin-top:24px}
@@ -126,8 +126,8 @@ main:focus{outline:none}
 .guess-equation{display:flex;align-items:center;justify-content:center;gap:12px;margin:38px 0;font-size:clamp(24px,3.2vw,44px);white-space:nowrap}
 .guess-equation>span{white-space:nowrap;flex-shrink:0}
 .guess-equation>span:first-child{white-space:nowrap;flex:0 0 auto;min-width:0}
-.guess-equation.medium-guess{font-size:clamp(22px,2.7vw,38px)}
-.guess-equation.long-guess{font-size:clamp(18px,2.1vw,28px)}
+.guess-equation.medium-guess,.worked-example.medium-guess{font-size:clamp(22px,2.7vw,38px)}
+.guess-equation.long-guess,.worked-example.long-guess{font-size:clamp(18px,2.1vw,28px)}
 .answer-box{position:relative;width:120px;height:120px;perspective:700px;flex:0 0 120px}
 .medium-guess .answer-box{width:110px;flex-basis:110px}
 .long-guess .answer-box{width:100px;flex-basis:100px}
@@ -141,7 +141,7 @@ main:focus{outline:none}
 .answer-feedback{min-height:60px;margin:18px 0 0;font-size:20px}
 .guess-actions{display:flex;gap:14px;flex-wrap:wrap}
 @media(max-width:1000px){.rule-layout{grid-template-columns:minmax(0,1fr)}.worked-grid{min-height:260px}.guess-panel{max-width:640px}}
-@media(max-width:560px){.worked-grid{grid-template-columns:1fr;gap:10px}.worked-example{font-size:58px;align-items:center}.worked-line{width:70%}.rule-steps{padding-left:24px}.guess-panel{padding:24px}.guess-equation{font-size:28px;gap:6px;margin:28px 0}.guess-equation.medium-guess{font-size:24px}.guess-equation.long-guess{font-size:18px}.answer-box{width:86px;height:104px;flex-basis:86px}.medium-guess .answer-box{width:80px;flex-basis:80px}.long-guess .answer-box{width:70px;flex-basis:70px}.flap{font-size:16px;padding:8px;line-height:1.2}.long-guess .flap{font-size:14px;padding:6px}}
+@media(max-width:560px){.worked-grid{grid-template-columns:1fr;gap:10px}.worked-example{font-size:28px;align-items:center}.worked-example.medium-guess{font-size:24px}.worked-example.long-guess{font-size:18px}.worked-line{width:70%}.rule-steps{padding-left:24px}.guess-panel{padding:24px}.guess-equation{font-size:28px;gap:6px;margin:28px 0}.guess-equation.medium-guess{font-size:24px}.guess-equation.long-guess{font-size:18px}.answer-box{width:86px;height:104px;flex-basis:86px}.medium-guess .answer-box{width:80px;flex-basis:80px}.long-guess .answer-box{width:70px;flex-basis:70px}.flap{font-size:16px;padding:8px;line-height:1.2}.long-guess .flap{font-size:14px;padding:6px}}
 @media(prefers-reduced-motion:reduce){.flap{transition:none}.spinner{animation:none}}
 .practice-panel{padding:0 30px}
 .practice-row{display:grid;grid-template-columns:minmax(120px,.55fr) minmax(150px,.65fr) minmax(0,1.4fr);gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}

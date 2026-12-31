@@ -24,6 +24,8 @@ test('the report explains the test and prints the child’s real rule instead of
     step5Photos: emptyPhotos(), textbookPhotos: emptyPhotos(), metrics: new Map(), incomplete: []
   });
   assert.match(markdown, /363/);
+  assert.match(markdown, /363 known mistakes, from research and classroom experience/);
+  assert.doesNotMatch(markdown, /published textbook mistakes/);
   assert.match(markdown, /practice pages/i);
   assert.match(markdown, /357a29f/);
   assert.match(markdown, /\*\*page-x\*\*.*child’s rule: Adds the columns without carrying\./i);

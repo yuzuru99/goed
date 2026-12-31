@@ -24,6 +24,27 @@ test('question comparison ignores equals signs spacing and times symbols', () =>
   assert.equal(normaliseQuestion('1 : 55 + 20'), '1:55 + 20');
 });
 
+test('question normalisation preserves words and spaces only arithmetic signs', () => {
+  const cases = [
+    ['fox', 'fox'],
+    ['box', 'box'],
+    ['six hundred four', 'six hundred four'],
+    ['twenty-one', 'twenty-one'],
+    ['try', 'try'],
+    ['hour', 'hour'],
+    ['0.4 or 0.35', '0.4 or 0.35'],
+    ['1/2+1/3', '1/2 + 1/3'],
+    ['43+88 =', '43 + 88'],
+    ['6 . 9 + 8 . 2 8', '6.9 + 8.28'],
+    ['13 × 5', '13 x 5'],
+    ['752 − 636', '752 - 636'],
+    ['10:30 + 50 min', '10:30 + 50'],
+    ['2 + 3 x 4', '2 + 3 x 4'],
+    ['8 – 3 — 1', '8 - 3 - 1']
+  ];
+  for (const [input, expected] of cases) assert.equal(normaliseQuestion(input), expected, input);
+});
+
 test('the child’s wrong answer survives when the reader calculates the right answer', () => {
   const result = compareReadings(
     reader([read('15 + 65', '80'), read('24 + 46', '70'), read('55 + 56', '111'), read('65 + 69', '134')]),

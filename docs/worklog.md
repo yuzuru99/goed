@@ -437,3 +437,11 @@ Final validation: `npm test` passed 515 of 515 tests with no failures, skips, or
 - Reason: the old default listened on every interface, and `511 - 463` wrapped at 1280 pixels and on a phone.
 - Test before: the host/layout regression failed because `DEFAULT_HOST` and `startServer` did not exist; the old CSS allowed the question to wrap.
 - Test after: the host regression confirms loopback by default and `0.0.0.0` only on request. Chromium checked `511 - 463`, `10:30 + 50`, `three hundred five`, and `1/2 + 1/3` at 1280, 1024, 768, 390, and 360 pixels: one text line each, inside the panel, no page overflow, smaller long-question type, and an unclipped flap. `npm test` passed 562 of 562 tests.
+
+## Job 5: reviewer fixes before the new photos — 2026-12-31
+
+- Task: preserve words, settle readings in two passes, share equation sizing with worked examples, and correct the benchmark wording and sealing history.
+- Changed: arithmetic-only sign spacing now keeps words intact, normalises typographic dashes, and drops trailing `min`/`minutes`; photo scoring and marked settlement reserve every exact question before ordered leftovers, with marked-only fallback and phantom empty-question removal. Worked examples use the guess sizing helper and one-line question styling. README/report now say “363 known mistakes, from research and classroom experience” and “Average price per page”; `bench/SEALED.md` records `f4defd5` and the second-set push order.
+- Reason: the old normaliser split words such as `fox`, and one missing line shifted every later reading.
+- Test before: the new regressions failed on word splitting, shifted exact matches, marked fallback consuming unmarked items, phantom empty questions, worked-example wrapping, and the outdated wording/history.
+- Test after: `npm test` passed 567 of 567 tests. Two `npm run bench` runs produced byte-identical `bench/results.md`. Chromium visual verification was unavailable because the installed browser failed with `cannot change profile for the next exec call: Operation not permitted`; rendered-markup and CSS regressions pass.

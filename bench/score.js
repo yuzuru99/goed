@@ -79,15 +79,36 @@ export async function scorePages({ pages, keys, diagnose, stopOnError = false })
   return { pages: rows, claims, totals, errors };
 }
 
-export function settleMarkedReadings(photo, actual) {
-  const items = (Array.isArray(actual?.items) ? actual.items : []).map((item) => ({ ...item }));
-  const remaining = new Set(items.map((_, index) => index));
-  let corrections = 0;
-  for (const expected of photo.items) {
-    let index = items.findIndex((item, candidate) => remaining.has(candidate) && item?.q === expected.q);
-    if (index < 0 && remaining.size) index = Math.min(...remaining);
-    if (index === undefined) continue;
+function matchQuestions(expected, actual, canMatch = () => true) {
+  const remaining = new Set(actual.map((_, index) => index));
+  const matches = expected.map(() => undefined);
+  for (const [position, item] of expected.entries()) {
+    const index = actual.findIndex((candidate, candidateIndex) => remaining.has(candidateIndex) && candidate?.q === item.q);
+    if (index < 0) continue;
+    matches[position] = index;
     remaining.delete(index);
+  }
+  const leftovers = [...remaining].filter((index) => canMatch(actual[index]));
+  let next = 0;
+  for (const [position, item] of expected.entries()) {
+    if (matches[position] !== undefined || next >= leftovers.length) continue;
+    const index = leftovers[next++];
+    matches[position] = index;
+    remaining.delete(index);
+  }
+  return { matches, remaining };
+}
+
+export function settleMarkedReadings(photo, actual) {
+  const readings = Array.isArray(actual?.items) ? actual.items : [];
+  const present = readings.filter((item) => item?.q || !item?.unsure);
+  const items = present.map((item) => ({ ...item }));
+  const { matches } = matchQuestions(photo.items, items, (item) => item.unsure);
+  let corrections = 0;
+  corrections += readings.length - present.length;
+  for (const [position, index] of matches.entries()) {
+    if (index === undefined) continue;
+    const expected = photo.items[position];
     const item = items[index];
     if (!item?.unsure) continue;
     if (item.q !== expected.q || item.a !== expected.a) corrections += 1;
@@ -135,12 +156,10 @@ export async function scorePhotos({ photos, diagnose, diagnoseCorrected, read, s
     let marked = 0;
     let unmarked = 0;
     let rightMarked = 0;
-    const remaining = new Set(items.map((_, index) => index));
+    const { matches, remaining } = matchQuestions(photo.items, items);
     for (const [position, expected] of photo.items.entries()) {
-      let index = items.findIndex((item, candidate) => remaining.has(candidate) && item?.q === expected.q);
-      if (index < 0 && remaining.has(position)) index = position;
+      const index = matches[position];
       const item = index === undefined ? undefined : items[index];
-      remaining.delete(index);
       if (item?.q === expected.q && item?.a === expected.a) {
         exact += 1;
         if (item.unsure) rightMarked += 1;

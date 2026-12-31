@@ -18,7 +18,7 @@ Goed reports whether a rule fits, nearly fits, does not fit, or whether the page
 
 ## Comparison
 
-The sealed benchmark gives Step 5 and a fixed list of 363 published textbook mistakes the same 34 page-only inputs, sandbox, and fit thresholds. It checks exact new wrong answers, false rule claims, reading errors, time, and price. The textbook list was written with the practice pages in view; it cannot read a photo and receives the perfect reading.
+The sealed benchmark gives Step 5 and a fixed list of 363 known mistakes, from research and classroom experience, the same 34 page-only inputs, sandbox, and fit thresholds. It checks exact new wrong answers, false rule claims, reading errors, time, and price. The textbook list was written with the practice pages in view; it cannot read a photo and receives the perfect reading.
 
 | Measure | Step 5 | Textbook |
 |---|---:|---:|
@@ -27,7 +27,7 @@ The sealed benchmark gives Step 5 and a fixed list of 363 published textbook mis
 | Unusual mistakes | 99/99 | 61/99 |
 | Pages without a rule or all right, called correctly | 9/9 | 7/9 |
 | Median time per page | 32.98 s | Not reported |
-| Price per page | $0.0335 | $0 (local) |
+| Average price per page | $0.0335 | $0 (local) |
 | Photo answers read exactly | Second set: pending | Perfect reading |
 
 On the practice pages, JSON mode without thinking predicted 91 of 226 next wrong answers; working on paper first predicted 224 of 226. The photo tests also changed the app: the reader quietly calculated right answers instead of copying wrong ones, so Goed now compares it with a mark-by-mark copyist and asks an adult to settle disagreements.

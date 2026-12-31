@@ -10,6 +10,8 @@ test('the final inputs are sealed before they arrive', async () => {
   assert.equal(SEALED['photos.json'], '189eb1fd2a82f36a71c7420c855690bef2217002285f25a65c129b629abd16c7');
   assert.match(text, /before.*answer key|answer key.*before/i);
   assert.match(text, /second set/i);
+  assert.match(text, /f4defd5/);
+  assert.match(text, /sums.*second photo set.*pushed before.*photos.*added/i);
 });
 
 test('the first photo set is archived outside the final result', async () => {
