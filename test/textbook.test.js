@@ -6,6 +6,7 @@ import { textbook } from '../bench/textbook.js';
 import { runFunction } from '../lib/sandbox.js';
 import { diagnoseTextbook, textbookCandidates } from '../bench/textbook-adapter.js';
 import { secondPassExamples } from './textbook-examples.js';
+import { thirdPassExamples } from './textbook-third-pass-examples.js';
 
 // Expected answers were worked out from each stated rule, not from another rule.
 const examples = {
@@ -1629,105 +1630,106 @@ const examples = {
       "a"
     ]
   ],
-  ...secondPassExamples
+  ...secondPassExamples,
+  ...thirdPassExamples
 };
 
 const thirty = {
   "subtraction": [
+    "101 - 12",
+    "110 - 19",
+    "100 - 10",
+    "100 - 1",
+    "90 - 1",
+    "52 - 38",
+    "503 - 195",
+    "807 - 83",
+    "700 - 681",
+    "902 - 145",
+    "214 - 56",
+    "640 - 360",
+    "833 - 27",
+    "400 - 162",
+    "450 - 221",
     "105 - 89",
     "210 - 111",
-    "105 - 100",
     "196 - 67",
     "7 - 1",
-    "14 - 1",
     "14 - 12",
-    "21 - 1",
-    "21 - 12",
-    "28 - 1",
-    "28 - 12",
-    "28 - 23",
-    "35 - 1",
-    "35 - 12",
-    "35 - 23",
+    "21 - 23",
     "35 - 34",
-    "42 - 1",
-    "42 - 12",
-    "42 - 23",
-    "42 - 34",
-    "49 - 1",
-    "49 - 12",
-    "49 - 23",
-    "49 - 34",
     "49 - 45",
-    "56 - 1",
     "56 - 12",
-    "56 - 23",
-    "56 - 34",
-    "56 - 45"
+    "62 - 58",
+    "73 - 28",
+    "84 - 59",
+    "91 - 77",
+    "308 - 122",
+    "999 - 999"
   ],
   "addition": [
-    "98 + 309",
-    "0 + 1",
-    "0 + 12",
-    "0 + 23",
-    "0 + 34",
-    "0 + 45",
-    "0 + 56",
-    "0 + 67",
-    "0 + 78",
-    "0 + 89",
-    "0 + 100",
-    "0 + 111",
-    "0 + 122",
-    "0 + 133",
-    "0 + 144",
-    "0 + 155",
-    "0 + 166",
-    "0 + 177",
-    "0 + 188",
-    "0 + 199",
-    "0 + 210",
-    "0 + 221",
-    "0 + 232",
-    "0 + 243",
-    "0 + 254",
-    "0 + 265",
-    "0 + 276",
-    "0 + 287",
-    "0 + 298",
-    "0 + 309"
+    "158 + 58",
+    "10 + 999",
+    "47 + 38",
+    "99 + 24",
+    "168 + 275",
+    "257 + 619",
+    "864 + 509",
+    "379 + 795",
+    "625 + 419",
+    "525 + 817",
+    "662 + 480",
+    "497 + 244",
+    "748 + 732",
+    "0 + 0",
+    "1 + 1",
+    "7 + 9",
+    "18 + 24",
+    "47 + 58",
+    "105 + 158",
+    "234 + 508",
+    "999 + 1",
+    "456 + 789",
+    "128 + 235",
+    "167 + 285",
+    "900 + 100",
+    "509 + 491",
+    "777 + 222",
+    "345 + 678",
+    "812 + 367",
+    "279 + 881"
   ],
   "multiplication": [
-    "28 x 45",
-    "105 x 12",
-    "0 x 1",
-    "0 x 12",
-    "0 x 23",
-    "0 x 34",
-    "0 x 45",
-    "0 x 56",
-    "0 x 67",
-    "0 x 78",
-    "0 x 89",
+    "145 x 12",
+    "105 x 3",
+    "47 x 6",
+    "38 x 4",
+    "123 x 4",
+    "234 x 4",
+    "256 x 4",
+    "0 x 8",
+    "7 x 0",
     "7 x 1",
-    "7 x 12",
-    "7 x 23",
-    "7 x 34",
-    "7 x 45",
-    "7 x 56",
-    "7 x 67",
-    "7 x 78",
-    "7 x 89",
-    "14 x 1",
-    "14 x 12",
+    "12 x 34",
+    "23 x 14",
+    "28 x 45",
+    "47 x 9",
+    "99 x 9",
+    "111 x 7",
+    "234 x 6",
+    "145 x 3",
+    "999 x 9",
+    "21 x 12",
     "14 x 23",
-    "14 x 34",
-    "14 x 45",
-    "14 x 56",
-    "14 x 67",
-    "14 x 78",
-    "14 x 89",
-    "21 x 1"
+    "105 x 12",
+    "508 x 4",
+    "902 x 5",
+    "36 x 7",
+    "81 x 8",
+    "53 x 6",
+    "64 x 9",
+    "27 x 4",
+    "88 x 6"
   ],
   "adding fractions": [
     "3/4 + 4/6",
@@ -1798,12 +1800,12 @@ const thirty = {
     "0.40 or 1.0",
     "5.0 or 0.120",
     "10.35 or 9.120",
-    "0.0 or 0.05",
+    "10.2 or 0.35",
     "0.05 or 0.0",
     "0.35 or 9.0",
     "0.05 or 0.12",
     "0.120 or 0.12",
-    "0.0 or 0.0",
+    "10.0 or 0.0",
     "0.0 or 0.12",
     "0.0 or 0.35",
     "0.0 or 0.40",
@@ -1874,7 +1876,7 @@ const thirty = {
     "15",
     "16",
     "24",
-    "25",
+    "40",
     "26",
     "46",
     "49",
@@ -2170,6 +2172,40 @@ test('every practice page and photo subject has a textbook list', async () => {
   const { pages, photos } = { pages: await read('pages'), photos: await read('photos') };
   for (const page of [...pages, ...photos]) {
     assert.ok(textbook.some((rule) => rule.subject === page.subject), `${page.id}: ${page.subject}`);
+  }
+});
+
+test('every practice page with a rule is solved exactly on the page and all next questions', async () => {
+  const read = async (name) => JSON.parse(await readFile(fileURLToPath(new URL(`../bench/practice/${name}.json`, import.meta.url)), 'utf8'));
+  const [pages, next] = await Promise.all([read('pages'), read('next')]);
+  const ruled = pages.filter((page) => next[page.id]?.rule);
+  assert.equal(ruled.length, 23);
+  for (const page of ruled) {
+    const expected = next[page.id];
+    const solved = textbook.filter((rule) => rule.subject === page.subject &&
+      page.items.every((item) => rule.fn(item.q) === item.a) &&
+      expected.next.every((item) => rule.fn(item.q) === item.child));
+    assert.ok(solved.length > 0, `${page.id}: ${expected.rule}`);
+  }
+});
+
+test('no mistake is just correct throughout its ordinary thirty-item set', () => {
+  for (const subject of ['subtraction', 'addition', 'multiplication', 'adding decimals', 'the time after so many minutes']) {
+    for (const rule of textbook.filter((rule) => rule.subject === subject)) {
+      const answers = thirty[subject].map((item) => rule.fn(item));
+      const correct = answers.map((answer, index) => {
+        const q = thirty[subject][index];
+        if (subject === 'the time after so many minutes') {
+          const [h, m, add] = q.match(/\d+/g).map(Number);
+          const total = h * 60 + m + add;
+          const hours = Math.floor(total / 60);
+          const hour = h > 12 ? String(hours % 24).padStart(2, '0') : String(hours % 12 || 12);
+          return `${hour}:${String(total % 60).padStart(2, '0')}`;
+        }
+        return String(Math.round(Number(q.replace('x', '*')) * 1000) / 1000);
+      });
+      assert.notDeepEqual(answers, correct, `${rule.id} explains nothing on ordinary items`);
+    }
   }
 });
 

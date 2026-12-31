@@ -1,4 +1,5 @@
 import { secondPass } from './textbook-second-pass.js';
+import { thirdPass } from './textbook-third-pass.js';
 
 const BB = 'Brown & Burton, Diagnostic Models for Procedural Bugs in Basic Mathematical Skills (1978)';
 const VL = 'Resnick, Beyond Error Analysis: The Role of Understanding in Elementary School Arithmetic (1984)';
@@ -642,36 +643,7 @@ export const textbook = [
       return String(Number(out));
     }
   },
-  {
-    id: 'sub-zero-over-zero-borrow', subject: 'subtraction',
-    rule: 'When borrowing through a zero above another zero, the child leaves the zero unchanged and reduces the next digit.',
-    source: RSS,
-    fn: s => {
-      const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
-      if (!m) return '';
-      const n = Math.max(m[1].length, m[2].length);
-      const a = m[1].padStart(n, '0').split('').map(Number);
-      const b = m[2].padStart(n, '0').split('').map(Number);
-      const present = m[2].padStart(n, ' ').split('').map(c => c !== ' ');
-      let out = '';
-      for (let i = n - 1; i >= 0; i -= 1) {
-        let t = a[i];
-        if (t < b[i]) {
-          t += 10;
-          if (i > 0 && a[i - 1] === 0 && present[i - 1] && b[i - 1] === 0) {
-            if (i > 1) a[i - 2] -= 1;
-          } else {
-            let j = i - 1;
-            while (j >= 0 && a[j] === 0) { a[j] = 9; j -= 1; }
-            if (j >= 0) a[j] -= 1;
-          }
-        }
-        const d = t - b[i];
-        out = String(d) + out;
-      }
-      return String(Number(out));
-    }
-  },
+
   {
     id: 'sub-reversed-operands', subject: 'subtraction',
     rule: 'The child subtracts the top number from the bottom number.',
@@ -1436,11 +1408,12 @@ export const textbook = [
     rule: 'The child evaluates the expression strictly from left to right.',
     source: CLASSROOM,
     fn: s => {
-      const m = String(s).match(/^\s*(-?\d+)\s*([+x])\s*(-?\d+)\s*([+x])\s*(-?\d+)\s*$/i);
+      const m = String(s).match(/^\s*(-?\d+)\s*([+x-])\s*(-?\d+)\s*([+x-])\s*(-?\d+)\s*$/i);
       if (!m) return '';
       const a = Number(m[1]), b = Number(m[3]), c = Number(m[5]);
-      const x = m[2].toLowerCase() === 'x' ? a * b : a + b;
-      return String(m[4].toLowerCase() === 'x' ? x * c : x + c);
+      const x = m[2].toLowerCase() === 'x' ? a * b : m[2] === '-' ? a - b : a + b;
+      const second = m[4].toLowerCase();
+      return String(second === 'x' ? x * c : second === '-' ? x - c : x + c);
     }
   },
   {
@@ -2058,4 +2031,4 @@ export const textbook = [
   }
 ];
 
-textbook.push(...secondPass);
+textbook.push(...secondPass, ...thirdPass);

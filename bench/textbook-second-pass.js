@@ -476,14 +476,7 @@ export const secondPass = [
       const f = v => +(v.split('.')[1] || '0')[0]; return f(m[1]) >= f(m[2]) ? m[1] : m[2];
     }
   },
-  {
-    id: 'cmp-hundredths-only', subject: 'which decimal is larger', source: C,
-    rule: 'The child compares only the hundredths digits and chooses the right number on a tie.',
-    fn: s => {
-      const m = String(s).match(/(\d+(?:\.\d+)?)\s+or\s+(\d+(?:\.\d+)?)/i); if (!m) return '';
-      const f = v => +((v.split('.')[1] || '').padEnd(2, '0'))[1]; return f(m[1]) > f(m[2]) ? m[1] : m[2];
-    }
-  },
+
   {
     id: 'cmp-integer-digits', subject: 'which decimal is larger', source: C,
     rule: 'The child chooses the decimal with more digits before the point, regardless of value.',
@@ -614,14 +607,7 @@ export const secondPass = [
       const q = Math.floor(n / 100), r = n - q * 100; return String((q + (r > 50 ? 1 : 0)) * 100);
     }
   },
-  {
-    id: 'round-hundred-tens-digit', subject: 'round to the nearest hundred', source: C,
-    rule: 'The child decides from the tens digit instead of the last two digits.',
-    fn: s => {
-      const n = Number(String(s).trim()); if (!Number.isFinite(n)) return '';
-      return String((Math.floor(n / 100) + (Math.floor(Math.abs(n) / 10) % 10 >= 5 ? 1 : 0)) * 100);
-    }
-  },
+
   {
     id: 'round-hundred-units-digit', subject: 'round to the nearest hundred', source: C,
     rule: 'The child decides from the units digit instead of the last two digits.',
@@ -776,14 +762,7 @@ export const secondPass = [
       if (op === '+') return String(a + add(b, c)); return String(add(a, b) + c);
     }
   },
-  {
-    id: 'clock-no-twelve-wrap', subject: 'the time after so many minutes', source: C,
-    rule: 'The child carries minutes past sixty but never changes twelve back to one.',
-    fn: s => {
-      const m = String(s).match(/(\d{1,2}):(\d{2})\s*\+\s*(\d+)/); if (!m) return '';
-      const h = +m[1], total = +m[2] + +m[3]; return `${h + Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
-    }
-  },
+
   {
     id: 'clock-drop-rollover-minutes', subject: 'the time after so many minutes', source: C,
     rule: 'The child advances the hour on rollover but resets the minute field to zero.',
@@ -954,26 +933,13 @@ export const secondPass = [
     rule: 'The child adds es after a vowel and y instead of simply adding s.',
     fn: s => { const w = String(s).trim().toLowerCase(); return /[aeiou]y$/.test(w) ? `${w}es` : `${w}s`; }
   },
-  {
-    id: 'plural-final-e-add-es', subject: 'plural of the word', source: C,
-    rule: 'The child adds es after every final e instead of adding only s.',
-    fn: s => { const w = String(s).trim().toLowerCase(); return w.endsWith('e') ? `${w}es` : `${w}s`; }
-  },
-  {
-    id: 'plural-f-fe-add-ves', subject: 'plural of the word', source: C,
-    rule: 'The child adds ves after final f or fe instead of replacing the ending.',
-    fn: s => { const w = String(s).trim().toLowerCase(); return /f|fe$/.test(w) ? `${w}ves` : `${w}s`; }
-  },
+
   {
     id: 'plural-add-en', subject: 'plural of the word', source: C,
     rule: 'The child adds en to every noun instead of using its actual plural.',
     fn: s => `${String(s).trim().toLowerCase()}en`
   },
-  {
-    id: 'plural-drop-final-e', subject: 'plural of the word', source: C,
-    rule: 'The child drops a final e before adding s.',
-    fn: s => { const w = String(s).trim().toLowerCase(); return `${w.endsWith('e') ? w.slice(0, -1) : w}s`; }
-  },
+
   {
     id: 'plural-reverse-answer', subject: 'plural of the word', source: C,
     rule: 'The child forms the plural correctly but reverses its letters.',
@@ -1083,11 +1049,7 @@ export const secondPass = [
       return /^[^aeiou]{2}/.test(w) ? 'an' : (/^[aeiou]/.test(w) ? 'an' : 'a');
     }
   },
-  {
-    id: 'article-hyphen', subject: 'a or an before the word', source: C,
-    rule: 'The child uses an before every hyphenated word regardless of its first sound.',
-    fn: s => String(s).includes('-') ? 'an' : (/^[aeiou]/i.test(String(s).trim()) ? 'an' : 'a')
-  },
+
   {
     id: 'article-acronym-a', subject: 'a or an before the word', source: C,
     rule: 'The child uses a before every acronym regardless of how its name begins.',
@@ -1122,13 +1084,7 @@ export const secondPass = [
       return String(Number(out));
     }
   },
-  {
-    id: 'mul-zero-multiplier-as-one', subject: 'multiplication', source: C,
-    rule: 'The child treats a zero multiplier as one.',
-    fn: s => {
-      const m = String(s).match(/(\d+)\s*x\s*(\d+)/i); return m ? String(+m[1] * (+m[2] || 1)) : '';
-    }
-  },
+
   {
     id: 'mul-sum-multiplier-digits', subject: 'multiplication', source: C,
     rule: 'The child adds the digits of the multiplier and multiplies by that sum.',
@@ -1184,14 +1140,7 @@ export const secondPass = [
       const n = v => (v.split('.')[1] || '').split('').reduce((a, d) => a + +d, 0); return n(m[1]) >= n(m[2]) ? m[1] : m[2];
     }
   },
-  {
-    id: 'cmp-more-nonzero-digits', subject: 'which decimal is larger', source: C,
-    rule: 'The child chooses the decimal with more digits that are not zero.',
-    fn: s => {
-      const m = String(s).match(/(\d+(?:\.\d+)?)\s+or\s+(\d+(?:\.\d+)?)/i); if (!m) return '';
-      const n = v => (v.match(/[1-9]/g) || []).length; return n(m[1]) === n(m[2]) ? (+m[1] >= +m[2] ? m[1] : m[2]) : (n(m[1]) > n(m[2]) ? m[1] : m[2]);
-    }
-  },
+
   {
     id: 'cmp-equal-longer', subject: 'which decimal is larger', source: C,
     rule: 'When values are equal, the child chooses the representation with more decimal places.',
