@@ -4,7 +4,7 @@ Goed helps **parents and teachers of children aged 6–11** understand the rule 
 
 **Result:** on 34 pages sealed before the run, Goed predicted 239 of 239 next wrong answers. A list of 363 known mistakes, without Step 5, predicted 151. [See the comparison](#comparison).
 
-**Demo video:** coming before 6 January.
+[Watch the walkthrough](https://youtu.be/8Dx64Hcx9lA)
 
 ![The Goed misfits screen, showing two of Noah’s answers beside their close-up photos](docs/goed-app.png)
 

@@ -7,7 +7,7 @@ const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
 test('the README opens with what Goed is, an app picture, and the demo date', async () => {
   assert.match(readme, /^# Goed/m);
   assert.match(readme, /parents and teachers/i);
-  assert.match(readme, /\*\*Demo video:\*\* coming before 6 January\./);
+  assert.match(readme, /\[Watch the walkthrough\]\(https:\/\/youtu\.be\/8Dx64Hcx9lA\)/);
   assert.match(readme, /!\[[^\]]*\]\(docs\/goed-app\.png\)/);
   await access(new URL('../docs/goed-app.png', import.meta.url));
 });
