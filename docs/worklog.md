@@ -222,3 +222,9 @@
 - Changed: an empty or missing Step 5 item list now normalizes to four blank question/answer rows and keeps the manual-entry heading and enabled submit button.
 - Reason: the typing screen started with no rows, forcing the adult to click “Add a question” four times before entering the minimum useful page.
 - Retest: the updated recovery regression failed on the old empty array and now passes with four blank rows. Chromium empty-read stand-ins at 390 and 1280 pixels showed four lines and an enabled “Check these answers” button. `npm test` passed 54 of 54 tests.
+
+## Part 2 second audit: final sweep
+
+- Changed: no further production changes; reran all four second-audit regressions and browser checks together.
+- Reason: copy, photo layout, flap sizing, and empty-read normalization share the same screens and needed a final integration pass.
+- Retest: all five samples completed at 390, 820, and 1280 pixels. The full rendered-copy audit found no remaining gendered or mis-cased pronouns, undefined text, or name gaps. Noah and uploaded misfit photos passed at 390 and 1280, the flap label passed scroll and bounding-box checks at both widths, and empty readings showed four enabled entry lines at both widths. `npm test` passed 54 of 54 tests; `git diff --check` was clean; no `design/`, `uji/`, or key files were tracked.
