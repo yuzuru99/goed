@@ -33,3 +33,23 @@ test('with two fitting rules the guess separates them', async () => {
   assert.equal(result.guess.q, '2 + 3');
   assert.notEqual(result.separates[0], result.separates[1]);
 });
+
+test('equivalent wordings still produce a guess and practice', async () => {
+  const result = await pickQuestions({
+    pageItems: [{ q: '1 + 1', a: '3' }],
+    candidates: [
+      { js: 's=>String(Number(s.split(" + ")[0])+Number(s.split(" + ")[1])+1)' },
+      { js: 's=>{let p=s.split(" + ");return String(Number(p[0])+Number(p[1])+1);}' }
+    ],
+    proposals: [
+      { q: '2 + 2', right: '4', notice: 'Check the extra one.' },
+      { q: '3 + 3', right: '6', notice: 'Check the extra one.' },
+      { q: '4 + 4', right: '8', notice: 'Check the extra one.' },
+      { q: '5 + 5', right: '10', notice: 'Check the extra one.' }
+    ]
+  });
+  assert.equal(result.guess.q, '2 + 2');
+  assert.equal(result.guess.child, '5');
+  assert.equal(result.practice.length, 3);
+  assert.deepEqual(result.separates, ['5', '5']);
+});

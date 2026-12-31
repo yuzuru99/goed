@@ -54,3 +54,9 @@
 - Test before: the new feedback test failed because the second request had no `candidate` and its misfits had no `child` outputs.
 - Changed: include the candidate rule, steps, and function plus each misfit's actual output and error in the next request and prompt.
 - Test after: `npm test` passed 24 of 24 tests.
+
+### 4. Equivalent rule wordings
+
+- Test before: the new equivalent-wording test failed with no guess because two candidates were always required to disagree.
+- Changed: when all candidates produce the same outputs on the proposed items, choose the guess and practice from their shared behaviour while retaining each wording.
+- Test after: `npm test` passed 25 of 25 tests; equivalent rules now produce a guess and three practice items.
