@@ -1,12 +1,16 @@
 export function normaliseReading(reading) {
+  const sourceItems = Array.isArray(reading?.items) ? reading.items : [];
+  const manual = sourceItems.length === 0;
+  const items = manual ? Array.from({ length: 4 }, () => ({ q: '', a: '', unsure: false })) : sourceItems.map((item) => ({
+    q: String(item?.q ?? '').trim(),
+    a: String(item?.a ?? '').trim(),
+    unsure: item?.unsure ?? false
+  }));
   return {
     name: String(reading?.name ?? '').trim(),
     subject: String(reading?.subject ?? '').trim(),
-    items: Array.isArray(reading?.items) ? reading.items.map((item) => ({
-      q: String(item?.q ?? '').trim(),
-      a: String(item?.a ?? '').trim(),
-      unsure: item?.unsure ?? false
-    })) : []
+    items,
+    manual
   };
 }
 

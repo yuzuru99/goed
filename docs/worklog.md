@@ -216,3 +216,9 @@
 - Changed: reduced the yellow flap’s phone font size and padding and set an explicit line height so the full label fits inside the 110 px flap.
 - Reason: “Our guess is under here” overflowed vertically at 390 pixels.
 - Retest: the new flap regression failed before the phone rule existed and now passes. Chromium measured the closed flap at 390 and 1280 pixels: the text stayed within the yellow box, with no horizontal or vertical scroll overflow. `npm test` passed 54 of 54 tests.
+
+## Part 2 second audit 4: four blank manual-entry lines
+
+- Changed: an empty or missing Step 5 item list now normalizes to four blank question/answer rows and keeps the manual-entry heading and enabled submit button.
+- Reason: the typing screen started with no rows, forcing the adult to click “Add a question” four times before entering the minimum useful page.
+- Retest: the updated recovery regression failed on the old empty array and now passes with four blank rows. Chromium empty-read stand-ins at 390 and 1280 pixels showed four lines and an enabled “Check these answers” button. `npm test` passed 54 of 54 tests.

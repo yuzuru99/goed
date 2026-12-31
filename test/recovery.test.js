@@ -13,9 +13,10 @@ test('a failed check can return to the reading or retry the check', () => {
   assert.deepEqual(actions.map((item) => item.action), ['home', 'back-reading', 'retry-diagnosis', 'choose-picture']);
 });
 
-test('a nameless empty reading is safe and ready for manual entry', () => {
+test('a nameless empty reading starts with four blank manual-entry lines', () => {
   const reading = normaliseReading({ name: '', items: null });
   assert.equal(reading.name, '');
-  assert.deepEqual(reading.items, []);
+  assert.equal(reading.manual, true);
+  assert.deepEqual(reading.items, Array.from({ length: 4 }, () => ({ q: '', a: '', unsure: false })));
   assert.equal(reading.subject, '');
 });

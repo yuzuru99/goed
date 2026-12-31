@@ -195,13 +195,14 @@ function renderReading() {
   const image = state.sample ? `/samples/${state.sample}.jpg` : state.image;
   const uncertainCount = items.filter((item) => item.unsure).length;
   const empty = items.length === 0;
-  document.title = `${empty ? 'Type the answers' : `Check ${name}’s reading`} — Goed`;
+  const manual = state.reading.manual || empty;
+  document.title = `${manual ? 'Type the answers' : `Check ${name}’s reading`} — Goed`;
   main.innerHTML = `
     <section class="reading-layout" aria-labelledby="reading-title">
       <div class="reading-photo paper-frame"><img src="${escapeHtml(image)}" alt="${escapeHtml(name)}’s homework page"></div>
       <div>
-        <h1 id="reading-title">${empty ? 'Type the questions and answers' : `Is this what ${escapeHtml(name)} wrote?`}</h1>
-        <p class="lede">${empty ? 'Goed could not read any answers. Type at least four questions and exactly what your child wrote. Use “Add a question” for each new line.' : `Goed read their handwriting. ${uncertainCount ? `It is not sure about ${uncertainCount === 1 ? 'the answer' : `the ${uncertainCount} answers`} in yellow, so look at ${uncertainCount === 1 ? 'that' : 'those'} first.` : 'Check that every question and answer was read correctly.'} Change anything it got wrong, but leave ${escapeHtml(name)}’s mistakes in.`}</p>
+        <h1 id="reading-title">${manual ? 'Type the questions and answers' : `Is this what ${escapeHtml(name)} wrote?`}</h1>
+        <p class="lede">${manual ? 'Goed could not read any answers. Type at least four questions and exactly what your child wrote. Use “Add a question” for each new line.' : `Goed read their handwriting. ${uncertainCount ? `It is not sure about ${uncertainCount === 1 ? 'the answer' : `the ${uncertainCount} answers`} in yellow, so look at ${uncertainCount === 1 ? 'that' : 'those'} first.` : 'Check that every question and answer was read correctly.'} Change anything it got wrong, but leave ${escapeHtml(name)}’s mistakes in.`}</p>
         <form id="reading-form" class="panel reading-panel" novalidate>
           <div class="reading-list">
             ${items.map((item, index) => `
@@ -213,7 +214,7 @@ function renderReading() {
                 <input class="answer-input handwritten" id="answer-${index}" name="answer-${index}" value="${escapeHtml(item.a)}" autocomplete="off" required>
               </div>`).join('')}
           </div>
-          <div class="reading-actions"><button class="button" type="submit"${empty ? ' disabled' : ''}>${empty ? 'Check these answers' : 'Yes, find their rule'}</button><button class="button button-light" type="button" data-action="add-reading">Add a question</button><button class="button button-light" type="button" data-action="home">Check another page</button></div>
+          <div class="reading-actions"><button class="button" type="submit"${empty ? ' disabled' : ''}>${manual ? 'Check these answers' : 'Yes, find their rule'}</button><button class="button button-light" type="button" data-action="add-reading">Add a question</button><button class="button button-light" type="button" data-action="home">Check another page</button></div>
         </form>
       </div>
     </section>`;
