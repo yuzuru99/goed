@@ -312,7 +312,7 @@ function misfitPhoto(item, readingIndex) {
   if (exact) {
     return `<img class="misfit-sample-photo" src="${exact}" alt="Close-up of ${escapeHtml(item.q)} and the child’s answer">`;
   }
-  return `<div class="misfit-photo-scroll" tabindex="0" role="group" aria-label="Zoomed homework photo. Scroll to inspect the handwriting." data-reading-index="${readingIndex}"><img src="${escapeHtml(state.image)}" alt="Zoomed homework photo"></div><p class="misfit-photo-hint">Scroll the photo to look closer.</p>`;
+  return `<div class="misfit-photo"><div class="misfit-photo-scroll" tabindex="0" role="group" aria-label="Zoomed homework photo. Scroll to inspect the handwriting." data-reading-index="${readingIndex}"><img src="${escapeHtml(state.image)}" alt="Zoomed homework photo"></div><p class="misfit-photo-hint">Scroll the photo to look closer.</p></div>`;
 }
 
 function updateReading(oldQuestion, changes) {

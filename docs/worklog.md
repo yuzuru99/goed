@@ -228,3 +228,12 @@
 - Changed: no further production changes; reran all four second-audit regressions and browser checks together.
 - Reason: copy, photo layout, flap sizing, and empty-read normalization share the same screens and needed a final integration pass.
 - Retest: all five samples completed at 390, 820, and 1280 pixels. The full rendered-copy audit found no remaining gendered or mis-cased pronouns, undefined text, or name gaps. Noah and uploaded misfit photos passed at 390 and 1280, the flap label passed scroll and bounding-box checks at both widths, and empty readings showed four enabled entry lines at both widths. `npm test` passed 54 of 54 tests; `git diff --check` was clean; no `design/`, `uji/`, or key files were tracked.
+
+## Part 3, step 2: misfit layout
+
+- Task: keep every digit in Noah’s two cut-outs and make each uploaded-photo misfit read as one card at 390, 820, and 1280 pixels.
+- Changed: recropped both Noah images to 300 × 330 with bottom margin, and wrapped each uploaded zoom view and its hint in one `.misfit-photo` grid item.
+- Reason: the old 290-pixel crops cut off the answer baseline; at 1280 the hint became the second grid column and pushed the question below the photo.
+- Test before: the new layout regressions failed on the missing wrapper and the 290-pixel crop height.
+- Test after: focused layout tests passed 4 of 4. Chromium checked Noah and uploaded-photo misfits at 390, 820, and 1280 pixels: no horizontal overflow, both hints stayed inside their photo column, and the 1280 question sat beside rather than below the photo. Screenshots confirmed every digit in `310` and `1016` is whole.
+
