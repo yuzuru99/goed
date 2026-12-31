@@ -32,7 +32,7 @@
         }
       ],
       "proposals": [
-        { "q": "52 - 38", "right": "14", "notice": "Check whether the ones column needs to borrow." },
+        { "q": "83 - 57", "right": "26", "notice": "Check whether the ones column needs to borrow." },
         { "q": "63 - 47", "right": "16", "notice": "Try taking the smaller digit from the larger one only after you check the borrowing." },
         { "q": "71 - 58", "right": "13", "notice": "Use ten ones to make the next ten when you subtract." },
         { "q": "84 - 29", "right": "55", "notice": "Count back from 84 and compare your ones digit." },

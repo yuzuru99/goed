@@ -20,6 +20,9 @@ for (const [name, outcome] of Object.entries(expected)) {
       step5: async () => sample.replies[Math.min(call++, sample.replies.length - 1)]
     });
     assert.equal(result.outcome, outcome);
+    if (name === 'mia') {
+      assert.deepEqual(result.guess, { q: '83 - 57', child: '34', right: '26' });
+    }
     if (name === 'ada') {
       assert.equal(sample.replies[0].slip ?? null, null);
       assert.equal(result.slip ?? null, null);

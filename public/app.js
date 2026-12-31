@@ -92,6 +92,7 @@ main.addEventListener('click', async (event) => {
   }
   if (button.dataset.action === 'show-rule') return renderRule();
   if (button.dataset.action === 'back-reading') return renderReading();
+  if (button.dataset.action === 'practice') return renderPractice();
   if (button.dataset.action === 'home' || button.dataset.action === 'cancel') {
     stopChecking();
     focusMain();
@@ -260,6 +261,108 @@ function cropStyle(index) {
 function updateReading(oldQuestion, changes) {
   const index = state.reading.items.findIndex((item) => item.q === oldQuestion);
   if (index >= 0) state.reading.items[index] = { ...state.reading.items[index], ...changes, unsure: false };
+}
+
+function renderRule() {
+  const { name } = state.reading;
+  const diagnosis = state.diagnosis;
+  const guess = diagnosis.guess;
+  const example = state.reading.items.find((item) => item.a !== localAnswer(item.q)) || state.reading.items[0];
+  const correctCount = state.reading.items.filter((item) => localAnswer(item.q) !== null && item.a === localAnswer(item.q)).length;
+  document.title = `${name}’s rule — Goed`;
+  main.innerHTML = `
+    <section class="rule-layout" aria-labelledby="rule-title">
+      <div>
+        <h1 id="rule-title">${escapeHtml(diagnosis.rule)}</h1>
+        <div class="panel worked-panel">
+          <div class="worked-grid">
+            <div class="worked-example handwritten" aria-label="${escapeHtml(example.q)} gives ${escapeHtml(example.a)}">${workedExample(example)}</div>
+            <ol class="rule-steps">${diagnosis.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol>
+          </div>
+        </div>
+        <p class="rule-summary">This gives all ${state.reading.items.length} answers on ${pronoun(name)} page${correctCount ? `, the ${correctCount} right ones too` : ''}. ${escapeHtml(name)} is not careless.</p>
+      </div>
+      <section class="panel guess-panel" aria-labelledby="guess-title">
+        <h2 id="guess-title">See if we are right</h2>
+        <p>Ask ${escapeHtml(name)} to do this one on paper. Our guess is under the flap.</p>
+        <div class="guess-equation"><span>${escapeHtml(guess.q)}</span><span>=</span><div class="answer-box" id="answer-box"><span class="answer-value handwritten" id="answer-value" aria-hidden="true">${escapeHtml(guess.child)}</span><div class="flap" id="guess-flap" aria-hidden="true">Our guess is under here</div></div></div>
+        <label class="answer-label" for="child-answer">What did ${escapeHtml(name)} write?</label>
+        <input class="child-answer handwritten" id="child-answer" autocomplete="off">
+        <p class="answer-feedback" id="answer-feedback" role="status"></p>
+        <div class="guess-actions"><button class="button" id="flap-button" type="button" aria-expanded="false" aria-controls="guess-flap">Lift the flap</button><button class="button button-light" id="practice-button" type="button" data-action="practice" hidden>Get practice for ${escapeHtml(name)}</button><button class="button button-light" id="close-flap" type="button" hidden>Close the flap</button></div>
+      </section>
+    </section>`;
+  main.querySelector('#flap-button').addEventListener('click', () => openFlap());
+  main.querySelector('#close-flap').addEventListener('click', () => closeFlap());
+  focusMain();
+}
+
+function workedExample(item) {
+  const arithmetic = item.q.match(/^(-?\d+)\s*([+\-x])\s*(-?\d+)$/);
+  if (arithmetic) return `<span>${escapeHtml(arithmetic[1])}</span><span>${escapeHtml(arithmetic[2])} ${escapeHtml(arithmetic[3])}</span><span class="worked-line">${escapeHtml(item.a)}</span>`;
+  return `<span>${escapeHtml(item.q)}</span><span class="worked-arrow">→</span><span>${escapeHtml(item.a)}</span>`;
+}
+
+function localAnswer(text) {
+  const clock = text.match(/^(\d{1,2}):(\d{2})\s*\+\s*(\d+)$/);
+  if (clock) {
+    const total = Number(clock[1]) * 60 + Number(clock[2]) + Number(clock[3]);
+    const hours = Math.floor(total / 60);
+    const hour = Number(clock[1]) > 12 ? String(hours % 24).padStart(2, '0') : String(hours % 12 || 12);
+    return `${hour}:${String(total % 60).padStart(2, '0')}`;
+  }
+  const match = text.match(/^(-?\d+(?:\.\d+)?)\s*([+\-x])\s*(-?\d+(?:\.\d+)?)$/);
+  if (!match) return null;
+  const left = Number(match[1]);
+  const right = Number(match[3]);
+  return String(match[2] === '+' ? left + right : match[2] === '-' ? left - right : left * right);
+}
+
+async function openFlap() {
+  const flap = main.querySelector('#guess-flap');
+  const button = main.querySelector('#flap-button');
+  flap.style.transform = 'rotateX(110deg)';
+  flap.setAttribute('aria-hidden', 'true');
+  main.querySelector('#answer-value').setAttribute('aria-hidden', 'false');
+  button.setAttribute('aria-expanded', 'true');
+  button.hidden = true;
+  main.querySelector('#practice-button').hidden = false;
+  main.querySelector('#close-flap').hidden = false;
+  const answer = main.querySelector('#child-answer').value.trim();
+  if (answer) {
+    main.querySelector('#answer-feedback').textContent = 'Checking that answer…';
+    try {
+      const result = await api('/api/answer', { diagnosis: state.diagnosis, answer });
+      state.diagnosis.rules = result.rules;
+      if (!result.holds && result.rules.length === 1) {
+        state.diagnosis.rule = result.rules[0].rule;
+        state.diagnosis.steps = result.rules[0].steps || [];
+      }
+      main.querySelector('#answer-feedback').textContent = result.holds && result.rules.length === 1
+        ? `${state.reading.name} wrote ${answer} too. The rule holds.`
+        : result.message;
+    } catch (error) {
+      main.querySelector('#answer-feedback').textContent = error.message;
+    }
+  } else {
+    main.querySelector('#answer-feedback').textContent = `Ask ${state.reading.name} first, then type what ${pronoun(state.reading.name)} wrote.`;
+  }
+  main.querySelector('#practice-button').focus();
+}
+
+function closeFlap() {
+  main.querySelector('#guess-flap').style.transform = '';
+  main.querySelector('#answer-value').setAttribute('aria-hidden', 'true');
+  const button = main.querySelector('#flap-button');
+  button.hidden = false;
+  button.setAttribute('aria-expanded', 'false');
+  main.querySelector('#practice-button').hidden = true;
+  main.querySelector('#close-flap').hidden = true;
+  button.focus();
+}
+
+function renderPractice() {
+  main.innerHTML = '<section class="panel"><h1>Practice screen</h1><p>Next: three questions and a print-only page.</p></section>';
 }
 
 function renderOutcome() {
