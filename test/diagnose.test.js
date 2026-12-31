@@ -63,6 +63,22 @@ test('a nearly right first rule does not stop a later full rule', async () => {
   assert.equal(result.rounds, 2);
 });
 
+test('feedback includes the candidate function and its actual outputs', async () => {
+  const calls = [];
+  const wrongJs = 's=>"0"';
+  await diagnose({
+    items: page,
+    step5: async (request) => {
+      calls.push(request);
+      return calls.length === 1
+        ? { rules: [{ rule: 'Wrong.', steps: [], js: wrongJs }], proposals }
+        : good;
+    }
+  });
+  assert.equal(calls[1].candidate.js, wrongJs);
+  assert.deepEqual(calls[1].misfits.map((item) => item.child), ['0', '0', '0', '0']);
+});
+
 test('two fitting rules are separated by the guess and the answer drops one', async () => {
   const add = 's=>{let p=s.split(" + ");return String(Number(p[0])+Number(p[1]));}';
   const multiply = 's=>{let p=s.split(" + ");return String(Number(p[0])*Number(p[1]));}';

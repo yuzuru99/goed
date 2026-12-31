@@ -48,3 +48,9 @@
 - Test before: the new regression failed with `nearly` on round 1 even though round 2 contained a full rule.
 - Changed: keep the best nearly-right candidate while later rounds run; return `nearly` only after four rounds or when Step 5 has no better candidate.
 - Test after: `npm test` passed 23 of 23 tests; the new case now returns `fits` on round 2.
+
+### 3. Richer feedback for Step 5
+
+- Test before: the new feedback test failed because the second request had no `candidate` and its misfits had no `child` outputs.
+- Changed: include the candidate rule, steps, and function plus each misfit's actual output and error in the next request and prompt.
+- Test after: `npm test` passed 24 of 24 tests.
