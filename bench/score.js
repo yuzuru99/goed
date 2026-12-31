@@ -7,7 +7,7 @@ export function majorityAnswer(values) {
     counts.set(value, (counts.get(value) || 0) + 1);
   }
   const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1]);
-  if (!ranked.length || (ranked.length > 1 && ranked[0][1] === ranked[1][1])) return null;
+  if (!ranked.length) return null;
   return ranked[0][0];
 }
 
@@ -102,13 +102,16 @@ export async function scorePhotos({ photos, diagnose, read }) {
     let exact = 0;
     let misread = 0;
     let unsure = 0;
-    photo.items.forEach((expected, index) => {
-      const item = items[index];
+    const remaining = new Set(items.map((_, index) => index));
+    for (const [position, expected] of photo.items.entries()) {
+      let index = items.findIndex((item, candidate) => remaining.has(candidate) && item?.q === expected.q);
+      if (index < 0 && remaining.has(position)) index = position;
+      const item = index === undefined ? undefined : items[index];
+      remaining.delete(index);
       if (item?.q === expected.q && item?.a === expected.a) exact += 1;
       else misread += 1;
-      if (item?.unsure) unsure += 1;
-    });
-    misread += Math.max(0, items.length - photo.items.length);
+    }
+    misread += remaining.size;
     unsure = items.filter((item) => item?.unsure).length;
     reading.exact += exact;
     reading.misread += misread;
@@ -118,7 +121,7 @@ export async function scorePhotos({ photos, diagnose, read }) {
     const missing = (photo.next || []).filter((item) => !answered.has(item.q)).map((item) => ({ q: item.q, expected: item.child, predicted: null }));
     const misses = [...predictions, ...missing].filter((item) => item.predicted !== item.expected);
     next.hit += (photo.next || []).length - misses.length;
-    next.total += predictions.length;
+    next.total += (photo.next || []).length;
     rows.push({ id: photo.id, exact, misread, unsure, outcome: diagnosis.outcome, hit: (photo.next || []).length - misses.length, total: (photo.next || []).length, misses, elapsedMs: Date.now() - started });
   }
   return { reading, next, pages: rows, errors };
