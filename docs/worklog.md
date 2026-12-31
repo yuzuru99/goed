@@ -354,3 +354,11 @@ The two single replies that failed: one said that everything is right about a pa
 - Reason: the app diagnoses with the subject Step 5 returned while reading, not the benchmark file's label, and scoring needs a callable reader rather than a Promise.
 - Test before: the new live-to-replay photo regression failed with `photo1: read is not a function`; the audit also found the subject-label mismatch.
 - Test after: the focused photo regression passed 1 of 1, including offline reuse with no extra requests; `npm test` passed 303 of 303.
+
+## Textbook opponent second pass
+
+- Task: take a second procedure-by-procedure pass through every subject and strengthen the fixed opponent without losing existing mistakes.
+- Changed: expanded the catalog from 162 to 343 mistakes across 14 subjects, using `bench/textbook-second-pass.js` and `test/textbook-examples.js`; renamed the ten and time subjects and added `round to the nearest hundred`. Rebuilt every thirty-item separation set, added count-floor and checked-source regressions, and corrected unconfirmed publication labels to “common classroom observation”. This pass was made with the practice pages in `bench/practice/` in view, and before the final pages were there.
+- Reason: the old list was thin outside subtraction, and a public comparison needs the opponent to cover carrying, borrowing, place value, zero, rollover, fraction and word meanings, and overgeneral spelling rules as well as the observed practice mistakes.
+- Test before: the catalog had 162 mistakes; the initial full run passed 302 of 303 tests, with one unrelated pre-existing `bench-run.test.js` failure.
+- Test after: `node --test test/textbook.test.js` passed 373 of 373 before the final source/count regressions; final `npm test` passed 488 of 488, including two hand-worked examples per function, no-throw and thirty-item separation checks for every subject, count floors, checked source labels, and QuickJS self-containment. `git diff --check` was clean.

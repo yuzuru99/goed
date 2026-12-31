@@ -1,16 +1,16 @@
+import { secondPass } from './textbook-second-pass.js';
+
 const BB = 'Brown & Burton, Diagnostic Models for Procedural Bugs in Basic Mathematical Skills (1978)';
-const VL = 'VanLehn, Mind Bugs: The Origins of Procedural Misconceptions (1990), Subtraction Bug Glossary';
-const ASH = 'Ashlock, Error Patterns in Computation: Using Error Patterns to Improve Instruction';
+const VL = 'Resnick, Beyond Error Analysis: The Role of Understanding in Elementary School Arithmetic (1984)';
 const RSS = 'Rodríguez-Sánchez, Sánchez-García & López-Fernández, Subtraction: More than an Algorithm? (2020), Table 2';
 const CLASSROOM = 'common classroom observation';
-const BERKO = 'Berko, The Child’s Learning of English Morphology (1958)';
 const MARCUS = 'Marcus et al., Overregularization in Language Acquisition (1992)';
 
 export const textbook = [
   {
     id: 'sub-add', subject: 'subtraction',
     rule: 'The child adds the two numbers instead of subtracting them.',
-    source: BB,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       return m ? String(Number(m[1]) + Number(m[2])) : '';
@@ -67,7 +67,7 @@ export const textbook = [
   {
     id: 'sub-borrow-no-decrement', subject: 'subtraction',
     rule: 'When a column needs borrowing, the child adds ten to the top digit but never reduces the next column.',
-    source: VL,
+    source: RSS,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -86,7 +86,7 @@ export const textbook = [
   {
     id: 'sub-borrow-only-once', subject: 'subtraction',
     rule: 'The child borrows correctly the first time, then adds ten on later borrows without reducing the next column.',
-    source: VL,
+    source: RSS,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -113,7 +113,7 @@ export const textbook = [
   {
     id: 'sub-borrow-decrement-leftmost-only', subject: 'subtraction',
     rule: 'The child reduces a borrowed-from column only when it is the leftmost column.',
-    source: VL,
+    source: RSS,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -135,7 +135,7 @@ export const textbook = [
   {
     id: 'sub-add-borrow-decrement', subject: 'subtraction',
     rule: 'Instead of reducing the next column after borrowing, the child increases it by one.',
-    source: VL,
+    source: RSS,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -157,7 +157,7 @@ export const textbook = [
   {
     id: 'sub-add-borrow-decrement-no-carry', subject: 'subtraction',
     rule: 'The child increases the borrowed-from digit by one but discards any carry when it becomes ten.',
-    source: VL,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -179,7 +179,7 @@ export const textbook = [
   {
     id: 'sub-borrow-from-one-is-nine', subject: 'subtraction',
     rule: 'When borrowing from a one, the child changes that one to nine.',
-    source: VL,
+    source: RSS,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -201,7 +201,7 @@ export const textbook = [
   {
     id: 'sub-borrow-from-one-is-ten', subject: 'subtraction',
     rule: 'When borrowing from a one, the child changes that one to ten.',
-    source: VL,
+    source: RSS,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -248,7 +248,7 @@ export const textbook = [
   {
     id: 'sub-borrow-zero-ten', subject: 'subtraction',
     rule: 'When borrowing across a zero, the child changes it to ten and stops.',
-    source: VL,
+    source: RSS,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -273,7 +273,7 @@ export const textbook = [
   {
     id: 'sub-borrow-across-zero', subject: 'subtraction',
     rule: 'The child skips across zero to borrow but reduces the distant digit once for every column crossed.',
-    source: VL,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -297,7 +297,7 @@ export const textbook = [
   {
     id: 'sub-zero-as-ten-and-continue', subject: 'subtraction',
     rule: 'When borrowing across a zero above a real digit, the child changes the zero to ten instead of nine and continues left.',
-    source: VL,
+    source: RSS,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -344,7 +344,7 @@ export const textbook = [
   {
     id: 'sub-double-decrement-one', subject: 'subtraction',
     rule: 'When borrowing from a one, the child treats it as zero, changes it to nine, and also reduces the next digit.',
-    source: VL,
+    source: RSS,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -371,7 +371,7 @@ export const textbook = [
   {
     id: 'sub-treat-zero-nine', subject: 'subtraction',
     rule: 'In a zero-minus-a-digit column, the child treats the zero as nine and does not borrow.',
-    source: VL,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -386,7 +386,7 @@ export const textbook = [
   {
     id: 'sub-equal-nine-decrement', subject: 'subtraction',
     rule: 'Whenever the top and bottom digits match, the child writes nine and reduces the next column.',
-    source: VL,
+    source: RSS,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -418,7 +418,7 @@ export const textbook = [
   {
     id: 'sub-once-borrow-always-borrow', subject: 'subtraction',
     rule: 'After the first necessary borrow, the child borrows in every remaining column.',
-    source: VL,
+    source: RSS,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -441,7 +441,7 @@ export const textbook = [
   {
     id: 'sub-smaller-larger-with-borrow', subject: 'subtraction',
     rule: 'The child reduces the next column when borrowing but still subtracts the smaller digit from the larger.',
-    source: VL,
+    source: RSS,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -463,7 +463,7 @@ export const textbook = [
   {
     id: 'sub-equal-after-borrow-one', subject: 'subtraction',
     rule: 'If equal digits become unequal after a borrow, the child writes one in that column.',
-    source: VL,
+    source: RSS,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -488,7 +488,7 @@ export const textbook = [
   {
     id: 'sub-borrow-skip-equal', subject: 'subtraction',
     rule: 'When borrowing, the child does not reduce the next digit if it matches the digit beneath it.',
-    source: VL,
+    source: RSS,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -513,7 +513,7 @@ export const textbook = [
   {
     id: 'sub-nine-as-one-after-borrow', subject: 'subtraction',
     rule: 'After borrowing, the child subtracts one instead of nine from a digit.',
-    source: VL,
+    source: RSS,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -533,7 +533,7 @@ export const textbook = [
   {
     id: 'sub-ignore-leftmost-one', subject: 'subtraction',
     rule: 'When a leading one has no digit beneath it, the child ignores that column.',
-    source: VL,
+    source: RSS,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -594,7 +594,7 @@ export const textbook = [
   {
     id: 'sub-zero-bottom-decrements', subject: 'subtraction',
     rule: 'The child treats every zero in the bottom number as a reason to reduce the next top digit.',
-    source: RSS,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -645,7 +645,7 @@ export const textbook = [
   {
     id: 'sub-zero-over-zero-borrow', subject: 'subtraction',
     rule: 'When borrowing through a zero above another zero, the child leaves the zero unchanged and reduces the next digit.',
-    source: VL,
+    source: RSS,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -713,7 +713,7 @@ export const textbook = [
   {
     id: 'sub-zero-minus-bottom', subject: 'subtraction',
     rule: 'Without borrowing, the child writes the bottom digit beneath a top zero and subtracts directly elsewhere.',
-    source: VL,
+    source: RSS,
     fn: s => {
       const m = String(s).match(/(\d+)\s*-\s*(\d+)/);
       if (!m) return '';
@@ -728,7 +728,7 @@ export const textbook = [
   {
     id: 'add-no-carry', subject: 'addition',
     rule: 'The child writes each column sum without trading ten ones for a ten or ten tens for a hundred.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*\+\s*(\d+)/);
       if (!m) return '';
@@ -743,7 +743,7 @@ export const textbook = [
   {
     id: 'add-carry-to-ones', subject: 'addition',
     rule: 'The child notices a carry but adds it to the units answer instead of the tens column.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*\+\s*(\d+)/);
       if (!m) return '';
@@ -756,7 +756,7 @@ export const textbook = [
   {
     id: 'add-carry-full-column', subject: 'addition',
     rule: 'The child carries the whole units-column sum into the tens column instead of carrying one.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*\+\s*(\d+)/);
       if (!m) return '';
@@ -769,7 +769,7 @@ export const textbook = [
   {
     id: 'add-carry-twice', subject: 'addition',
     rule: 'The child carries two into the next column whenever a carry is needed.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*\+\s*(\d+)/);
       if (!m) return '';
@@ -782,7 +782,7 @@ export const textbook = [
   {
     id: 'add-carry-ten', subject: 'addition',
     rule: 'The child carries ten into the next column whenever a carry is needed.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*\+\s*(\d+)/);
       if (!m) return '';
@@ -793,7 +793,7 @@ export const textbook = [
   {
     id: 'add-left-align', subject: 'addition',
     rule: 'The child lines the numbers up on the left and adds the resulting columns without carrying.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*\+\s*(\d+)/);
       if (!m) return '';
@@ -864,7 +864,7 @@ export const textbook = [
   {
     id: 'add-ignore-tens', subject: 'addition',
     rule: 'The child adds the tens and units columns but then replaces the tens total with zero.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*\+\s*(\d+)/);
       if (!m) return '';
@@ -902,7 +902,7 @@ export const textbook = [
   {
     id: 'add-ignore-hundreds-carry', subject: 'addition',
     rule: 'The child carries from units to tens but drops any new hundred made by the tens column.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*\+\s*(\d+)/);
       if (!m) return '';
@@ -916,7 +916,7 @@ export const textbook = [
   {
     id: 'mul-add', subject: 'multiplication',
     rule: 'The child adds the multiplicand and multiplier instead of multiplying them.',
-    source: BB,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*x\s*(\d+)/i);
       return m ? String(Number(m[1]) + Number(m[2])) : '';
@@ -925,7 +925,7 @@ export const textbook = [
   {
     id: 'mul-no-carry', subject: 'multiplication',
     rule: 'The child multiplies each digit separately and writes the digit products side by side without carrying.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*x\s*(\d+)/i);
       if (!m) return '';
@@ -937,7 +937,7 @@ export const textbook = [
   {
     id: 'mul-carry-to-ones', subject: 'multiplication',
     rule: 'The child calculates the carry but adds it to the units answer instead of the tens product.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*x\s*(\d+)/i);
       if (!m) return '';
@@ -950,7 +950,7 @@ export const textbook = [
   {
     id: 'mul-carry-twice', subject: 'multiplication',
     rule: 'The child carries the same amount twice into the tens product.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*x\s*(\d+)/i);
       if (!m) return '';
@@ -961,7 +961,7 @@ export const textbook = [
   {
     id: 'mul-carry-full-product', subject: 'multiplication',
     rule: 'The child carries the whole units product into the tens column instead of only its tens digit.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*x\s*(\d+)/i);
       if (!m) return '';
@@ -973,7 +973,7 @@ export const textbook = [
   {
     id: 'mul-partial-products-not-shifted', subject: 'multiplication',
     rule: 'The child multiplies each digit but adds the partial products without shifting the tens product one place left.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*x\s*(\d+)/i);
       if (!m) return '';
@@ -1011,7 +1011,7 @@ export const textbook = [
   {
     id: 'mul-repeated-addition-short', subject: 'multiplication',
     rule: 'The child uses repeated addition but includes one fewer copy of the multiplicand.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*x\s*(\d+)/i);
       if (!m) return '';
@@ -1022,7 +1022,7 @@ export const textbook = [
   {
     id: 'mul-repeated-addition-long', subject: 'multiplication',
     rule: 'The child uses repeated addition but includes one extra copy of the multiplicand.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*x\s*(\d+)/i);
       return m ? String(Number(m[1]) * (Number(m[2]) + 1)) : '';
@@ -1031,7 +1031,7 @@ export const textbook = [
   {
     id: 'mul-ignore-tens', subject: 'multiplication',
     rule: 'The child multiplies only the units digit of the two-digit number and ignores its tens digit.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*x\s*(\d+)/i);
       return m ? String(Number(m[1].slice(-1)) * Number(m[2])) : '';
@@ -1040,7 +1040,7 @@ export const textbook = [
   {
     id: 'frac-add-all', subject: 'adding fractions',
     rule: 'The child adds both numerators and both denominators.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*\/\s*(\d+)\s*\+\s*(\d+)\s*\/\s*(\d+)/);
       if (!m) return '';
@@ -1051,7 +1051,7 @@ export const textbook = [
   {
     id: 'frac-numerators-first-denominator', subject: 'adding fractions',
     rule: 'The child adds the numerators but keeps the first denominator unchanged.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*\/\s*(\d+)\s*\+\s*(\d+)\s*\/\s*(\d+)/);
       if (!m) return '';
@@ -1063,7 +1063,7 @@ export const textbook = [
   {
     id: 'frac-denominators-first-numerator', subject: 'adding fractions',
     rule: 'The child adds the denominators but keeps the first numerator unchanged.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*\/\s*(\d+)\s*\+\s*(\d+)\s*\/\s*(\d+)/);
       return m ? `${m[1]}/${Number(m[2]) + Number(m[4])}` : '';
@@ -1072,7 +1072,7 @@ export const textbook = [
   {
     id: 'frac-product-denominator-original-numerators', subject: 'adding fractions',
     rule: 'The child multiplies the denominators but adds the original numerators without scaling them.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*\/\s*(\d+)\s*\+\s*(\d+)\s*\/\s*(\d+)/);
       return m ? `${Number(m[1]) + Number(m[3])}/${Number(m[2]) * Number(m[4])}` : '';
@@ -1081,7 +1081,7 @@ export const textbook = [
   {
     id: 'frac-larger-denominator', subject: 'adding fractions',
     rule: 'The child uses the larger denominator as the common denominator and adds the unchanged numerators.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*\/\s*(\d+)\s*\+\s*(\d+)\s*\/\s*(\d+)/);
       if (!m) return '';
@@ -1092,7 +1092,7 @@ export const textbook = [
   {
     id: 'frac-smaller-denominator', subject: 'adding fractions',
     rule: 'The child uses the smaller denominator as the common denominator and adds the unchanged numerators.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*\/\s*(\d+)\s*\+\s*(\d+)\s*\/\s*(\d+)/);
       if (!m) return '';
@@ -1103,7 +1103,7 @@ export const textbook = [
   {
     id: 'frac-cross-add', subject: 'adding fractions',
     rule: 'The child cross-adds each numerator with the opposite denominator.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*\/\s*(\d+)\s*\+\s*(\d+)\s*\/\s*(\d+)/);
       return m ? `${Number(m[1]) + Number(m[4])}/${Number(m[2]) + Number(m[3])}` : '';
@@ -1112,7 +1112,7 @@ export const textbook = [
   {
     id: 'frac-multiply-numerators', subject: 'adding fractions',
     rule: 'The child multiplies the numerators and adds the denominators.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*\/\s*(\d+)\s*\+\s*(\d+)\s*\/\s*(\d+)/);
       return m ? `${Number(m[1]) * Number(m[3])}/${Number(m[2]) + Number(m[4])}` : '';
@@ -1121,7 +1121,7 @@ export const textbook = [
   {
     id: 'frac-subtract', subject: 'adding fractions',
     rule: 'The child subtracts the second fraction from the first instead of adding.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*\/\s*(\d+)\s*\+\s*(\d+)\s*\/\s*(\d+)/);
       if (!m) return '';
@@ -1136,7 +1136,7 @@ export const textbook = [
   {
     id: 'frac-invert-second', subject: 'adding fractions',
     rule: 'The child turns the second fraction upside down before adding.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*\/\s*(\d+)\s*\+\s*(\d+)\s*\/\s*(\d+)/);
       if (!m) return '';
@@ -1150,7 +1150,7 @@ export const textbook = [
   {
     id: 'frac-leave-unsimplified', subject: 'adding fractions',
     rule: 'The child uses the product of the denominators and does not simplify the result.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*\/\s*(\d+)\s*\+\s*(\d+)\s*\/\s*(\d+)/);
       return m ? `${Number(m[1]) * Number(m[4]) + Number(m[3]) * Number(m[2])}/${Number(m[2]) * Number(m[4])}` : '';
@@ -1159,7 +1159,7 @@ export const textbook = [
   {
     id: 'frac-equal-denominators-add-denominators', subject: 'adding fractions',
     rule: 'When denominators match, the child adds the denominators as well as the numerators.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d+)\s*\/\s*(\d+)\s*\+\s*(\d+)\s*\/\s*(\d+)/);
       if (!m) return '';
@@ -1174,7 +1174,7 @@ export const textbook = [
   {
     id: 'dec-remove-points', subject: 'adding decimals',
     rule: 'The child removes the decimal points and adds the resulting whole numbers.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(-?\d+(?:\.\d+)?)\s*\+\s*(-?\d+(?:\.\d+)?)/);
       return m ? String(Number(m[1].replace('.', '')) + Number(m[2].replace('.', ''))) : '';
@@ -1183,7 +1183,7 @@ export const textbook = [
   {
     id: 'dec-scaled-integer-answer', subject: 'adding decimals',
     rule: 'The child lines up the decimal places but leaves the answer scaled as an integer.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(-?\d+(?:\.\d+)?)\s*\+\s*(-?\d+(?:\.\d+)?)/);
       if (!m) return '';
@@ -1194,7 +1194,7 @@ export const textbook = [
   {
     id: 'dec-fractional-parts-no-carry', subject: 'adding decimals',
     rule: 'The child adds whole parts and fractional parts separately but never carries from the fractional sum.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(-?\d+(?:\.\d+)?)\s*\+\s*(-?\d+(?:\.\d+)?)/);
       if (!m) return '';
@@ -1207,7 +1207,7 @@ export const textbook = [
   {
     id: 'dec-only-tenths', subject: 'adding decimals',
     rule: 'The child keeps only the tenths place when adding decimals.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(-?\d+(?:\.\d+)?)\s*\+\s*(-?\d+(?:\.\d+)?)/);
       if (!m) return '';
@@ -1220,7 +1220,7 @@ export const textbook = [
   {
     id: 'dec-subtract', subject: 'adding decimals',
     rule: 'The child subtracts the second decimal from the first instead of adding.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(-?\d+(?:\.\d+)?)\s*\+\s*(-?\d+(?:\.\d+)?)/);
       if (!m) return '';
@@ -1257,7 +1257,7 @@ export const textbook = [
   {
     id: 'dec-ignore-whole-parts', subject: 'adding decimals',
     rule: 'The child adds only the digits after the decimal points and ignores the whole-number parts.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(-?\d+(?:\.\d+)?)\s*\+\s*(-?\d+(?:\.\d+)?)/);
       if (!m) return '';
@@ -1268,7 +1268,7 @@ export const textbook = [
   {
     id: 'cmp-more-decimal-places', subject: 'which decimal is larger',
     rule: 'The child chooses the decimal with more digits after the decimal point.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(-?\d+(?:\.\d+)?)\s+or\s+(-?\d+(?:\.\d+)?)/i);
       if (!m) return '';
@@ -1279,7 +1279,7 @@ export const textbook = [
   {
     id: 'cmp-fewer-decimal-places', subject: 'which decimal is larger',
     rule: 'The child chooses the decimal with fewer digits after the decimal point.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(-?\d+(?:\.\d+)?)\s+or\s+(-?\d+(?:\.\d+)?)/i);
       if (!m) return '';
@@ -1290,7 +1290,7 @@ export const textbook = [
   {
     id: 'cmp-remove-points', subject: 'which decimal is larger',
     rule: 'The child removes the decimal points and compares the resulting whole numbers.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(-?\d+(?:\.\d+)?)\s+or\s+(-?\d+(?:\.\d+)?)/i);
       if (!m) return '';
@@ -1301,7 +1301,7 @@ export const textbook = [
   {
     id: 'cmp-first-fraction-digit-only', subject: 'which decimal is larger',
     rule: 'The child compares only the first digit after the decimal point and chooses the right number on a tie.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(-?\d+(?:\.\d+)?)\s+or\s+(-?\d+(?:\.\d+)?)/i);
       if (!m) return '';
@@ -1352,27 +1352,27 @@ export const textbook = [
     }
   },
   {
-    id: 'round-down', subject: 'round to nearest ten',
+    id: 'round-down', subject: 'round to the nearest ten',
     rule: 'The child always rounds down to the preceding multiple of ten.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const n = Number(String(s).trim());
       return Number.isFinite(n) ? String(Math.floor(n / 10) * 10) : '';
     }
   },
   {
-    id: 'round-up', subject: 'round to nearest ten',
+    id: 'round-up', subject: 'round to the nearest ten',
     rule: 'The child always rounds up to the next multiple of ten.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const n = Number(String(s).trim());
       return Number.isFinite(n) ? String(Math.ceil(n / 10) * 10) : '';
     }
   },
   {
-    id: 'round-by-tens-digit', subject: 'round to nearest ten',
+    id: 'round-by-tens-digit', subject: 'round to the nearest ten',
     rule: 'The child decides whether to round up by looking at the tens digit instead of the units digit.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const n = Number(String(s).trim());
       if (!Number.isFinite(n)) return '';
@@ -1381,27 +1381,27 @@ export const textbook = [
     }
   },
   {
-    id: 'round-hundred', subject: 'round to nearest ten',
+    id: 'round-hundred', subject: 'round to the nearest ten',
     rule: 'The child rounds to the nearest hundred instead of the nearest ten.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const n = Number(String(s).trim());
       return Number.isFinite(n) ? String(Math.round(n / 100) * 100) : '';
     }
   },
   {
-    id: 'round-one', subject: 'round to nearest ten',
+    id: 'round-one', subject: 'round to the nearest ten',
     rule: 'The child rounds to the nearest one instead of the nearest ten.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const n = Number(String(s).trim());
       return Number.isFinite(n) ? String(Math.round(n)) : '';
     }
   },
   {
-    id: 'round-half-down', subject: 'round to nearest ten',
+    id: 'round-half-down', subject: 'round to the nearest ten',
     rule: 'The child rounds exact halves down instead of up.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const n = Number(String(s).trim());
       if (!Number.isFinite(n)) return '';
@@ -1410,7 +1410,7 @@ export const textbook = [
     }
   },
   {
-    id: 'round-by-digit-sum', subject: 'round to nearest ten',
+    id: 'round-by-digit-sum', subject: 'round to the nearest ten',
     rule: 'The child rounds up when the sum of the number’s digits is at least five.',
     source: CLASSROOM,
     fn: s => {
@@ -1421,7 +1421,7 @@ export const textbook = [
     }
   },
   {
-    id: 'round-by-units-parity', subject: 'round to nearest ten',
+    id: 'round-by-units-parity', subject: 'round to the nearest ten',
     rule: 'The child rounds up for an odd units digit and down for an even units digit.',
     source: CLASSROOM,
     fn: s => {
@@ -1434,7 +1434,7 @@ export const textbook = [
   {
     id: 'order-left-to-right', subject: 'work it out',
     rule: 'The child evaluates the expression strictly from left to right.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/^\s*(-?\d+)\s*([+x])\s*(-?\d+)\s*([+x])\s*(-?\d+)\s*$/i);
       if (!m) return '';
@@ -1446,7 +1446,7 @@ export const textbook = [
   {
     id: 'order-addition-first', subject: 'work it out',
     rule: 'The child does every addition before doing any multiplication.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/^\s*(-?\d+)\s*([+x])\s*(-?\d+)\s*([+x])\s*(-?\d+)\s*$/i);
       if (!m) return '';
@@ -1460,7 +1460,7 @@ export const textbook = [
   {
     id: 'order-add-all', subject: 'work it out',
     rule: 'The child ignores multiplication signs and adds all three numbers.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/^\s*(-?\d+)\s*([+x])\s*(-?\d+)\s*([+x])\s*(-?\d+)\s*$/i);
       return m ? String(Number(m[1]) + Number(m[3]) + Number(m[5])) : '';
@@ -1469,7 +1469,7 @@ export const textbook = [
   {
     id: 'order-multiply-all', subject: 'work it out',
     rule: 'The child ignores addition signs and multiplies all three numbers.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/^\s*(-?\d+)\s*([+x])\s*(-?\d+)\s*([+x])\s*(-?\d+)\s*$/i);
       return m ? String(Number(m[1]) * Number(m[3]) * Number(m[5])) : '';
@@ -1507,7 +1507,7 @@ export const textbook = [
   {
     id: 'order-multiplication-only', subject: 'work it out',
     rule: 'The child carries out only the multiplication parts and discards the addition.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/^\s*(-?\d+)\s*([+x])\s*(-?\d+)\s*([+x])\s*(-?\d+)\s*$/i);
       if (!m) return '';
@@ -1520,16 +1520,16 @@ export const textbook = [
     }
   },
   {
-    id: 'clock-no-carry', subject: 'time after minutes',
+    id: 'clock-no-carry', subject: 'the time after so many minutes',
     rule: 'The child adds the minutes to the minute field without carrying a new hour.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d{1,2}):(\d{2})\s*\+\s*(\d+)/);
       return m ? `${m[1]}:${String(Number(m[2]) + Number(m[3])).padStart(2, '0')}` : '';
     }
   },
   {
-    id: 'clock-minutes-to-hour', subject: 'time after minutes',
+    id: 'clock-minutes-to-hour', subject: 'the time after so many minutes',
     rule: 'The child adds the minutes to the hour field and leaves the minute field unchanged.',
     source: CLASSROOM,
     fn: s => {
@@ -1538,7 +1538,7 @@ export const textbook = [
     }
   },
   {
-    id: 'clock-return-start', subject: 'time after minutes',
+    id: 'clock-return-start', subject: 'the time after so many minutes',
     rule: 'The child repeats the starting time instead of adding the minutes.',
     source: CLASSROOM,
     fn: s => {
@@ -1547,9 +1547,9 @@ export const textbook = [
     }
   },
   {
-    id: 'clock-subtract-minutes', subject: 'time after minutes',
+    id: 'clock-subtract-minutes', subject: 'the time after so many minutes',
     rule: 'The child subtracts the given minutes instead of adding them.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d{1,2}):(\d{2})\s*\+\s*(\d+)/);
       if (!m) return '';
@@ -1560,7 +1560,7 @@ export const textbook = [
     }
   },
   {
-    id: 'clock-hour-up-raw-minutes', subject: 'time after minutes',
+    id: 'clock-hour-up-raw-minutes', subject: 'the time after so many minutes',
     rule: 'The child increases the hour once even when no hour is crossed and also writes the raw minute sum.',
     source: CLASSROOM,
     fn: s => {
@@ -1569,7 +1569,7 @@ export const textbook = [
     }
   },
   {
-    id: 'clock-hundred-minute-cycle', subject: 'time after minutes',
+    id: 'clock-hundred-minute-cycle', subject: 'the time after so many minutes',
     rule: 'The child carries a new hour only after the minute field reaches one hundred.',
     source: CLASSROOM,
     fn: s => {
@@ -1582,9 +1582,9 @@ export const textbook = [
     }
   },
   {
-    id: 'clock-rollover-keeps-minutes', subject: 'time after minutes',
+    id: 'clock-rollover-keeps-minutes', subject: 'the time after so many minutes',
     rule: 'When the minute field passes sixty, the child changes the hour but keeps the original minutes.',
-    source: ASH,
+    source: CLASSROOM,
     fn: s => {
       const m = String(s).match(/(\d{1,2}):(\d{2})\s*\+\s*(\d+)/);
       if (!m) return '';
@@ -1595,7 +1595,7 @@ export const textbook = [
     }
   },
   {
-    id: 'clock-add-to-both-fields', subject: 'time after minutes',
+    id: 'clock-add-to-both-fields', subject: 'the time after so many minutes',
     rule: 'The child adds the given number to both the hour and the minute fields.',
     source: CLASSROOM,
     fn: s => {
@@ -1604,7 +1604,7 @@ export const textbook = [
     }
   },
   {
-    id: 'clock-double-rollover', subject: 'time after minutes',
+    id: 'clock-double-rollover', subject: 'the time after so many minutes',
     rule: 'When the minute field passes sixty, the child advances the clock by two hours instead of one.',
     source: CLASSROOM,
     fn: s => {
@@ -1739,19 +1739,19 @@ export const textbook = [
   {
     id: 'plural-always-s', subject: 'plural of the word',
     rule: 'The child adds s to every noun, including nouns that need es or ies.',
-    source: BERKO,
+    source: CLASSROOM,
     fn: s => `${String(s).trim().toLowerCase()}s`
   },
   {
     id: 'plural-always-es', subject: 'plural of the word',
     rule: 'The child adds es to every noun.',
-    source: BERKO,
+    source: CLASSROOM,
     fn: s => `${String(s).trim().toLowerCase()}es`
   },
   {
     id: 'plural-always-ies', subject: 'plural of the word',
     rule: 'The child changes every word ending to ies.',
-    source: BERKO,
+    source: CLASSROOM,
     fn: s => {
       const w = String(s).trim().toLowerCase();
       return w.endsWith('y') ? `${w.slice(0, -1)}ies` : `${w}ies`;
@@ -1784,7 +1784,7 @@ export const textbook = [
   {
     id: 'plural-y-always-ies', subject: 'plural of the word',
     rule: 'The child changes every final y to ies, even after a vowel.',
-    source: BERKO,
+    source: CLASSROOM,
     fn: s => {
       const w = String(s).trim().toLowerCase();
       if (w.endsWith('y')) return `${w.slice(0, -1)}ies`;
@@ -1796,7 +1796,7 @@ export const textbook = [
   {
     id: 'plural-y-always-ys', subject: 'plural of the word',
     rule: 'The child keeps y and adds s even after a consonant.',
-    source: BERKO,
+    source: CLASSROOM,
     fn: s => {
       const w = String(s).trim().toLowerCase();
       if (w.endsWith('y')) return `${w}s`;
@@ -1808,7 +1808,7 @@ export const textbook = [
   {
     id: 'plural-f-always-ves', subject: 'plural of the word',
     rule: 'The child changes every final f or fe to ves.',
-    source: BERKO,
+    source: CLASSROOM,
     fn: s => {
       const w = String(s).trim().toLowerCase();
       if (w.endsWith('fe')) return `${w.slice(0, -2)}ves`;
@@ -1834,7 +1834,7 @@ export const textbook = [
   {
     id: 'plural-irregular-regular', subject: 'plural of the word',
     rule: 'The child adds a regular plural ending to nouns with irregular plurals.',
-    source: BERKO,
+    source: CLASSROOM,
     fn: s => {
       const w = String(s).trim().toLowerCase();
       const ir = { child: 'children', man: 'men', woman: 'women', person: 'people', mouse: 'mice', goose: 'geese', foot: 'feet', tooth: 'teeth', sheep: 'sheep', fish: 'fish', ox: 'oxen' };
@@ -1846,7 +1846,7 @@ export const textbook = [
   {
     id: 'plural-s-ending-adds-s', subject: 'plural of the word',
     rule: 'The child adds s rather than es to a noun already ending in s.',
-    source: BERKO,
+    source: CLASSROOM,
     fn: s => {
       const w = String(s).trim().toLowerCase();
       if (w.endsWith('s')) return `${w}s`;
@@ -1859,7 +1859,7 @@ export const textbook = [
   {
     id: 'plural-ch-sh-add-s', subject: 'plural of the word',
     rule: 'The child adds s rather than es after ch or sh.',
-    source: BERKO,
+    source: CLASSROOM,
     fn: s => {
       const w = String(s).trim().toLowerCase();
       if (/(?:ch|sh)$/.test(w)) return `${w}s`;
@@ -1878,13 +1878,13 @@ export const textbook = [
   {
     id: 'past-always-d', subject: 'past tense of the verb',
     rule: 'The child adds d to every verb.',
-    source: BERKO,
+    source: CLASSROOM,
     fn: s => `${String(s).trim().toLowerCase()}d`
   },
   {
     id: 'past-double-final-ed', subject: 'past tense of the verb',
     rule: 'The child doubles the last letter before adding ed to every verb that does not end in e.',
-    source: BERKO,
+    source: CLASSROOM,
     fn: s => {
       const w = String(s).trim().toLowerCase();
       const ir = { go: 'went', see: 'saw', run: 'ran', sit: 'sat', make: 'made', eat: 'ate', drink: 'drank', swim: 'swam', sing: 'sang', ring: 'rang', come: 'came', become: 'became', write: 'wrote', ride: 'rode', drive: 'drove', speak: 'spoke', break: 'broke', choose: 'chose', take: 'took', give: 'gave', have: 'had', do: 'did', say: 'said', tell: 'told', think: 'thought', buy: 'bought', bring: 'brought', catch: 'caught', teach: 'taught', find: 'found', leave: 'left', lose: 'lost', stand: 'stood', understand: 'understood', sit: 'sat', get: 'got', keep: 'kept', sleep: 'slept', read: 'read', build: 'built', spend: 'spent', send: 'sent', sell: 'sold', hold: 'held', hear: 'heard', feel: 'felt', meet: 'met', pay: 'paid', lay: 'laid', lead: 'led', fall: 'fell', grow: 'grew', know: 'knew', throw: 'threw', fly: 'flew', blow: 'blew', wake: 'woke', wear: 'wore', tear: 'tore', bear: 'bore', shake: 'shook', steal: 'stole', freeze: 'froze', begin: 'began', bite: 'bit', hide: 'hid', hurt: 'hurt', put: 'put', cut: 'cut', let: 'let', set: 'set', shut: 'shut', cost: 'cost' };
@@ -1896,7 +1896,7 @@ export const textbook = [
   {
     id: 'past-y-always-ied', subject: 'past tense of the verb',
     rule: 'The child changes every final y to ied, even after a vowel.',
-    source: BERKO,
+    source: CLASSROOM,
     fn: s => {
       const w = String(s).trim().toLowerCase();
       if (w.endsWith('y')) return `${w.slice(0, -1)}ied`;
@@ -1907,7 +1907,7 @@ export const textbook = [
   {
     id: 'past-vowel-y-unchanged', subject: 'past tense of the verb',
     rule: 'The child applies y to ied after a consonant but leaves a vowel plus y unchanged.',
-    source: BERKO,
+    source: CLASSROOM,
     fn: s => {
       const w = String(s).trim().toLowerCase();
       if (/[aeiou]y$/.test(w)) return w;
@@ -1920,7 +1920,7 @@ export const textbook = [
   {
     id: 'past-drop-e-add-ed', subject: 'past tense of the verb',
     rule: 'The child drops a final e and adds ed instead of only adding d.',
-    source: BERKO,
+    source: CLASSROOM,
     fn: s => {
       const w = String(s).trim().toLowerCase();
       if (w.endsWith('e')) return `${w.slice(0, -1)}ed`;
@@ -1959,7 +1959,7 @@ export const textbook = [
   {
     id: 'past-vowel-change-only', subject: 'past tense of the verb',
     rule: 'The child forms the past by changing the main vowel and otherwise keeps the base verb.',
-    source: BERKO,
+    source: CLASSROOM,
     fn: s => {
       const w = String(s).trim().toLowerCase();
       const ir = { run: 'ran', sit: 'sat', sing: 'sang', ring: 'rang', swim: 'swam', drink: 'drank', begin: 'began', stand: 'stood', understand: 'understood' };
@@ -2057,3 +2057,5 @@ export const textbook = [
     }
   }
 ];
+
+textbook.push(...secondPass);
