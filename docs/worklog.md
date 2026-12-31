@@ -146,6 +146,6 @@
 
 ## Part 2, final verification
 
-- Changed: added a regression that checks the start-screen JavaScript, CSS, and local font assets are served successfully, including the WOFF2 MIME type.
+- Changed: added a regression that checks the start-screen JavaScript, CSS, and local font assets are served successfully, including the WOFF2 MIME type. Updated the README to remove the now-complete screens from the missing-work list.
 - Reason: the root page can only work if all of its local dependencies are reachable; the previous 404 made that a required regression boundary.
 - Retest: restarted `npm start` with `STEP_API_KEY` explicitly empty. `GET /` returned 200 with the start screen, and a real upload returned the expected 400 `NO_KEY` response. Chromium walked all five samples from start to finish at both 390 and 1280 pixels, including Noah’s misfits and Sam’s no-rule ending, with no browser errors or horizontal overflow. Every designed screen had also been checked at 820 pixels. The flap was operated by Enter and Space, reduced motion removed its transition, and print emulation exposed only three unanswered questions. `npm test` passed 35 of 35 tests; `git diff --check` was clean; no `design/`, `uji/`, or key files were tracked.

@@ -47,6 +47,5 @@ The tests use recorded or fake Step 5 responses and do not call the network.
 
 ## Still missing
 
-- **Screens:** the complete responsive flow described in `docs/spec.md`, including reading corrections, progress, cancellation, and print-only practice.
 - **Comparison without Step 5:** `npm run bench` and `bench/results.md`, comparing next-wrong-answer predictions against a fixed list of textbook mistakes.
 - **Demo video:** a short walkthrough of a real or saved homework page, from photo to practice.
