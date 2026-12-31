@@ -2,11 +2,13 @@
 
 Goed helps **parents and teachers of children aged 6–11** understand the rule behind a mistake in short-answer homework. A child who writes “goed” instead of “went” may be following a rule, not being careless. Goed looks for that rule, predicts the child's next wrong answer when a new test question is available, and gives up to three practice questions that help the child notice the pattern.
 
+**Demo video:** coming before 6 January.
+
 ![The Goed misfits screen, showing two of Noah’s answers beside their close-up photos](docs/goed-app.png)
 
 ## How it works
 
-1. **Read the page.** Step 5 reads a homework photo and records each question and the child's exact answer, including mistakes.
+1. **Read the page.** Two independent Step 5 readings record each question and the child's exact answer, including mistakes. Goed’s own code compares them and marks differences for an adult to settle.
 2. **Find candidate rules.** Two independent Step 5 questions work through the page on paper and propose up to three rules each, written as small `s => text` functions that predict what the child would write.
 3. **Check the rules.** Goed runs those functions in a QuickJS sandbox and compares their outputs with the page. The first rule confirmed on every item wins and cancels the other question. Otherwise the better nearly-right rule goes back for feedback, with two questions again, for at most two rounds. An “all right” claim needs both replies when local code cannot check every answer, and a verified fitting rule always beats that claim.
 4. **Make a testable guess.** Goed chooses a new question where a candidate rule gives a wrong answer. When two rules fit, it chooses a question on which their predictions differ.
@@ -14,7 +16,7 @@ Goed helps **parents and teachers of children aged 6–11** understand the rule 
 
 Goed reports whether a rule fits, nearly fits, does not fit, or whether the page is already correct or unreadable. Arithmetic, decimal, clock, and known past-tense answer keys are also checked locally. When every answer is locally calculable and every answer is right, Goed returns `right` without asking Step 5.
 
-**What only Step 5 can do:** read the handwriting in a photo, propose candidate rules, and propose new questions. Goed’s own code checks every rule, enforces sandbox limits, verifies known answer keys, and chooses the guess and practice items. The API key stays on the server and is never sent to the browser. Photos are not stored.
+**What only Step 5 can do:** read handwriting in a photo and propose candidate rules and new questions. Goed’s own code compares the two readings, marks differences for an adult, checks every rule, enforces sandbox limits, verifies known answer keys, and chooses the guess and practice items from Step 5’s proposals. The API key stays on the server and is never sent to the browser. Photos are not stored.
 
 ## Comparison
 

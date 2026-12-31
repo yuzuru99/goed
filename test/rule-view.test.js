@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 
 const element = () => ({ addEventListener() {}, setAttribute() {}, focus() {}, style: {}, hidden: false, value: '' });
 const main = { ...element(), innerHTML: '', querySelector: () => element() };
@@ -21,8 +22,16 @@ test('a rule with a new wrong question keeps the guess and flap', () => {
   assert.match(main.innerHTML, /2 \+ 2/);
 });
 
+test('whole-number sums stand in columns at the large type sizes', async () => {
+  const css = await readFile(new URL('../public/style.css', import.meta.url), 'utf8');
+  renderRule({ outcome: 'fits', rule: 'Add columns.', steps: [], misfits: [], guess: null, practice: [] }, { name: 'Mia', items: [{ q: '611 + 112', a: '713' }] });
+  assert.match(main.innerHTML, /<div class="worked-example handwritten worked-column"[^>]*><span>611<\/span><span>\+ 112<\/span><span class="worked-line">713<\/span><\/div>/);
+  assert.match(css, /\.worked-column\{[^}]*font-size:64px/);
+  assert.match(css, /@media\(max-width:560px\)\{[\s\S]*?\.worked-column\{[^}]*font-size:58px/);
+});
+
 test('worked examples keep the whole question on one line with the guess type sizes', () => {
-  for (const [q, size] of [['10:30 + 50', ''], ['three hundred five', ' long-guess'], ['1/2 + 1/3', '']]) {
+  for (const [q, size] of [['10:30 + 50', ''], ['three hundred five', ' long-guess'], ['1/2 + 1/3', ''], ['6.9 + 8.28', ''], ['goed', '']]) {
     renderRule({ outcome: 'fits', rule: 'Add one.', steps: [], misfits: [], guess: null, practice: [] }, { name: 'Mia', items: [{ q, a: 'wrong' }] });
     assert.match(main.innerHTML, new RegExp(`<div class="worked-example handwritten${size}"[^>]*><span>${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</span>`));
     assert.doesNotMatch(main.innerHTML, /<span>→<\/span>/);

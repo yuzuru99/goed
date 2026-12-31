@@ -30,7 +30,7 @@ test('longer validation questions use smaller type and never wrap', async () => 
   const css = await readFile(new URL('../public/style.css', import.meta.url), 'utf8');
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   assert.match(app, /function equationSize\(q\) \{\s*return q\.length > 15 \? ' long-guess' : q\.length > 10 \? ' medium-guess' : '';/);
-  assert.match(app, /worked-example handwritten\$\{equationSize\(example\.q\)\}/);
+  assert.match(app, /worked-example handwritten\$\{wholeNumberSum\(example\.q\) \? ' worked-column' : equationSize\(example\.q\)\}/);
   assert.match(app, /guess-equation\$\{equationSize\(guess\.q\)\}/);
   assert.match(css, /\.guess-equation>span:first-child\{[^}]*white-space:nowrap/);
   assert.match(css, /\.worked-example>span\{[^}]*white-space:nowrap/);

@@ -4,17 +4,24 @@ import { readFile, access } from 'node:fs/promises';
 
 const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
 
-test('the README opens with what Goed is and an app picture', async () => {
+test('the README opens with what Goed is, an app picture, and the demo date', async () => {
   assert.match(readme, /^# Goed/m);
   assert.match(readme, /parents and teachers/i);
+  assert.match(readme, /\*\*Demo video:\*\* coming before 6 January\./);
   assert.match(readme, /!\[[^\]]*\]\(docs\/goed-app\.png\)/);
   await access(new URL('../docs/goed-app.png', import.meta.url));
 });
 
 test('the README explains the workflow, Step 5 boundary, and comparison link', () => {
   assert.match(readme, /## How it works/);
-  assert.match(readme, /QuickJS/);
+  assert.match(readme, /Two independent Step 5 readings/i);
+  assert.match(readme, /own code compares them/i);
+  assert.match(readme, /marks differences for an adult/i);
+  assert.match(readme, /\*\*What only Step 5 can do:\*\*[^\n]*read[^\n]*handwriting/i);
+  assert.match(readme, /propose candidate rules and new questions/i);
+  assert.match(readme, /own code[^\n]*chooses[^\n]*guess/i);
   assert.match(readme, /## Comparison/);
+  assert.match(readme, /QuickJS/);
   assert.match(readme, /\[bench\/results\.md\]\(bench\/results\.md\)/);
   assert.match(readme, /failed page|went wrong/i);
   assert.match(readme, /Two independent Step 5 questions/i);

@@ -372,7 +372,7 @@ export function renderRule(diagnosis = state.diagnosis, reading = state.reading)
         <h1 id="rule-title">${escapeHtml(diagnosis.rule)}</h1>
         <div class="panel worked-panel">
           <div class="worked-grid">
-            <div class="worked-example handwritten${equationSize(example.q)}" aria-label="${escapeHtml(example.q)} gives ${escapeHtml(example.a)}">${workedExample(example)}</div>
+            <div class="worked-example handwritten${wholeNumberSum(example.q) ? ' worked-column' : equationSize(example.q)}" aria-label="${escapeHtml(example.q)} gives ${escapeHtml(example.a)}">${workedExample(example)}</div>
             <ol class="rule-steps">${diagnosis.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol>
           </div>
         </div>
@@ -404,7 +404,13 @@ function equationSize(q) {
   return q.length > 15 ? ' long-guess' : q.length > 10 ? ' medium-guess' : '';
 }
 
+function wholeNumberSum(q) {
+  return /^\d+\s*\+\s*\d+$/.test(q);
+}
+
 function workedExample(item) {
+  const sum = item.q.match(/^(\d+)\s*\+\s*(\d+)$/);
+  if (sum) return `<span>${escapeHtml(sum[1])}</span><span>+ ${escapeHtml(sum[2])}</span><span class="worked-line">${escapeHtml(item.a)}</span>`;
   return `<span>${escapeHtml(item.q)}</span><span class="worked-line">${escapeHtml(item.a)}</span>`;
 }
 

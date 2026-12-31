@@ -453,3 +453,10 @@ Final validation: `npm test` passed 515 of 515 tests with no failures, skips, or
 - Reason: a line absent from the page could leave an empty question that received its neighbour’s answer, while focusing the answer field after a tap opened the keyboard over the page.
 - Test before: the new regressions failed on the lower-case note and the missing next-mark helper/removal control.
 - Test after: focused tests passed 16 of 16 and `npm test` passed 570 of 570. Headless Chrome checked both interactions at 1280 and 390 pixels: the remove control was visible, focus moved to the next mark and then the main button, removal focused the next question, and neither width had horizontal overflow or page exceptions. No live Step 5 call was made.
+
+## Column examples and marked-reading corrections — 2026-12-31
+
+- Task: restore column-wise whole-number sums, remove unmatched marked readings as corrections, and correct the judge-facing README.
+- Changed: `workedExample` now stacks a whole-number sum, sign and second number, line, and answer at 64 px (58 px on a phone); clocks, decimals, fractions, number words, and words remain one line with the answer below the line. `settleMarkedReadings` removes and counts marked items left after both matching passes while preserving unmatched unmarked items. The README now describes two locally compared readings and Step 5’s proposal-only role, and includes the demo-video line.
+- Reason: the previous change flattened every example, and a marked line absent from the page could survive settlement with its neighbour’s answer.
+- Test after: the new regressions failed first on the old markup, CSS, settlement result, and README; focused tests then passed 33 of 33. `npm test` passed 573 of 573. Two `npm run bench` runs produced byte-identical `bench/results.md` (SHA-256 `1550bccc97994813838b1bd3bb54cc65c1a46d34e87e9ba0b4e848b9602cd676`). Headless Chrome inspected `611 - 112`, `10:30 + 50`, and `611 + 112` at 1280 and 390 pixels: the requested cases stayed on one line, addition stood in columns at the required sizes, and there was no horizontal overflow or page exception. No live Step 5 call was made.

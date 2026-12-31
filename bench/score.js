@@ -103,7 +103,7 @@ export function settleMarkedReadings(photo, actual) {
   const readings = Array.isArray(actual?.items) ? actual.items : [];
   const present = readings.filter((item) => item?.q || !item?.unsure);
   const items = present.map((item) => ({ ...item }));
-  const { matches } = matchQuestions(photo.items, items, (item) => item.unsure);
+  const { matches, remaining } = matchQuestions(photo.items, items, (item) => item.unsure);
   let corrections = 0;
   corrections += readings.length - present.length;
   for (const [position, index] of matches.entries()) {
@@ -114,7 +114,8 @@ export function settleMarkedReadings(photo, actual) {
     if (item.q !== expected.q || item.a !== expected.a) corrections += 1;
     items[index] = { ...item, q: expected.q, a: expected.a, unsure: false, alternatives: [] };
   }
-  return { items, corrections };
+  corrections += [...remaining].filter((index) => items[index]?.unsure).length;
+  return { items: items.filter((item, index) => !remaining.has(index) || !item?.unsure), corrections };
 }
 
 async function nextScore(diagnosis, next) {

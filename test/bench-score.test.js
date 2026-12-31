@@ -195,6 +195,32 @@ test('marked settlement removes an answered empty question that is not on the pa
   assert.equal(result.corrections, 1);
 });
 
+test('marked settlement removes a marked question with no remaining partner', () => {
+  const result = settleMarkedReadings(
+    { items: [{ q: '611 - 112', a: '499' }, { q: '757 - 570', a: '187' }] },
+    { items: [
+      { q: '611 - 112', a: '499' },
+      { q: '757 - 570', a: '187' },
+      { q: '757 - 570', a: '187', unsure: true }
+    ] }
+  );
+  assert.deepEqual(result.items, [
+    { q: '611 - 112', a: '499' }, { q: '757 - 570', a: '187' }
+  ]);
+  assert.equal(result.corrections, 1);
+});
+
+test('marked settlement keeps unmatched unmarked questions, right or wrong', () => {
+  for (const a of ['187', '177']) {
+    const result = settleMarkedReadings(
+      { items: [{ q: '757 - 570', a: '187' }] },
+      { items: [{ q: '757 - 570', a: '187' }, { q: '611 - 112', a }] }
+    );
+    assert.deepEqual(result.items.map((item) => item.a), ['187', a]);
+    assert.equal(result.corrections, 0);
+  }
+});
+
 test('photo items without any remaining partner are misread', async () => {
   const cases = [
     [[{ q: '51 - 23', a: '28' }], 1],
