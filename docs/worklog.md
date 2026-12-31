@@ -274,3 +274,11 @@ The two single replies that failed: one said that everything is right about a pa
 - Reason: the two-question experiment is the evidence for every prompt, timeout, parsing, and cancellation decision below.
 - Test before: `npm test` passed 251 of 251 tests, 0 failures. `git status --short` was empty.
 - Test after: pending; no production change has been made in this step.
+
+## Measured engine, step 1: prompt, settings, and reply parsing
+
+- Task: use the measured paper-first rules prompt and HTTP settings without changing photo reading.
+- Changed: `lib/prompts.js` appends the measured text verbatim and says “End with JSON”; `lib/step5.js` keeps reading in JSON mode, sends rules with no `response_format`, high effort and 18,000 tokens, allows 200 seconds, and parses the last fenced JSON block. Cut-off or missing JSON becomes an empty rules reply. The detailed reply also retains content and usage for the later benchmark.
+- Reason: JSON mode produced no reasoning tokens; fenced output permits paper work, and a cut-off answer must not frighten the adult.
+- Test before: all five new tests in `test/measured-step5.test.js` failed: old system text, JSON mode on rules, bare-JSON-only parsing, `BAD_JSON` for cut-off/missing JSON, and a 150-second limit.
+- Test after: focused prompt/client tests passed 15 of 15; `npm test` passed 256 of 256.
