@@ -237,3 +237,11 @@
 - Test before: the new layout regressions failed on the missing wrapper and the 290-pixel crop height.
 - Test after: focused layout tests passed 4 of 4. Chromium checked Noah and uploaded-photo misfits at 390, 820, and 1280 pixels: no horizontal overflow, both hints stayed inside their photo column, and the 1280 question sat beside rather than below the photo. Screenshots confirmed every digit in `310` and `1016` is whole.
 
+
+## Part 3, step 3: judge-facing README
+
+- Task: rewrite the README in English so a stranger can understand Goed, see it, run it, inspect the comparison, and see credits, licenses, and limits.
+- Changed: added an app screenshot near the top, a non-broken video placeholder, the Step 5 boundary, a pending comparison table linked to `bench/results.md`, Windows/macOS/Linux instructions, benchmark commands, contributor credits, made-up-sample and MNIST disclosures, font license links and copies, and a limitations section. Removed “Still missing”.
+- Reason: the previous README stopped at the missing comparison and did not explain the product, evidence, licenses, or operating boundaries.
+- Test before: all five new README regressions failed against the old file.
+- Test after: README regressions passed 5 of 5; the screenshot and both license files exist, and the comparison numbers remain explicitly pending the user’s live run.

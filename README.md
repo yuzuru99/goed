@@ -1,51 +1,110 @@
 # Goed
 
-Goed helps parents and teachers of children aged 6–11 understand the rule behind a mistake in short-answer homework. A child who writes “goed” instead of “went” may be following a rule, not being careless. Goed looks for that rule, predicts the child's next wrong answer, and suggests three questions that help the child notice the pattern.
+Goed helps **parents and teachers of children aged 6–11** understand the rule behind a mistake in short-answer homework. A child who writes “goed” instead of “went” may be following a rule, not being careless. Goed looks for that rule, predicts the child's next wrong answer, and gives three questions that help the child notice the pattern.
+
+![The Goed misfits screen, showing two of Noah’s answers beside their close-up photos](docs/goed-app.png)
+
+**Demo video: coming later.**
 
 ## How it works
 
-1. **Read the page.** Step 5 reads a homework photo and records each question and the child's exact answer.
+1. **Read the page.** Step 5 reads a homework photo and records each question and the child's exact answer, including mistakes.
 2. **Find candidate rules.** Step 5 proposes up to three rules, each written as a small `s => text` function that predicts what the child would write.
 3. **Check the rules.** Goed runs those functions in a QuickJS sandbox and compares their outputs with the page. Mismatches go back to Step 5 for up to four rounds; the model cannot simply declare itself correct.
-4. **Make a testable guess.** Goed proposes a new question where a candidate rule gives a wrong answer. When two rules fit, it chooses a question on which their predictions differ.
+4. **Make a testable guess.** Goed chooses a new question where a candidate rule gives a wrong answer. When two rules fit, it chooses a question on which their predictions differ.
 5. **Practise.** Three questions expose the difference between the rule and the correct approach, with a prompt that helps the child notice it independently.
 
-Goed reports whether a rule fits, nearly fits, does not fit, or whether the page is already correct or unreadable. Arithmetic and 12-hour clock answer keys are also checked locally.
+Goed reports whether a rule fits, nearly fits, does not fit, or whether the page is already correct or unreadable. Arithmetic, decimal, and clock answer keys are also checked locally.
 
-## Run it
+**What only Step 5 can do:** read the handwriting in a photo, propose candidate rules, and propose new questions. Goed’s own code checks every rule, enforces sandbox limits, verifies known answer keys, and chooses the guess and practice items. The API key stays on the server and is never sent to the browser. Photos are not stored.
 
-Requires Node.js 20 or newer.
+## Comparison
+
+The benchmark gives Step 5 and a fixed list of published textbook mistakes the same page-only input, sandbox, and fit thresholds. It then checks how many new wrong answers each side predicts exactly.
+
+| Measure | Result |
+|---|---|
+| Next wrong answers predicted | Pending the live run |
+| Photo answers read exactly | Pending the live run |
+| Every failed page and why | [bench/results.md](bench/results.md) |
+
+The checked-in report is clearly marked as made-up fixture data until the live replies replace it. The final report keeps bad pages in the open rather than averaging them away.
+
+## Run it in two minutes
+
+Requires **Node.js 20 or newer**. There is no build step.
+
+### Without a key
+
+The five saved sample pages work offline:
 
 ```sh
 npm install
 npm start
 ```
 
-Open <http://localhost:3000>. The saved sample pages work without an API key. To read your own photos, set `STEP_API_KEY` before starting the server:
+Open <http://localhost:3000> and choose a sample. Uploading your own photo without a key gives a clear message.
 
-```sh
-# macOS / Linux
-export STEP_API_KEY=your-key-here
-npm start
-```
+### With a key for your own photos
+
+Set `STEP_API_KEY` in the same terminal before starting the server.
+
+**Windows PowerShell**
 
 ```powershell
-# Windows PowerShell
+npm install
 $env:STEP_API_KEY="your-key-here"
 npm start
 ```
 
-The key is used only by the server and is never sent to the browser. Photos are not stored. Use `PORT` to change the default port of 3000.
+**macOS or Linux**
 
-Run the tests with:
+```sh
+npm install
+export STEP_API_KEY="your-key-here"
+npm start
+```
+
+Open <http://localhost:3000>. Set `PORT` to use a port other than 3000.
+
+### Tests and benchmark
 
 ```sh
 npm test
+npm run bench
 ```
 
-The tests use recorded or fake Step 5 responses and do not call the network.
+`npm test` and `npm run bench` never call the network. `npm run bench` prints the saved-reply comparison and rewrites `bench/results.md`.
 
-## Still missing
+The live commands need `STEP_API_KEY` and credit in the Step 5 account:
 
-- **Comparison without Step 5:** `npm run bench` and `bench/results.md`, comparing next-wrong-answer predictions against a fixed list of textbook mistakes.
-- **Demo video:** a short walkthrough of a real or saved homework page, from photo to practice.
+```sh
+npm run bench:try
+npm run bench:live
+```
+
+`bench:try` asks about two pages and one photo. `bench:live` asks about all pages and photos, reuses anything the try run already saved, saves every reply immediately, and resumes after an interruption.
+
+## Who made what
+
+- **Step 5** reads photos and finds candidate rules when the app runs.
+- **Step Code** wrote the application, engine, tests, and benchmark code.
+- **Claude** helped with the plan, made the design pictures, the sample pages and the test pages, and reviewed the code.
+
+## Samples, digits, and fonts
+
+The sample pages and their children are **made up**. No real child’s homework is included. Some handwritten digits in the generated pages come from **MNIST**, created by **Yann LeCun** and **Corinna Cortes**, licensed under **CC BY-SA 3.0**.
+
+The app serves its fonts locally:
+
+- **Andika** — SIL Open Font License 1.1. [License](docs/licenses/andika-OFL-1.1.txt).
+- **Schoolbell** — Apache License 2.0. [License](docs/licenses/schoolbell-Apache-2.0.txt).
+
+## What it cannot do yet
+
+- It is for one short-answer page at a time, not worksheets with long working, essays, or many-part word problems.
+- It handles English language items and the arithmetic, decimal, rounding, comparison, and clock formats shown in the samples; it is not a full curriculum.
+- An unclear photo can still be misread. An adult must check and correct the reading before trusting a rule.
+- It looks for one consistent rule. A page made from several unrelated mistakes may correctly return “no single rule”.
+- It is a guided explanation, not a replacement for a teacher or tutor.
+- Reading your own photos needs a network connection, a valid Step 5 key, and account credit.
