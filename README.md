@@ -2,6 +2,8 @@
 
 Goed helps **parents and teachers of children aged 6–11** understand the rule behind a mistake in short-answer homework. A child who writes “goed” instead of “went” may be following a rule, not being careless. Goed looks for that rule, predicts the child's next wrong answer when a new test question is available, and gives up to three practice questions that help the child notice the pattern.
 
+**Result:** on 34 pages sealed before the run, Goed predicted 239 of 239 next wrong answers. A list of 363 known mistakes, without Step 5, predicted 151. [See the comparison](#comparison).
+
 **Demo video:** coming before 6 January.
 
 ![The Goed misfits screen, showing two of Noah’s answers beside their close-up photos](docs/goed-app.png)
