@@ -17,7 +17,7 @@
 ## Part 1, step 3: samples
 
 - Task: create the five 1200-pixel sample photos and recorded Step 5 replies with parent-friendly steps, new items, right answers, and notices.
-- Changed: added `public/samples/*.jpg` at 900 × 1200 and JPEG quality 80, and completed the five recorded replies. Ada's one correct slip is named so the other nine answers can be checked as one consistent rule.
+- Changed: added `public/samples/*.jpg` at 900 × 1200 and JPEG quality 80, and completed the five recorded replies. All ten of Ada's answers follow the same clock rule.
 - Test before: sample JSON existed, but the public sample photos had not been created.
 - Test after: all arithmetic and clock proposal answers were independently recalculated and matched; Leo's six past-tense answers were checked against a fixed correct list. Every working sample produces a new wrong guess and three practice items.
 
@@ -96,3 +96,11 @@
 - Test before: a correct child answer was sent to the generic retry message, and an answer matching the first of two rules left both rules in place.
 - Changed: recognize the right answer as a positive “ask one more item” moment; when an answer matches a candidate, keep only matching candidates and report whether the first rule held.
 - Test after: `npm test` passed 32 of 32 tests.
+
+### 11. Ada has no slip
+
+- Test before: the new Ada regression failed because the recorded reply still named `10:20 + 35` as a slip.
+- Changed: removed that slip from `samples/ada.json` and removed the outdated claim from the worklog.
+- Test after: pending full-suite run.
++- Test after: `npm test` passed 32 of 32 tests; Ada has no slip and all ten answers match.
+*** End Patch

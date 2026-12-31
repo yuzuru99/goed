@@ -20,6 +20,11 @@ for (const [name, outcome] of Object.entries(expected)) {
       step5: async () => sample.replies[Math.min(call++, sample.replies.length - 1)]
     });
     assert.equal(result.outcome, outcome);
+    if (name === 'ada') {
+      assert.equal(sample.replies[0].slip ?? null, null);
+      assert.equal(result.slip ?? null, null);
+      assert.equal(result.misfits.length, 0);
+    }
     if (name === 'noah') {
       assert.deepEqual(result.misfits.map((item) => item.q), ['19 + 27', '39 + 37']);
       assert.deepEqual(result.misfits.map((item) => item.maybe), [

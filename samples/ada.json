@@ -20,7 +20,6 @@
   "replies": [
     {
       "allRight": false,
-      "slip": "10:20 + 35",
       "rules": [
         {
           "rule": "Ada keeps the hour and adds the minutes without starting a new hour when the minutes reach sixty.",
