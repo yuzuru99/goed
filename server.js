@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { callStep5 } from './lib/step5.js';
 import { readPrompt, rulesPrompt } from './lib/prompts.js';
 import { diagnose, applyAnswer } from './lib/diagnose.js';
+import { combineSignals } from './lib/signals.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -116,7 +117,7 @@ export function createServer({ apiKey = process.env.STEP_API_KEY, fetchImpl = gl
         } else {
           if (!apiKey) return error(res, 400, 'NO_KEY', 'Add STEP_API_KEY to check your own pages. Saved sample pages still work.');
           step5 = async (request, { signal } = {}) => callStep5(rulesPrompt({ ...request, subject: body.subject, image: body.image }), {
-            apiKey, fetchImpl, signal: AbortSignal.any([controller.signal, signal].filter(Boolean))
+            apiKey, fetchImpl, signal: combineSignals([controller.signal, signal])
           });
         }
         if (!Array.isArray(items)) return error(res, 400, 'ITEMS', 'Send the readings that need checking.');

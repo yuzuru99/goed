@@ -1,5 +1,6 @@
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { diagnose } from '../lib/diagnose.js';
 import { callStep5Detailed } from '../lib/step5.js';
@@ -212,7 +213,7 @@ export async function runBenchmark({
   return { markdown, step5, textbook, step5Photos, textbookPhotos, metrics, incomplete, message };
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) {
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const result = await runBenchmark({ live: process.argv.includes('--live'), tryOnly: process.argv.includes('--try') });
     console.log(result.markdown);

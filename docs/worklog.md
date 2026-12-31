@@ -338,3 +338,11 @@ The two single replies that failed: one said that everything is right about a pa
 - Reason: a cut-off live run must resume exactly, and offline scoring must never invent a reply or call the network.
 - Test before: runner tests failed on missing modules, stale prompt hashes, an incomplete run without a top-level message, resume making four extra calls, and busy retries ignoring the test delay. The first replay test also exposed item normalization changing the prompt hash.
 - Test after: runner, replay, and scoring tests passed 21 of 21; `npm test` passed 299 of 299. `npm run bench` printed “No saved replies yet” and wrote that sentence to `bench/results.md`.
+
+## Final portability check
+
+- Task: keep the app compatible with Node 20 and Windows without changing the measured rules behavior.
+- Changed: added `lib/signals.js` to combine cancellation signals without `AbortSignal.any`; restored the reading call's original 150-second default while rules keep 200 seconds; changed the benchmark CLI entry check to `fileURLToPath` for native Windows paths.
+- Reason: `AbortSignal.any` is absent from early Node 20 releases, URL pathnames are not Windows filesystem paths, and the reading call was supposed to stay as it was.
+- Test before: the portability test failed because the signal helper and separate timeout constants did not exist.
+- Test after: portability, HTTP cancellation, and client tests passed 22 of 22; final full-suite result is recorded below.
