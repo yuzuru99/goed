@@ -2,6 +2,7 @@ import { childName, childPossessive, they } from './text.js';
 import { chooseWorkedExample, localAnswer, ruleSummary } from './reasoning.js';
 import { runRequest } from './request.js';
 import { errorActions, normaliseReading } from './recovery.js';
+import { misfitContext } from './misfits.js';
 
 const main = document.querySelector('#main');
 const live = document.querySelector('#live');
@@ -272,7 +273,7 @@ function renderMisfits() {
           const title = /second number/i.test(item.maybe || '') ? 'What is the second number?' : /answer/i.test(item.maybe || '') ? 'What is their answer?' : `What did ${escapeHtml(name)} write?`;
           return `<article class="panel misfit-card">
             <div class="misfit-crop" role="img" aria-label="Close-up of ${escapeHtml(item.q)}" style="${cropStyle(readingIndex)}"></div>
-            <div class="misfit-question"><h2>${title}</h2><div class="choice-list">
+            <div class="misfit-question"><p class="misfit-reading" aria-label="${escapeHtml(misfitContext(item))}"><span>${escapeHtml(item.q)}</span> <span>=</span> <span class="handwritten">${escapeHtml(item.a)}</span></p><h2>${title}</h2><div class="choice-list">
               ${choices.map((choice) => `<button class="choice" type="button" data-misfit="${index}" data-choice="${escapeHtml(choice)}">${escapeHtml(choice)}</button>`).join('')}
               <button class="choice" type="button" data-action="something-else" data-misfit="${index}">Something else</button>
             </div><form class="correction-form" id="correction-${index}" hidden>
@@ -330,7 +331,7 @@ function renderRule() {
       <section class="panel guess-panel" aria-labelledby="guess-title">
         <h2 id="guess-title">See if we are right</h2>
         <p>Ask ${escapeHtml(name)} to do this one on paper. Our guess is under the flap.</p>
-        <div class="guess-equation"><span>${escapeHtml(guess.q)}</span><span>=</span><div class="answer-box" id="answer-box"><span class="answer-value handwritten" id="answer-value" aria-hidden="true">${escapeHtml(guess.child)}</span><div class="flap" id="guess-flap" aria-hidden="true">Our guess is under here</div></div></div>
+        <div class="guess-equation${guess.q.length > 10 ? ' long-guess' : ''}"><span>${escapeHtml(guess.q)}</span><span>=</span><div class="answer-box" id="answer-box"><span class="answer-value handwritten" id="answer-value" aria-hidden="true">${escapeHtml(guess.child)}</span><div class="flap" id="guess-flap" aria-hidden="true">Our guess is under here</div></div></div>
         <label class="answer-label" for="child-answer">What did ${escapeHtml(name)} write?</label>
         <input class="child-answer handwritten" id="child-answer" autocomplete="off">
         <p class="answer-feedback" id="answer-feedback" role="status"></p>

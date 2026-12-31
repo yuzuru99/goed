@@ -174,3 +174,9 @@
 - Changed: error actions now depend on whether a reading exists: first-read failures can retry the same photo/sample or choose another photo, while check failures can edit the reading or retry the check. Empty readings open a manual-entry form with “Add a question”, and malformed/missing item lists are normalized safely.
 - Reason: “Fix what it read” threw when no reading existed, the same photo could not be retried directly, and an empty Step 5 result gave no practical way to enter answers.
 - Retest: the new recovery regression failed before the module existed and now passes. Chromium used a failing read stand-in, retried the identical photo successfully, typed four questions into an empty reading, and submitted them; a separate failing-check stand-in recovered through both edit and retry actions. `npm test` passed 45 of 45 tests.
+
+## Part 2 audit 5: misfit context and overflow
+
+- Changed: every misfit card now prints the full question and the child’s answer as text beneath the close-up. Handwriting, long answers, practice outputs, and guess equations now wrap or scale within their boxes; short clock equations stay on one line on a phone.
+- Reason: the crop alone could be ambiguous or blank for an uploaded photo, and long Schoolbell answers such as “tryed” could escape their answer box or panel.
+- Retest: the new misfit-context regression failed before the helper existed and now passes. Chromium checked Noah and an uploaded Emma page at 390 and 1280 pixels: both misfits showed the complete question and answer inside the card. Leo’s “tryed” and Ada’s “1:50 + 20 = 1:70” passed bounding-box and scroll-width checks at both widths. `npm test` passed 46 of 46 tests.
