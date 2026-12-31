@@ -13,3 +13,10 @@
 - Changed: added the six engine modules, `server.js`, recorded sample replies, and the dependency lockfile. The sandbox runs each item in QuickJS with a 200 ms limit and a 16 MB limit. The diagnosis loop retries at most four rounds and accepts one named slip.
 - Test before: the first implementation run passed 9 of 21 tests. Failures included a bad QuickJS function type check, a question-filter variable error, and missing sample files.
 - Test after: `npm test` passes 21 of 21 tests. The five sample outcomes are Mia `fits`, Leo `fits`, Ada `fits`, Noah `nearly`, and Sam `none`.
+
+## Part 1, step 3: samples
+
+- Task: create the five 1200-pixel sample photos and recorded Step 5 replies with parent-friendly steps, new items, right answers, and notices.
+- Changed: added `public/samples/*.jpg` at 900 × 1200 and JPEG quality 80, and completed the five recorded replies. Ada's one correct slip is named so the other nine answers can be checked as one consistent rule.
+- Test before: sample JSON existed, but the public sample photos had not been created.
+- Test after: all arithmetic and clock proposal answers were independently recalculated and matched; Leo's six past-tense answers were checked against a fixed correct list. Every working sample produces a new wrong guess and three practice items.
