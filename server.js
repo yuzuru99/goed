@@ -110,7 +110,7 @@ export function createServer({ apiKey = process.env.STEP_API_KEY, fetchImpl = gl
           step5 = recordedStep5(sample);
         } else {
           if (!apiKey) return error(res, 400, 'NO_KEY', 'Add STEP_API_KEY to check your own pages. Saved sample pages still work.');
-          step5 = async (request) => callStep5(rulesPrompt({ ...request, subject: body.subject }), { apiKey, fetchImpl });
+          step5 = async (request) => callStep5(rulesPrompt({ ...request, subject: body.subject, image: body.image }), { apiKey, fetchImpl });
         }
         if (!Array.isArray(items)) return error(res, 400, 'ITEMS', 'Send the readings that need checking.');
         const result = await diagnose({ items, step5 });

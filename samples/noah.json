@@ -8,10 +8,10 @@
       { "q": "85 + 60", "a": "145", "unsure": false },
       { "q": "39 + 93", "a": "1212", "unsure": false },
       { "q": "65 + 65", "a": "1210", "unsure": false },
-      { "q": "19 + 27", "a": "310", "unsure": true },
+      { "q": "19 + 27", "a": "310", "unsure": "21 or 27 for the second number" },
       { "q": "96 + 69", "a": "1515", "unsure": false },
       { "q": "95 + 70", "a": "165", "unsure": false },
-      { "q": "39 + 37", "a": "1016", "unsure": true },
+      { "q": "39 + 37", "a": "1016", "unsure": "616 or 1016 for the answer" },
       { "q": "67 + 31", "a": "98", "unsure": false },
       { "q": "44 + 49", "a": "813", "unsure": false }
     ]

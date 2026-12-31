@@ -22,6 +22,10 @@ for (const [name, outcome] of Object.entries(expected)) {
     assert.equal(result.outcome, outcome);
     if (name === 'noah') {
       assert.deepEqual(result.misfits.map((item) => item.q), ['19 + 27', '39 + 37']);
+      assert.deepEqual(result.misfits.map((item) => item.maybe), [
+        '21 or 27 for the second number',
+        '616 or 1016 for the answer'
+      ]);
     }
   });
 }

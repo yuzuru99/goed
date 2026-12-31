@@ -78,3 +78,9 @@
 - Test before: the new timeout test failed because `DEFAULT_TIMEOUT_MS` did not exist and the default was 30 seconds.
 - Changed: export a 150-second default timeout so a two-minute high-effort reply can finish.
 - Test after: `npm test` passed 28 of 28 tests.
+
+### 8. Useful uncertain readings
+
+- Test before: Noah's misfits both said only “This reading is uncertain”, and the rule prompt dropped the photo.
+- Changed: ask Step 5 for alternative readings as text, preserve those strings in `maybe`, pass the photo into rule feedback, and record Noah's useful alternatives in the sample.
+- Test after: `npm test` passed 29 of 29 tests; Noah now offers “21 or 27” and “616 or 1016”.
