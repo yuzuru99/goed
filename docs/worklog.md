@@ -20,3 +20,10 @@
 - Changed: added `public/samples/*.jpg` at 900 × 1200 and JPEG quality 80, and completed the five recorded replies. Ada's one correct slip is named so the other nine answers can be checked as one consistent rule.
 - Test before: sample JSON existed, but the public sample photos had not been created.
 - Test after: all arithmetic and clock proposal answers were independently recalculated and matched; Leo's six past-tense answers were checked against a fixed correct list. Every working sample produces a new wrong guess and three practice items.
+
+## Part 1, step 4: route smoke test
+
+- Task: start the server without a key and call all three API routes for every sample.
+- Changed: no code changes were needed after the smoke test.
+- Test before: the server had not been started through its HTTP routes in this step.
+- Test after: `/api/read`, `/api/diagnose`, and `/api/answer` all returned HTTP 200 for Mia, Leo, Ada, Noah, and Sam. Outcomes were `fits`, `fits`, `fits`, `nearly`, and `none`; Noah's misfits were exactly `19 + 27` and `39 + 37`. An own photo without a key returned HTTP 400 with the clear `NO_KEY` message.
