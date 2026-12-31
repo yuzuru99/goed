@@ -6,12 +6,12 @@
     "subject": "subtraction",
     "items": [
       { "q": "85 - 58", "a": "33", "unsure": false },
-      { "q": "41 - 34", "a": "13", "unsure": false },
+      { "q": "41 - 34", "a": "13", "unsure": true },
       { "q": "97 - 86", "a": "11", "unsure": false },
       { "q": "76 - 66", "a": "10", "unsure": false },
       { "q": "70 - 49", "a": "39", "unsure": false },
       { "q": "71 - 63", "a": "12", "unsure": false },
-      { "q": "94 - 13", "a": "81", "unsure": false },
+      { "q": "94 - 13", "a": "81", "unsure": true },
       { "q": "74 - 42", "a": "32", "unsure": false },
       { "q": "76 - 14", "a": "62", "unsure": false },
       { "q": "86 - 19", "a": "73", "unsure": false }

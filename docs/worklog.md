@@ -113,3 +113,9 @@
 - Changed: added the responsive Goed shell and start screen, upload/sample controls, locally served Andika and Schoolbell fonts, and the WOFF2 MIME type. Preserved 12-hour clock results while keeping times that start above 12 on a 24-hour clock.
 - Reason: the root URL returned 404, so none of the designed screens could be reached; 24-hour times also needed to remain distinguishable from 12-hour times.
 - Retest: the new root-page regression failed with 404 before implementation and now passes. `npm test` passed 34 of 34 tests, including `14:50 + 20 = 15:10` and `23:50 + 20 = 00:10`. Chromium screenshots at 390, 820 and 1280 pixels matched the start-screen composition with no horizontal overflow.
+
+## Part 2, step 2: check the reading
+
+- Changed: added the reading screen with the original page, editable question and answer fields, yellow uncertain answers, upload previews, and a fresh diagnosis on submit. Added plain-language progress with a working stop button, and marked Mia’s two uncertain readings to match the design.
+- Reason: an adult must be able to correct every reading before a rule is trusted, and a slow Step 5 request must be interruptible.
+- Retest: Chromium walked Mia from the start screen to the reading screen at 390, 820 and 1280 pixels, with no page errors or horizontal overflow and with both uncertain answers highlighted. A corrected answer restarted diagnosis; Stop checking returned to the start screen. `npm test` passed 34 of 34 tests.
