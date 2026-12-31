@@ -1,0 +1,73 @@
+{
+  "requestHash": "098c134ef4266c2d705f9f68d5898daf6a5e1cf7d171cd7827efbd9899a5f337",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "Ignore borrowing and join the two digit-by-digit differences, taking the smaller digit from the larger.",
+        "steps": [
+          "Find the tens digits and subtract the smaller from the larger.",
+          "Find the ones digits and subtract the smaller from the larger.",
+          "Write the tens difference first and the ones difference second, leaving off a leading zero."
+        ],
+        "js": "s=>{const n=s.match(/\\d+/g);const a=Number(n[0]),b=Number(n[1]);const t=Math.abs(Math.floor(a/10)-Math.floor(b/10));const o=Math.abs(a%10-b%10);return Number(String(t)+String(o)).toString();}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "43 - 28",
+        "right": "15",
+        "notice": "Borrow: 13 - 8 = 5, then 3 - 2 = 1."
+      },
+      {
+        "q": "52 - 37",
+        "right": "15",
+        "notice": "Borrow first: 12 - 7 = 5, then 4 - 3 = 1."
+      },
+      {
+        "q": "61 - 29",
+        "right": "32",
+        "notice": "Borrow: 11 - 9 = 2, then 5 - 2 = 3."
+      },
+      {
+        "q": "80 - 46",
+        "right": "34",
+        "notice": "Borrow from the 8: 10 - 6 = 4, then 7 - 4 = 3."
+      },
+      {
+        "q": "34 - 29",
+        "right": "5",
+        "notice": "Borrow: 14 - 9 = 5 and 2 - 2 = 0, so write 5."
+      },
+      {
+        "q": "90 - 58",
+        "right": "32",
+        "notice": "Borrow: 10 - 8 = 2, then 8 - 5 = 3."
+      },
+      {
+        "q": "72 - 58",
+        "right": "14",
+        "notice": "Borrow: 12 - 8 = 4, then 6 - 5 = 1."
+      }
+    ]
+  },
+  "content": "### 1. Right answers and child’s answers\n\n- 65 − 34: right **31**; child **32**; wrong.\n- 57 − 51: right **6**; child **6**; right.\n- 70 − 12: right **58**; child **62**; wrong.\n- 75 − 65: right **10**; child **12**; wrong.\n- 73 − 49: right **24**; child **36**; wrong.\n- 69 − 49: right **20**; child **20**; right.\n- 82 − 45: right **37**; child **43**; wrong.\n- 50 − 16: right **34**; child **46**; wrong.\n- 52 − 18: right **34**; child **46**; wrong.\n\n### 2. Where the wrong answers differ\n\n- **65 − 34:** tens match at 3; ones should be 1, but child wrote 2. Possibly a misread final stroke or a ones-fact slip.\n- **70 − 12:** child used 7 − 1 = 6 and |0 − 2| = 2, giving 62. Proper borrowing gives 58.\n- **75 − 65:** tens match at 1; ones should be 0, but child wrote 2. Possibly a misread final stroke.\n- **73 − 49:** child used |7 − 4| = 3 and |3 − 9| = 6, giving 36 instead of borrowing to get 24.\n- **82 − 45:** child used |8 − 4| = 4 and |2 − 5| = 3, giving 43 instead of 37.\n- **50 − 16:** child used |5 − 1| = 4 and |0 − 6| = 6, giving 46 instead of 34.\n- **52 − 18:** child used |5 − 1| = 4 and |2 − 8| = 6, giving 46 instead of 34.\n\n### 3. Ideas tested\n\n- Correct subtraction with borrowing: fails immediately at 65 − 34, giving 31 rather than 32.\n- Reverse the correct answer: fails immediately at 65 − 34, giving 13 rather than 32.\n- Subtract the digit sums: fails immediately at 65 − 34, giving 4 rather than 32.\n- Use a cross-column difference for the ones: matches 65 − 34 as 32, but fails at 57 − 51, giving 4 rather than 6.\n- Take the smaller digit from the larger in each place, with no borrowing: gives 31, 6, 62, 10, 36, 20, 43, 46, 46. This matches seven readings exactly. The two exceptions would fit if the final strokes were read as **31** and **10**, rather than 32 and 12.\n\n### 4. Best idea checked by hand\n\n- **65 − 34:** tens give |6 − 3| = 3; ones give |5 − 4| = 1; joined answer is **31**. The photo’s last stroke may be a 1.\n- **75 − 65:** tens give |7 − 6| = 1; ones give |5 − 5| = 0; joined answer is **10**. The photo’s last stroke may be a 0.\n- **57 − 51:** tens give |5 − 5| = 0; ones give |7 − 1| = 6; joined answer is **06**, written as **6**, matching the child.\n\n```json\n{\"allRight\":false,\"rules\":[{\"rule\":\"Ignore borrowing and join the two digit-by-digit differences, taking the smaller digit from the larger.\",\"steps\":[\"Find the tens digits and subtract the smaller from the larger.\",\"Find the ones digits and subtract the smaller from the larger.\",\"Write the tens difference first and the ones difference second, leaving off a leading zero.\"],\"js\":\"s=>{const n=s.match(/\\\\d+/g);const a=Number(n[0]),b=Number(n[1]);const t=Math.abs(Math.floor(a/10)-Math.floor(b/10));const o=Math.abs(a%10-b%10);return Number(String(t)+String(o)).toString();}\"}],\"proposals\":[{\"q\":\"43 - 28\",\"right\":\"15\",\"notice\":\"Borrow: 13 - 8 = 5, then 3 - 2 = 1.\"},{\"q\":\"52 - 37\",\"right\":\"15\",\"notice\":\"Borrow first: 12 - 7 = 5, then 4 - 3 = 1.\"},{\"q\":\"61 - 29\",\"right\":\"32\",\"notice\":\"Borrow: 11 - 9 = 2, then 5 - 2 = 3.\"},{\"q\":\"80 - 46\",\"right\":\"34\",\"notice\":\"Borrow from the 8: 10 - 6 = 4, then 7 - 4 = 3.\"},{\"q\":\"34 - 29\",\"right\":\"5\",\"notice\":\"Borrow: 14 - 9 = 5 and 2 - 2 = 0, so write 5.\"},{\"q\":\"90 - 58\",\"right\":\"32\",\"notice\":\"Borrow: 10 - 8 = 2, then 8 - 5 = 3.\"},{\"q\":\"72 - 58\",\"right\":\"14\",\"notice\":\"Borrow: 12 - 8 = 4, then 6 - 5 = 1.\"}]}\n```",
+  "usage": {
+    "cached_tokens": 1024,
+    "prompt_tokens": 2175,
+    "completion_tokens": 8004,
+    "total_tokens": 10179,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6786
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 45417,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798741313962,
+  "finishedAt": 1798741359380
+}

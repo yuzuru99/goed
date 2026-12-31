@@ -1,0 +1,74 @@
+{
+  "requestHash": "fefb1b8d9e2c328f250cda8b626a331d157911b612e9a381318510464191b932",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "If the second number ends in 0, erase answer digits in its zero columns; otherwise subtract normally.",
+        "steps": [
+          "Subtract the two numbers normally.",
+          "If the second number's ones digit is not 0, write that answer.",
+          "If it is 0, rub out the ones digit of the answer.",
+          "Then rub out every higher answer digit where the second number has a 0.",
+          "Write the digits that remain."
+        ],
+        "js": "s=>{const [a,b]=s.split(/\\s*-\\s*/).map(Number);if(b%10!==0)return String(a-b);const d=String(a-b).split(\"\").reverse(),t=String(b);for(let i=0;i<d.length;i++){const x=i<t.length?Number(t[t.length-1-i]):0;if(x===0)d[i]=\"\";}const r=d.reverse().join(\"\").replace(/^0+(?=\\d)/,\"\");return r===\"\"?\"0\":r;}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "726 - 510",
+        "right": "216",
+        "notice": "The bottom ones digit is 0, but the 6 ones still belong in the answer."
+      },
+      {
+        "q": "635 - 70",
+        "right": "565",
+        "notice": "A 0 in the bottom hundreds column does not erase the 5 hundreds."
+      },
+      {
+        "q": "802 - 40",
+        "right": "762",
+        "notice": "Check the hundreds: the bottom's 0 does not remove the 7."
+      },
+      {
+        "q": "580 - 90",
+        "right": "490",
+        "notice": "The bottom's 0 hundreds does not cancel the 4 hundreds."
+      },
+      {
+        "q": "914 - 200",
+        "right": "714",
+        "notice": "A 0 in the bottom tens column does not erase the 1 ten."
+      },
+      {
+        "q": "308 - 20",
+        "right": "288",
+        "notice": "The bottom's 0 hundreds does not erase the 2 hundreds."
+      },
+      {
+        "q": "467 - 125",
+        "right": "342",
+        "notice": "The bottom ones digit is 5, so subtract in every column."
+      }
+    ]
+  },
+  "content": "1. **Every item**\n   - 956 - 590: right answer 366; child wrote 360; wrong.\n   - 709 - 401: right answer 308; child wrote 308; right.\n   - 379 - 30: right answer 349; child wrote 40; wrong.\n   - 470 - 342: right answer 128; child wrote 128; right.\n   - 406 - 404: right answer 2; child wrote 2; right.\n   - 847 - 565: right answer 282; child wrote 282; right.\n   - 804 - 30: right answer 774; child wrote 70; wrong.\n   - 580 - 40: right answer 540; child wrote 40; wrong.\n   - 403 - 279: right answer 124; child wrote 124; right.\n\n2. **Where the wrong answers differ**\n   - 956 - 590: hundreds 3 and tens 6 are right; ones should be 6, but the child wrote 0.\n   - 379 - 30: tens 4 is right; the child dropped the 3 hundreds and changed 9 ones to 0.\n   - 804 - 30: tens 7 is right; the child dropped the 7 hundreds and changed 4 ones to 0.\n   - 580 - 40: tens 4 is right; the child dropped the 5 hundreds. The ones were already 0.\n\n3. **Ideas tested**\n   - Always ignore the top ones digit: fails at 709 - 401, giving 299 instead of 308.\n   - Subtract only the tens and write a tens answer: fails at 956 - 590, giving 60 instead of 360.\n   - When the second number ends in 0, ignore only the top ones digit: fails at 379 - 30, giving 340 instead of 40.\n   - When the second number ends in 0, always ignore both top ones and top hundreds: fails at 956 - 590, giving 60 instead of 360.\n   - When the second number ends in 0, subtract normally and then erase answer digits in every column where the second number has 0: matches all nine answers.\n\n4. **Hand-checking the chosen rule**\n   - 379 - 30: normal answer 349; erase the ones column and the hundreds column because the second number has 0 ones and 0 hundreds; leaves 40.\n   - 804 - 30: normal answer 774; erase the ones column and the hundreds column; leaves 70.\n   - 709 - 401: the second number does not end in 0, so subtract normally; gives 308.\n\n```json\n{\"allRight\":false,\"rules\":[{\"rule\":\"If the second number ends in 0, erase answer digits in its zero columns; otherwise subtract normally.\",\"steps\":[\"Subtract the two numbers normally.\",\"If the second number's ones digit is not 0, write that answer.\",\"If it is 0, rub out the ones digit of the answer.\",\"Then rub out every higher answer digit where the second number has a 0.\",\"Write the digits that remain.\"],\"js\":\"s=>{const [a,b]=s.split(/\\\\s*-\\\\s*/).map(Number);if(b%10!==0)return String(a-b);const d=String(a-b).split(\\\"\\\").reverse(),t=String(b);for(let i=0;i<d.length;i++){const x=i<t.length?Number(t[t.length-1-i]):0;if(x===0)d[i]=\\\"\\\";}const r=d.reverse().join(\\\"\\\").replace(/^0+(?=\\\\d)/,\\\"\\\");return r===\\\"\\\"?\\\"0\\\":r;}\"}],\"proposals\":[{\"q\":\"726 - 510\",\"right\":\"216\",\"notice\":\"The bottom ones digit is 0, but the 6 ones still belong in the answer.\"},{\"q\":\"635 - 70\",\"right\":\"565\",\"notice\":\"A 0 in the bottom hundreds column does not erase the 5 hundreds.\"},{\"q\":\"802 - 40\",\"right\":\"762\",\"notice\":\"Check the hundreds: the bottom's 0 does not remove the 7.\"},{\"q\":\"580 - 90\",\"right\":\"490\",\"notice\":\"The bottom's 0 hundreds does not cancel the 4 hundreds.\"},{\"q\":\"914 - 200\",\"right\":\"714\",\"notice\":\"A 0 in the bottom tens column does not erase the 1 ten.\"},{\"q\":\"308 - 20\",\"right\":\"288\",\"notice\":\"The bottom's 0 hundreds does not erase the 2 hundreds.\"},{\"q\":\"467 - 125\",\"right\":\"342\",\"notice\":\"The bottom ones digit is 5, so subtract in every column.\"}]}\n```",
+  "usage": {
+    "prompt_tokens": 741,
+    "completion_tokens": 8380,
+    "total_tokens": 9121,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 7350
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 44247,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798740585661,
+  "finishedAt": 1798740629908
+}

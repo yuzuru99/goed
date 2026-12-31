@@ -1,0 +1,73 @@
+{
+  "requestHash": "44404eed8f6330a84ac4de0bf6310b0fbc884321be5dda2f06ba51d6b7ceaec2",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "When borrowing would pass through a zero, change that zero to 9 but do not reduce the next digit to its left; otherwise subtract normally.",
+        "steps": [
+          "Start at the ones column and move left.",
+          "If the top digit is smaller, make it ten larger and borrow from the next column.",
+          "Reduce a positive lending digit by 1; if the lending digit is zero, change it to 9 and leave the following digit unchanged.",
+          "Subtract the bottom digit in each column and write the result."
+        ],
+        "js": "s=>{const p=s.match(/\\d+/g),a=p[0].split(\"\"),b=p[1].split(\"\");let i=a.length-1;for(;i>=0;i--){let x=Number(a[i]),y=Number(b[i]);if(x<y){x+=10;if(i>0){if(Number(a[i-1])>0){a[i-1]=String(Number(a[i-1])-1);}else{a[i-1]=\"9\";}}}}a[i]=String(x-y);}return a.join(\"\").replace(/^0+(?=\\d)/,\"\");}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "704 - 129",
+        "right": "575",
+        "notice": "Borrowing through the zero tens digit makes the hundreds one smaller before you subtract them."
+      },
+      {
+        "q": "805 - 247",
+        "right": "558",
+        "notice": "Check whether the hundreds were reduced when the zero tens digit borrowed."
+      },
+      {
+        "q": "301 - 154",
+        "right": "147",
+        "notice": "The zero tens digit borrows from the hundreds, so use the reduced hundreds digit."
+      },
+      {
+        "q": "640 - 283",
+        "right": "357",
+        "notice": "The tens digit can lend directly, so the hundreds do not lose one for the ones borrow."
+      },
+      {
+        "q": "720 - 456",
+        "right": "264",
+        "notice": "The first borrow empties the tens; the next borrow must then reduce the hundreds."
+      },
+      {
+        "q": "509 - 176",
+        "right": "333",
+        "notice": "Here the zero is in the tens column being subtracted, so reduce the hundreds before subtracting the tens."
+      },
+      {
+        "q": "812 - 407",
+        "right": "405",
+        "notice": "Only the tens lend to the ones here; then subtract the hundreds normally."
+      }
+    ]
+  },
+  "content": "1. Right answer / child’s answer / correct?\n- 741 - 604: 137 / 137 / yes\n- 602 - 106: 496 / 596 / no\n- 906 - 297: 609 / 709 / no\n- 606 - 307: 299 / 399 / no\n- 710 - 175: 535 / 535 / yes\n- 550 - 20: 530 / 530 / yes\n- 353 - 344: 9 / 9 / yes\n- 471 - 270: 201 / 201 / yes\n- 400 - 307: 93 / 193 / no\n\n2. Where the wrong answers differ:\n- 602 - 106: correct 4|9|6, child 5|9|6. Ones and tens match; hundreds are one too high.\n- 906 - 297: correct 6|0|9, child 7|0|9. Ones and tens match; hundreds are one too high.\n- 606 - 307: correct 2|9|9, child 3|9|9. Ones and tens match; hundreds are one too high.\n- 400 - 307: correct 0|9|3, child 1|9|3. Ones and tens match; hundreds are one too high.\n- In every wrong item, the ones digit borrows through a zero tens digit. The child makes that zero into 9, but subtracts the hundreds as though the hundreds had not been reduced.\n\n3. Ideas tested:\n- Add 100 to every correct subtraction: dropped at 741 - 604, since it would give 237 rather than 137.\n- Never reduce the digit that lends: dropped at 741 - 604, since it would give 147 rather than 137.\n- When borrowing passes through a zero, change the zero to 9 but leave the next digit to its left unreduced; otherwise subtract normally: fits all nine items.\n\n4. Hand checks:\n- 602 - 106: ones borrow through the zero tens digit, making it 9 while leaving 6 hundreds. Then 12 - 6 = 6, 9 - 0 = 9, and 6 - 1 = 5, giving 596.\n- 906 - 297: ones borrow through the zero tens digit, making it 9 while leaving 9 hundreds. Then 16 - 7 = 9, 9 - 9 = 0, and 9 - 2 = 7, giving 709.\n- 710 - 175: ones borrow directly from the 1 tens digit; tens then borrow directly from the 7 hundreds digit. This gives 535, matching the child.\n\n```json\n{\n  \"allRight\": false,\n  \"rules\": [\n    {\n      \"rule\": \"When borrowing would pass through a zero, change that zero to 9 but do not reduce the next digit to its left; otherwise subtract normally.\",\n      \"steps\": [\n        \"Start at the ones column and move left.\",\n        \"If the top digit is smaller, make it ten larger and borrow from the next column.\",\n        \"Reduce a positive lending digit by 1; if the lending digit is zero, change it to 9 and leave the following digit unchanged.\",\n        \"Subtract the bottom digit in each column and write the result.\"\n      ],\n      \"js\": \"s=>{const p=s.match(/\\\\d+/g),a=p[0].split(\\\"\\\"),b=p[1].split(\\\"\\\");let i=a.length-1;for(;i>=0;i--){let x=Number(a[i]),y=Number(b[i]);if(x<y){x+=10;if(i>0){if(Number(a[i-1])>0){a[i-1]=String(Number(a[i-1])-1);}else{a[i-1]=\\\"9\\\";}}}}a[i]=String(x-y);}return a.join(\\\"\\\").replace(/^0+(?=\\\\d)/,\\\"\\\");}\"\n    }\n  ],\n  \"proposals\": [\n    {\n      \"q\": \"704 - 129\",\n      \"right\": \"575\",\n      \"notice\": \"Borrowing through the zero tens digit makes the hundreds one smaller before you subtract them.\"\n    },\n    {\n      \"q\": \"805 - 247\",\n      \"right\": \"558\",\n      \"notice\": \"Check whether the hundreds were reduced when the zero tens digit borrowed.\"\n    },\n    {\n      \"q\": \"301 - 154\",\n      \"right\": \"147\",\n      \"notice\": \"The zero tens digit borrows from the hundreds, so use the reduced hundreds digit.\"\n    },\n    {\n      \"q\": \"640 - 283\",\n      \"right\": \"357\",\n      \"notice\": \"The tens digit can lend directly, so the hundreds do not lose one for the ones borrow.\"\n    },\n    {\n      \"q\": \"720 - 456\",\n      \"right\": \"264\",\n      \"notice\": \"The first borrow empties the tens; the next borrow must then reduce the hundreds.\"\n    },\n    {\n      \"q\": \"509 - 176\",\n      \"right\": \"333\",\n      \"notice\": \"Here the zero is in the tens column being subtracted, so reduce the hundreds before subtracting the tens.\"\n    },\n    {\n      \"q\": \"812 - 407\",\n      \"right\": \"405\",\n      \"notice\": \"Only the tens lend to the ones here; then subtract the hundreds normally.\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 741,
+    "completion_tokens": 7266,
+    "total_tokens": 8007,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6083
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 45420,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798739958967,
+  "finishedAt": 1798740004387
+}

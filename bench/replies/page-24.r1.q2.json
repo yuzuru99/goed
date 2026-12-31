@@ -1,0 +1,68 @@
+{
+  "requestHash": "fefb1b8d9e2c328f250cda8b626a331d157911b612e9a381318510464191b932",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "Subtract normally, then leave out any digit column whose digit did not change, keeping the other digits in their original places.",
+        "steps": [
+          "Work out the correct subtraction.",
+          "Compare each digit of the top number with the digit in the same place in the answer.",
+          "Write 0 for an unchanged column and keep the changed digits in place.",
+          "Remove any leading zeros from what you write."
+        ],
+        "js": "s=>{const[a,b]=s.split(' - ').map(Number);const x=String(a);const r=String(a-b).padStart(x.length,'0');let out='';for(let i=0;i<x.length;i++){out+=x[i]===r[i]?'0':r[i];}return String(parseInt(out,10)||0);}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "642 - 210",
+        "right": "432",
+        "notice": "The ones digit did not change, but it still belongs in the answer."
+      },
+      {
+        "q": "735 - 120",
+        "right": "615",
+        "notice": "Keep the 5 in the ones place even though it did not change."
+      },
+      {
+        "q": "851 - 340",
+        "right": "511",
+        "notice": "Check the ones column: an unchanged digit is not deleted."
+      },
+      {
+        "q": "904 - 312",
+        "right": "592",
+        "notice": "Compare every column, then keep all the answer digits in place."
+      },
+      {
+        "q": "260 - 140",
+        "right": "120",
+        "notice": "The ones column did not change, but the answer still needs its 0."
+      },
+      {
+        "q": "570 - 250",
+        "right": "320",
+        "notice": "An unchanged digit still has a place in the answer."
+      }
+    ]
+  },
+  "content": "1. Right answers and the child’s answers\n- 956 − 590 = 366; wrote 360; wrong.\n- 709 − 401 = 308; wrote 308; right.\n- 379 − 30 = 349; wrote 40; wrong.\n- 470 − 342 = 128; wrote 128; right.\n- 406 − 404 = 2; wrote 2; right.\n- 847 − 565 = 282; wrote 282; right.\n- 804 − 30 = 774; wrote 70; wrong.\n- 580 − 40 = 540; wrote 40; wrong.\n- 403 − 279 = 124; wrote 124; right.\n\n2. Where the wrong answers differ\n- 956 − 590 → 366 becomes 360: the unchanged ones digit is removed.\n- 379 − 30 → 349 becomes 40: the unchanged hundreds and ones digits are removed.\n- 804 − 30 → 774 becomes 70: the unchanged hundreds and ones digits are removed.\n- 580 − 40 → 540 becomes 40: the unchanged hundreds and ones digits are removed.\n- In the right answers, unchanged columns still appear as 0 where needed, or their missing digits do not change the written number.\n\n3. Ideas tested\n- Subtract only the tens column: fails on 956 − 590; it would give 60, not 360.\n- Subtract only the last two digits: fails on 956 − 590; it would not give 360.\n- Omit only unchanged leading digits: fails on 379 − 30; it would give 340, not 40.\n- Delete unchanged digits and close the gaps: fails on 956 − 590; it would give 36, not 360.\n- Subtract normally, then leave out every column whose digit did not change while keeping the remaining digits in place: matches all nine answers.\n\n4. Checking the best idea by hand\n- 956 − 590 = 366. Hundreds and tens changed; ones stayed 6. Keep 3 and 6 in place, omit the unchanged ones digit: 360.\n- 379 − 30 = 349. Hundreds stayed 3; tens changed to 4; ones stayed 9. Keep only the tens digit in place: 40.\n- 709 − 401 = 308. Hundreds changed to 3; tens stayed 0; ones changed to 8. Keeping every place gives 308.\n\n```json\n{\"allRight\":false,\"rules\":[{\"rule\":\"Subtract normally, then leave out any digit column whose digit did not change, keeping the other digits in their original places.\",\"steps\":[\"Work out the correct subtraction.\",\"Compare each digit of the top number with the digit in the same place in the answer.\",\"Write 0 for an unchanged column and keep the changed digits in place.\",\"Remove any leading zeros from what you write.\"],\"js\":\"s=>{const[a,b]=s.split(' - ').map(Number);const x=String(a);const r=String(a-b).padStart(x.length,'0');let out='';for(let i=0;i<x.length;i++){out+=x[i]===r[i]?'0':r[i];}return String(parseInt(out,10)||0);}\"}],\"proposals\":[{\"q\":\"642 - 210\",\"right\":\"432\",\"notice\":\"The ones digit did not change, but it still belongs in the answer.\"},{\"q\":\"735 - 120\",\"right\":\"615\",\"notice\":\"Keep the 5 in the ones place even though it did not change.\"},{\"q\":\"851 - 340\",\"right\":\"511\",\"notice\":\"Check the ones column: an unchanged digit is not deleted.\"},{\"q\":\"904 - 312\",\"right\":\"592\",\"notice\":\"Compare every column, then keep all the answer digits in place.\"},{\"q\":\"260 - 140\",\"right\":\"120\",\"notice\":\"The ones column did not change, but the answer still needs its 0.\"},{\"q\":\"570 - 250\",\"right\":\"320\",\"notice\":\"An unchanged digit still has a place in the answer.\"}]}\n```",
+  "usage": {
+    "prompt_tokens": 741,
+    "completion_tokens": 3438,
+    "total_tokens": 4179,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2557
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 18185,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798740585662,
+  "finishedAt": 1798740603847
+}

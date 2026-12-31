@@ -1,0 +1,67 @@
+{
+  "requestHash": "11b003fdcb7a6a4b3a85462c652b744e6becd69c5cf00064e7b189c47502ea4b",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "Subtract the tens and ones columns separately, always taking the larger digit minus the smaller digit.",
+        "steps": [
+          "Read the tens and ones digits in both numbers.",
+          "In each column, subtract the smaller digit from the larger digit.",
+          "Write the tens-column result first and the ones-column result second."
+        ],
+        "js": "s=>{const n=s.match(/[0-9]+/g).map(Number);const t=Math.abs(Math.floor(n[0]/10)-Math.floor(n[1]/10));const u=Math.abs(n[0]%10-n[1]%10);return String(t)+String(u);}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "71 - 58",
+        "right": "13",
+        "notice": "Can you take 8 ones from 1 without borrowing?"
+      },
+      {
+        "q": "82 - 47",
+        "right": "35",
+        "notice": "Try taking away 7 ones from 2. What must you change first?"
+      },
+      {
+        "q": "63 - 28",
+        "right": "35",
+        "notice": "Check whether 3 ones is enough to take away 8."
+      },
+      {
+        "q": "90 - 26",
+        "right": "64",
+        "notice": "Before taking away 6 ones from 0, exchange one ten for ten ones."
+      },
+      {
+        "q": "45 - 18",
+        "right": "27",
+        "notice": "Try 5 minus 8 in the ones column. What must you borrow?"
+      },
+      {
+        "q": "57 - 39",
+        "right": "18",
+        "notice": "Try 7 minus 9 in the ones column, then subtract the tens."
+      }
+    ]
+  },
+  "content": "1. Item check:\n- 52 − 46: right answer 6; child wrote 14; wrong.\n- 93 − 67: right answer 26; child wrote 34; wrong.\n- 87 − 49: right answer 38; child wrote 42; wrong.\n- 54 − 37: right answer 17; child wrote 23; wrong.\n- 76 − 59: right answer 17; child wrote 23; wrong.\n- 66 − 51: right answer 15; child wrote 15; right.\n- 50 − 13: right answer 37; child wrote 43; wrong.\n- 89 − 61: right answer 28; child wrote 28; right.\n- 55 − 23: right answer 32; child wrote 32; right.\n- 32 − 12: right answer 20; child wrote 20; right.\n\n2. Wrong-item check:\nEvery wrong item needs borrowing because the top ones digit is smaller than the bottom ones digit. The child instead subtracts each column independently, using the larger digit minus the smaller digit, then writes the tens-column result before the ones-column result. The right items need no borrowing, so this mistake stays hidden.\n\n3. Idea tested:\nSubtract the tens and ones columns separately, always taking the larger digit minus the smaller digit, then join the two results.\n- 52 − 46 → |5−4| and |2−6| → 14\n- 93 − 67 → |9−6| and |3−7| → 34\n- 87 − 49 → |8−4| and |7−9| → 42\n- 54 − 37 → |5−3| and |4−7| → 23\n- 76 − 59 → |7−5| and |6−9| → 23\n- 66 − 51 → |6−5| and |6−1| → 15\n- 50 − 13 → |5−1| and |0−3| → 43\n- 89 − 61 → |8−6| and |9−1| → 28\n- 55 − 23 → |5−2| and |5−3| → 32\n- 32 − 12 → |3−1| and |2−2| → 20\nThis matches every written answer.\n\n4. Hand checks:\n- 52 − 46: separate columns give 1 and 4, so the child writes 14; the correct answer is 6 after borrowing.\n- 87 − 49: separate columns give 4 and 2, so the child writes 42; the correct answer is 38 after borrowing.\n- 66 − 51: separate columns give 1 and 5, so the child writes 15; no borrowing is needed, so this is correct.\n\n```json\n{\"allRight\":false,\"rules\":[{\"rule\":\"Subtract the tens and ones columns separately, always taking the larger digit minus the smaller digit.\",\"steps\":[\"Read the tens and ones digits in both numbers.\",\"In each column, subtract the smaller digit from the larger digit.\",\"Write the tens-column result first and the ones-column result second.\"],\"js\":\"s=>{const n=s.match(/[0-9]+/g).map(Number);const t=Math.abs(Math.floor(n[0]/10)-Math.floor(n[1]/10));const u=Math.abs(n[0]%10-n[1]%10);return String(t)+String(u);}\"}],\"proposals\":[{\"q\":\"71 - 58\",\"right\":\"13\",\"notice\":\"Can you take 8 ones from 1 without borrowing?\"},{\"q\":\"82 - 47\",\"right\":\"35\",\"notice\":\"Try taking away 7 ones from 2. What must you change first?\"},{\"q\":\"63 - 28\",\"right\":\"35\",\"notice\":\"Check whether 3 ones is enough to take away 8.\"},{\"q\":\"90 - 26\",\"right\":\"64\",\"notice\":\"Before taking away 6 ones from 0, exchange one ten for ten ones.\"},{\"q\":\"45 - 18\",\"right\":\"27\",\"notice\":\"Try 5 minus 8 in the ones column. What must you borrow?\"},{\"q\":\"57 - 39\",\"right\":\"18\",\"notice\":\"Try 7 minus 9 in the ones column, then subtract the tens.\"}]}\n```",
+  "usage": {
+    "prompt_tokens": 1927,
+    "completion_tokens": 3721,
+    "total_tokens": 5648,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2772
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 20079,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798741160113,
+  "finishedAt": 1798741180193
+}

@@ -1,0 +1,76 @@
+{
+  "requestHash": "f9063ffe410099f4ff68b2513d81cb2f15581be385ae74b3117d61311e433156",
+  "reply": {
+    "name": "",
+    "items": [
+      {
+        "q": "469 - 458",
+        "a": "11",
+        "unsure": false
+      },
+      {
+        "q": "846 - 764",
+        "a": "102",
+        "unsure": false
+      },
+      {
+        "q": "646 - 622",
+        "a": "24",
+        "unsure": false
+      },
+      {
+        "q": "435 - 280",
+        "a": "205",
+        "unsure": false
+      },
+      {
+        "q": "795 - 200",
+        "a": "595",
+        "unsure": false
+      },
+      {
+        "q": "366 - 325",
+        "a": "41",
+        "unsure": false
+      },
+      {
+        "q": "808 - 126",
+        "a": "702",
+        "unsure": false
+      },
+      {
+        "q": "823 - 565",
+        "a": "300",
+        "unsure": false
+      },
+      {
+        "q": "499 - 118",
+        "a": "381",
+        "unsure": false
+      },
+      {
+        "q": "746 - 537",
+        "a": "210",
+        "unsure": false
+      }
+    ],
+    "subject": "subtraction"
+  },
+  "content": "{\"name\":\"\",\"items\":[{\"q\":\"469 - 458\",\"a\":\"11\",\"unsure\":false},{\"q\":\"846 - 764\",\"a\":\"102\",\"unsure\":false},{\"q\":\"646 - 622\",\"a\":\"24\",\"unsure\":false},{\"q\":\"435 - 280\",\"a\":\"205\",\"unsure\":false},{\"q\":\"795 - 200\",\"a\":\"595\",\"unsure\":false},{\"q\":\"366 - 325\",\"a\":\"41\",\"unsure\":false},{\"q\":\"808 - 126\",\"a\":\"702\",\"unsure\":false},{\"q\":\"823 - 565\",\"a\":\"300\",\"unsure\":false},{\"q\":\"499 - 118\",\"a\":\"381\",\"unsure\":false},{\"q\":\"746 - 537\",\"a\":\"210\",\"unsure\":false}],\"subject\":\"subtraction\"}",
+  "usage": {
+    "prompt_tokens": 1395,
+    "completion_tokens": 174,
+    "total_tokens": 1569,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 2616,
+  "attempts": 1,
+  "startedAt": 1798741468949,
+  "finishedAt": 1798741471566
+}

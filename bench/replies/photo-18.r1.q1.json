@@ -1,0 +1,67 @@
+{
+  "requestHash": "80e04cafcff2aa1992abc81a667337c4fbe0a2381d91b49b7eeb0f71278d29ed",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "In each column, subtract the smaller digit from the larger and write the two differences side by side.",
+        "steps": [
+          "Find the tens digit in each number and subtract the smaller from the larger.",
+          "Find the ones digit in each number and subtract the smaller from the larger.",
+          "Write the tens difference first and the ones difference second, leaving off a leading zero."
+        ],
+        "js": "s=>{const n=s.match(/\\d+/g);const a=Number(n[0]),b=Number(n[1]);const t=Math.abs(Math.floor(a/10)-Math.floor(b/10));const o=Math.abs(a%10-b%10);return Number(String(t)+String(o)).toString();}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "43 - 28",
+        "right": "15",
+        "notice": "Borrow 1 ten: 13 - 8 = 5, then 3 - 2 = 1."
+      },
+      {
+        "q": "62 - 47",
+        "right": "15",
+        "notice": "Regroup first: 12 - 7 = 5 and 5 - 4 = 1."
+      },
+      {
+        "q": "80 - 36",
+        "right": "44",
+        "notice": "Borrow from the 8 tens before doing 10 - 6."
+      },
+      {
+        "q": "54 - 29",
+        "right": "25",
+        "notice": "After borrowing, the tens are 4 - 2, not 5 - 2."
+      },
+      {
+        "q": "91 - 58",
+        "right": "33",
+        "notice": "Check the borrowed ones: 11 - 8 = 3."
+      },
+      {
+        "q": "70 - 45",
+        "right": "25",
+        "notice": "A zero in the ones place means you must borrow."
+      }
+    ]
+  },
+  "content": "1. Right answers and the child’s answers:\n   - 65 − 34: right 31, child 32 — wrong.\n   - 57 − 51: right 6, child 6 — right.\n   - 70 − 12: right 58, child 62 — wrong.\n   - 75 − 65: right 10, child 12 — wrong.\n   - 73 − 49: right 24, child 36 — wrong.\n   - 69 − 49: right 20, child 20 — right.\n   - 82 − 45: right 37, child 43 — wrong.\n   - 50 − 16: right 34, child 46 — wrong.\n   - 52 − 18: right 34, child 46 — wrong.\n\n2. Where the wrong answers differ:\n   - 65 − 34: tens match; ones should be 1, but child wrote 2.\n   - 70 − 12: tens match; ones should be 8 after borrowing, but child wrote 2.\n   - 75 − 65: tens match; ones should be 0, but child wrote 2.\n   - 73 − 49: child wrote tens 3 instead of 2 and ones 6 instead of 4.\n   - 82 − 45: child wrote tens 4 instead of 3 and ones 3 instead of 7.\n   - 50 − 16: tens match; ones should be 4, but child wrote 6.\n   - 52 − 18: tens match; ones should be 4, but child wrote 6.\n\n3. Ideas tested:\n   - Ordinary subtraction with borrowing: fails at 70 − 12.\n   - Subtract from left to right: fails at 70 − 12.\n   - Borrow for the ones but keep the tens unchanged: fails at 70 − 12.\n   - Subtract the smaller digit from the larger in each column, then place the differences side by side: matches 7 of 9 answers, so it is kept.\n   - A special extra rule only for top numbers ending in 5 would explain the two exceptions, but it is rejected because it singles out particular items.\n\n4. Hand checks for the kept rule:\n   - 70 − 12: tens give |7 − 1| = 6; ones give |0 − 2| = 2; child writes 62.\n   - 82 − 45: tens give |8 − 4| = 4; ones give |2 − 5| = 3; child writes 43.\n   - 57 − 51: tens give |5 − 5| = 0; ones give |7 − 1| = 6; child writes 6.\n   - The two exceptions are 65 − 34 and 75 − 65.\n\n```json\n{\"allRight\":false,\"rules\":[{\"rule\":\"In each column, subtract the smaller digit from the larger and write the two differences side by side.\",\"steps\":[\"Find the tens digit in each number and subtract the smaller from the larger.\",\"Find the ones digit in each number and subtract the smaller from the larger.\",\"Write the tens difference first and the ones difference second, leaving off a leading zero.\"],\"js\":\"s=>{const n=s.match(/\\\\d+/g);const a=Number(n[0]),b=Number(n[1]);const t=Math.abs(Math.floor(a/10)-Math.floor(b/10));const o=Math.abs(a%10-b%10);return Number(String(t)+String(o)).toString();}\"}],\"proposals\":[{\"q\":\"43 - 28\",\"right\":\"15\",\"notice\":\"Borrow 1 ten: 13 - 8 = 5, then 3 - 2 = 1.\"},{\"q\":\"62 - 47\",\"right\":\"15\",\"notice\":\"Regroup first: 12 - 7 = 5 and 5 - 4 = 1.\"},{\"q\":\"80 - 36\",\"right\":\"44\",\"notice\":\"Borrow from the 8 tens before doing 10 - 6.\"},{\"q\":\"54 - 29\",\"right\":\"25\",\"notice\":\"After borrowing, the tens are 4 - 2, not 5 - 2.\"},{\"q\":\"91 - 58\",\"right\":\"33\",\"notice\":\"Check the borrowed ones: 11 - 8 = 3.\"},{\"q\":\"70 - 45\",\"right\":\"25\",\"notice\":\"A zero in the ones place means you must borrow.\"}]}\n```",
+  "usage": {
+    "prompt_tokens": 1911,
+    "completion_tokens": 10909,
+    "total_tokens": 12820,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9942
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 62955,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798741250753,
+  "finishedAt": 1798741313708
+}

@@ -1,0 +1,62 @@
+{
+  "requestHash": "6a24bf46b454007bf7ca61f0d9477738d583c6168cf5290f3b391c2d3bc75693",
+  "reply": {
+    "allRight": false,
+    "rules": [],
+    "proposals": [
+      {
+        "q": "742 - 568",
+        "right": "174",
+        "notice": "Check both regroupings: the ones and the tens."
+      },
+      {
+        "q": "905 - 47",
+        "right": "858",
+        "notice": "The zero in the tens must lend before the ones can subtract."
+      },
+      {
+        "q": "600 - 125",
+        "right": "475",
+        "notice": "After borrowing, check that the middle digit is 9."
+      },
+      {
+        "q": "318 - 129",
+        "right": "189",
+        "notice": "Check the tens again after the ones column borrows."
+      },
+      {
+        "q": "470 - 286",
+        "right": "184",
+        "notice": "The zero in the ones needs help from the tens."
+      },
+      {
+        "q": "703 - 158",
+        "right": "545",
+        "notice": "Add your answer and 158; do you get 703?"
+      },
+      {
+        "q": "920 - 607",
+        "right": "313",
+        "notice": "The zero in the tens must pass on the borrowing."
+      }
+    ]
+  },
+  "content": "### 1. Check each answer\n\n1. 531 − 82 = **449**; child wrote **444** — wrong.\n2. 256 − 153 = **103**; child wrote **103** — right.\n3. 808 − 74 = **734**; child wrote **437** — wrong.\n4. 904 − 62 = **842**; child wrote **852** — wrong.\n5. 610 − 63 = **547**; child wrote **536** — wrong.\n6. 626 − 342 = **284**; child wrote **482** — wrong.\n7. 377 − 246 = **131**; child wrote **137** — wrong.\n8. 349 − 249 = **100**; child wrote **100** — right.\n9. 824 − 506 = **318**; child wrote **319** — wrong.\n\n### 2. Locate each mistake\n\n1. **449 → 444**: the ones digit **9** became **4**. Perhaps the tens digit was copied into the ones place.\n2. **734 → 437**: the hundreds digit **7** and ones digit **4** were swapped. The tens digit **3** stayed put.\n3. **842 → 852**: the tens digit **4** became **5**. Perhaps borrowing added **11** instead of **10**.\n4. **547 → 536**: the tens digit **4** became **3**, and the ones digit **7** became **6**. Perhaps borrowing was handled differently in each column.\n5. **284 → 482**: the hundreds digit **2** and ones digit **4** were swapped. The tens digit **8** stayed put.\n6. **131 → 137**: the ones digit **1** became **7**, which is the top ones digit. Perhaps that digit was copied.\n7. **318 → 319**: the ones digit **8** became **9**. Perhaps one too many was added after borrowing.\n\nItem 7 needs no borrowing, so a rule that only changes answers when borrowing is needed cannot explain every mistake.\n\n### 3. Test possible rules\n\n1. **Reverse the finished answer.**  \n   Item 1 gives **944**, not **444**. Drop this rule.\n\n2. **Reverse the finished answer only when borrowing is needed.**  \n   Item 1 needs borrowing and gives **944**, not **444**. Drop this rule.\n\n3. **When borrowing, add 10 but do not reduce the next digit.**  \n   Item 1 gives **559**, not **444**. Drop this rule.\n\n4. **Subtract each column separately and write the absolute differences.**  \n   Item 1 gives **551**, not **444**. Drop this rule.\n\n5. **Reverse the number being taken away before subtracting.**  \n   Item 1 becomes 531 − 28 = **503**, not **444**. Drop this rule.\n\nNo tested rule fits at least six of the nine answers.\n\n### 4. Test the closest idea\n\nThe closest idea was reversing the finished answer:\n\n```js\ns=>{let [a,b]=s.split(\" - \").map(Number);return String(a-b).split(\"\").reverse().join(\"\")}\n```\n\n- 808 − 74 = 734; reversed = **437** — matches.\n- 531 − 82 = 449; reversed = **944** — does not match **444**.\n- 256 − 153 = 103; reversed = **301** — does not match **103**.\n\nThis idea matches only two items, so it is rejected.\n\n```json\n{\"allRight\":false,\"rules\":[],\"proposals\":[{\"q\":\"742 - 568\",\"right\":\"174\",\"notice\":\"Check both regroupings: the ones and the tens.\"},{\"q\":\"905 - 47\",\"right\":\"858\",\"notice\":\"The zero in the tens must lend before the ones can subtract.\"},{\"q\":\"600 - 125\",\"right\":\"475\",\"notice\":\"After borrowing, check that the middle digit is 9.\"},{\"q\":\"318 - 129\",\"right\":\"189\",\"notice\":\"Check the tens again after the ones column borrows.\"},{\"q\":\"470 - 286\",\"right\":\"184\",\"notice\":\"The zero in the ones needs help from the tens.\"},{\"q\":\"703 - 158\",\"right\":\"545\",\"notice\":\"Add your answer and 158; do you get 703?\"},{\"q\":\"920 - 607\",\"right\":\"313\",\"notice\":\"The zero in the tens must pass on the borrowing.\"}]}\n```",
+  "usage": {
+    "prompt_tokens": 741,
+    "completion_tokens": 13101,
+    "total_tokens": 13842,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 12154
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 72369,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798740869151,
+  "finishedAt": 1798740941520
+}

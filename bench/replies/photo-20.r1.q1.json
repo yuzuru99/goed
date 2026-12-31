@@ -1,0 +1,68 @@
+{
+  "requestHash": "d29d4f65e2bd55d44fb6f7e8aca4ec52cc9c9c5eafb2fa46f5052bfe39535916",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "Subtract hundreds, tens, and ones separately without borrowing, writing 0 whenever the top digit is smaller.",
+        "steps": [
+          "Split each three-digit number into hundreds, tens, and ones.",
+          "Take the lower digit from the upper digit in each column without borrowing.",
+          "Write 0 for any column where the top digit is smaller.",
+          "Join the three column answers and leave off leading zeros."
+        ],
+        "js": "s=>{const n=s.match(/\\d+/g);let r=\"\";for(let i=0;i<3;i++)r+=Math.max(Number(n[i])-Number(n[i+3]),0);return String(Number(r));}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "357 - 149",
+        "right": "208",
+        "notice": "The ones need a borrow; then the tens are 4, not 5."
+      },
+      {
+        "q": "512 - 268",
+        "right": "244",
+        "notice": "Borrow for the ones, then borrow again for the tens."
+      },
+      {
+        "q": "630 - 285",
+        "right": "345",
+        "notice": "A zero in the tens column can still borrow from the hundreds."
+      },
+      {
+        "q": "704 - 159",
+        "right": "545",
+        "notice": "After borrowing, the top tens digit is 10, not 0."
+      },
+      {
+        "q": "268 - 179",
+        "right": "89",
+        "notice": "Borrow in the ones, then check the tens before subtracting."
+      },
+      {
+        "q": "523 - 214",
+        "right": "309",
+        "notice": "Even when the tens do not need borrowing, the ones still do."
+      }
+    ]
+  },
+  "content": "### 1. Check every item\n\n- 469 − 458: right answer 11; child wrote 11 — right.\n- 846 − 764: right answer 82; child wrote 102 — wrong.\n- 646 − 622: right answer 24; child wrote 24 — right.\n- 435 − 280: right answer 155; child wrote 205 — wrong.\n- 795 − 200: right answer 595; child wrote 595 — right.\n- 366 − 325: right answer 41; child wrote 41 — right.\n- 808 − 126: right answer 682; child wrote 702 — wrong.\n- 823 − 565: right answer 258; child wrote 300 — wrong.\n- 499 − 118: right answer 381; child wrote 381 — right.\n- 746 − 537: right answer 209; child wrote 210 — wrong.\n\n### 2. Column-by-column checks for wrong items\n\n- 846 − 764: ones are 2 in both. Tens should be 8 after borrowing, but child wrote 0. Hundreds should be 7 after that borrowing, but child wrote 1.\n- 435 − 280: ones are 5 in both. Tens should be 5 after borrowing, but child wrote 0. Hundreds should be 1 after borrowing, but child wrote 2.\n- 808 − 126: ones are 2 in both. Tens should be 8 after borrowing, but child wrote 0. Hundreds should be 6 after borrowing, but child wrote 7.\n- 823 − 565: ones should be 8, but child wrote 0. Tens should be 5 after borrowing, but child wrote 0. Hundreds should be 2 after borrowing, but child wrote 3.\n- 746 − 537: ones should be 9 after borrowing, but child wrote 0. Tens should be 0 after that borrowing, but child wrote 1. Hundreds are 2 in both.\n\nIn every wrong item, the child kept the original hundreds digit and turned each column needing borrowing into 0.\n\n### 3. Ideas tested\n\n- Ordinary subtraction with borrowing: fails at 846 − 764, giving 82 instead of 102.\n- Subtract the smaller digit from the larger digit in each column, then join the digits: fails at 846 − 764, giving 122 instead of 102.\n- Subtract each column separately without borrowing, writing 0 when the top digit is smaller: gives 11, 102, 24, 205, 595, 41, 702, 300, 381, 210. This matches every answer.\n\n### 4. Best rule and hand checks\n\nRule: Subtract hundreds, tens, and ones separately without borrowing, writing 0 whenever the top digit is smaller.\n\n- Wrong: 846 − 764 gives column results 1, 0, 2, so the child writes 102.\n- Wrong: 435 − 280 gives column results 2, 0, 5, so the child writes 205.\n- Right: 795 − 200 gives column results 5, 9, 5, so the child writes 595.\n\n```json\n{\n  \"allRight\": false,\n  \"rules\": [\n    {\n      \"rule\": \"Subtract hundreds, tens, and ones separately without borrowing, writing 0 whenever the top digit is smaller.\",\n      \"steps\": [\n        \"Split each three-digit number into hundreds, tens, and ones.\",\n        \"Take the lower digit from the upper digit in each column without borrowing.\",\n        \"Write 0 for any column where the top digit is smaller.\",\n        \"Join the three column answers and leave off leading zeros.\"\n      ],\n      \"js\": \"s=>{const n=s.match(/\\\\d+/g);let r=\\\"\\\";for(let i=0;i<3;i++)r+=Math.max(Number(n[i])-Number(n[i+3]),0);return String(Number(r));}\"\n    }\n  ],\n  \"proposals\": [\n    {\n      \"q\": \"357 - 149\",\n      \"right\": \"208\",\n      \"notice\": \"The ones need a borrow; then the tens are 4, not 5.\"\n    },\n    {\n      \"q\": \"512 - 268\",\n      \"right\": \"244\",\n      \"notice\": \"Borrow for the ones, then borrow again for the tens.\"\n    },\n    {\n      \"q\": \"630 - 285\",\n      \"right\": \"345\",\n      \"notice\": \"A zero in the tens column can still borrow from the hundreds.\"\n    },\n    {\n      \"q\": \"704 - 159\",\n      \"right\": \"545\",\n      \"notice\": \"After borrowing, the top tens digit is 10, not 0.\"\n    },\n    {\n      \"q\": \"268 - 179\",\n      \"right\": \"89\",\n      \"notice\": \"Borrow in the ones, then check the tens before subtracting.\"\n    },\n    {\n      \"q\": \"523 - 214\",\n      \"right\": \"309\",\n      \"notice\": \"Even when the tens do not need borrowing, the ones still do.\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 1927,
+    "completion_tokens": 5941,
+    "total_tokens": 7868,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4835
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 34939,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798741471568,
+  "finishedAt": 1798741506507
+}

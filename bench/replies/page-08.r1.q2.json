@@ -1,0 +1,67 @@
+{
+  "requestHash": "d65149c98f303258bbe137a08afda68cca62c019dc73808c0c48d0acbc7b7419",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "Solve each column on its own, subtracting when the top digit is at least as big and otherwise adding the digits and keeping only the ones digit.",
+        "steps": [
+          "Line up the digits by place value.",
+          "When the top digit is bigger or equal, subtract the bottom digit.",
+          "When the top digit is smaller, add the two digits instead, write only the ones digit, and do not borrow."
+        ],
+        "js": "s=>{const p=s.split('-').map(Number);const a=String(p[0]).padStart(3,'0'),b=String(p[1]).padStart(3,'0');let r='';for(let i=0;i<3;i++){const x=Number(a[i]),y=Number(b[i]);r+=x>=y?x-y:(x+y)%10;}return String(Number(r));}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "352 - 47",
+        "right": "305",
+        "notice": "The tens need a borrow; adding 5 and 7 gives the wrong tens digit."
+      },
+      {
+        "q": "604 - 58",
+        "right": "546",
+        "notice": "A smaller top digit calls for borrowing, not adding."
+      },
+      {
+        "q": "271 - 186",
+        "right": "85",
+        "notice": "Check the tens and ones: what should happen when the top digit is smaller?"
+      },
+      {
+        "q": "800 - 267",
+        "right": "533",
+        "notice": "Trace the borrows through the zeros before writing each digit."
+      },
+      {
+        "q": "493 - 215",
+        "right": "278",
+        "notice": "The ones digit needs a borrow; adding 3 and 5 does not give the right answer."
+      },
+      {
+        "q": "915 - 48",
+        "right": "867",
+        "notice": "Check the tens and ones separately against the borrowing steps."
+      }
+    ]
+  },
+  "content": "### 1. Right answers and child’s answers\n\n| Item | Right answer | Child wrote | Right? |\n|---|---:|---:|:---:|\n| 441 - 78 | 363 | 419 | No |\n| 816 - 313 | 503 | 503 | Yes |\n| 520 - 16 | 504 | 516 | No |\n| 734 - 450 | 284 | 384 | No |\n| 568 - 99 | 469 | 557 | No |\n| 574 - 152 | 422 | 422 | Yes |\n| 669 - 78 | 591 | 631 | No |\n| 930 - 34 | 896 | 904 | No |\n| 780 - 55 | 725 | 735 | No |\n\n### 2. Where the wrong answers differ\n\n- **441 - 78:** Child’s tens and ones are both made by adding the column digits: \\(4+7=11\\), write 1; \\(1+8=9\\).\n- **520 - 16:** Ones: child writes \\(0+6=6\\), instead of borrowing to get 4.\n- **734 - 450:** Tens happen to match because \\(3+5=8\\); hundreds are wrong because the child does not reduce 7 after the tens “borrow.”\n- **568 - 99:** Child writes \\(6+9=15\\) as 5 and \\(8+9=17\\) as 7, with no borrowing.\n- **669 - 78:** Child writes \\(6+7=13\\) as 3 in the tens and leaves the hundreds unreduced.\n- **930 - 34:** Child writes \\(0+4=4\\) in the ones and leaves the hundreds unreduced.\n- **780 - 55:** Child subtracts \\(8-5=3\\) without first reducing the tens for the ones borrow.\n\nThe common pattern is: **work digit by digit; when the top digit is smaller, add the two digits and keep only the ones digit instead of borrowing.**\n\n### 3. Ideas tested\n\n1. **Ordinary subtraction with borrowing.**  \n   Fails immediately: 441 - 78 would give 363, not 419.\n\n2. **Column subtraction without borrowing; add 10 when the top digit is smaller.**  \n   Fails immediately: 441 - 78 would give 479, not 419.\n\n3. **Write the absolute difference in each column.**  \n   Fails immediately: 441 - 78 would give 437, not 419.\n\n4. **Subtract only the final digit of the second number.**  \n   Fails immediately: 441 - 78 would give 433, not 419.\n\n5. **In each column, subtract if the top digit is at least as large; otherwise add the digits and keep only the ones digit.**  \n   This gives, in page order: 419, 503, 516, 384, 557, 422, 631, 904, 735. It matches every answer.\n\n### 4. Hand-check of the best rule\n\n- **441 - 78:** Hundreds \\(4-0=4\\). Tens \\(4<7\\), so \\(4+7=11\\), write 1. Ones \\(1<8\\), so \\(1+8=9\\). Result: **419**.\n- **568 - 99:** Hundreds \\(5-0=5\\). Tens \\(6<9\\), so \\(6+9=15\\), write 5. Ones \\(8<9\\), so \\(8+9=17\\), write 7. Result: **557**.\n- **816 - 313:** Hundreds \\(8-3=5\\). Tens \\(1-1=0\\). Ones \\(6-3=3\\). Result: **503**.\n\n```json\n{\n  \"allRight\": false,\n  \"rules\": [\n    {\n      \"rule\": \"Solve each column on its own, subtracting when the top digit is at least as big and otherwise adding the digits and keeping only the ones digit.\",\n      \"steps\": [\n        \"Line up the digits by place value.\",\n        \"When the top digit is bigger or equal, subtract the bottom digit.\",\n        \"When the top digit is smaller, add the two digits instead, write only the ones digit, and do not borrow.\"\n      ],\n      \"js\": \"s=>{const p=s.split('-').map(Number);const a=String(p[0]).padStart(3,'0'),b=String(p[1]).padStart(3,'0');let r='';for(let i=0;i<3;i++){const x=Number(a[i]),y=Number(b[i]);r+=x>=y?x-y:(x+y)%10;}return String(Number(r));}\"\n    }\n  ],\n  \"proposals\": [\n    {\n      \"q\": \"352 - 47\",\n      \"right\": \"305\",\n      \"notice\": \"The tens need a borrow; adding 5 and 7 gives the wrong tens digit.\"\n    },\n    {\n      \"q\": \"604 - 58\",\n      \"right\": \"546\",\n      \"notice\": \"A smaller top digit calls for borrowing, not adding.\"\n    },\n    {\n      \"q\": \"271 - 186\",\n      \"right\": \"85\",\n      \"notice\": \"Check the tens and ones: what should happen when the top digit is smaller?\"\n    },\n    {\n      \"q\": \"800 - 267\",\n      \"right\": \"533\",\n      \"notice\": \"Trace the borrows through the zeros before writing each digit.\"\n    },\n    {\n      \"q\": \"493 - 215\",\n      \"right\": \"278\",\n      \"notice\": \"The ones digit needs a borrow; adding 3 and 5 does not give the right answer.\"\n    },\n    {\n      \"q\": \"915 - 48\",\n      \"right\": \"867\",\n      \"notice\": \"Check the tens and ones separately against the borrowing steps.\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 741,
+    "completion_tokens": 7142,
+    "total_tokens": 7883,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5879
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 40937,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798740072281,
+  "finishedAt": 1798740113218
+}

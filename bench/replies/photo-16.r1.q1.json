@@ -1,0 +1,67 @@
+{
+  "requestHash": "01018f50a53a79f9ffacde5cae37b05ba625abe8fc05a59c266617a4b4b4fb29",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "Borrow by adding ten to the current top digit, but leave the digit to its left unchanged.",
+        "steps": [
+          "Write the numbers one above the other and start at the ones digit.",
+          "When the top digit is smaller, add ten to it and do not reduce the next digit.",
+          "Subtract and write that digit, then move left."
+        ],
+        "js": "s=>{let p=s.split('-').map(x=>parseInt(x,10));let a=String(p[0]);let b=String(p[1]).padStart(a.length,'0');let r='';for(let i=a.length-1;i>=0;i--){let x=Number(a[i]);let y=Number(b[i]);if(x<y)x+=10;r=String(x-y)+r;}return String(parseInt(r,10));}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "726 - 48",
+        "right": "678",
+        "notice": "After the ones borrow, the tens digit must go down before you subtract."
+      },
+      {
+        "q": "405 - 167",
+        "right": "238",
+        "notice": "A borrow can pass through zero; the hundreds digit must also go down."
+      },
+      {
+        "q": "680 - 295",
+        "right": "385",
+        "notice": "The tens borrowed from the hundreds, so the 6 must become 5."
+      },
+      {
+        "q": "912 - 85",
+        "right": "827",
+        "notice": "After the tens column borrows, the hundreds digit must change from 9 to 8."
+      },
+      {
+        "q": "300 - 145",
+        "right": "155",
+        "notice": "When a zero passes on a borrow, update the next digit too."
+      },
+      {
+        "q": "564 - 197",
+        "right": "367",
+        "notice": "Each digit that lends one must become one less."
+      }
+    ]
+  },
+  "content": "### 1. Check every item\n\n- 889 - 19: right **870**; child wrote **870**; right.\n- 513 - 409: right **104**; child wrote **114**; wrong.\n- 889 - 660: right **229**; child wrote **229**; right.\n- 541 - 72: right **469**; child wrote **579**; wrong.\n- 849 - 50: right **799**; child wrote **899**; wrong.\n- 339 - 33: right **306**; child wrote **306**; right.\n- 289 - 88: right **201**; child wrote **201**; right.\n- 903 - 477: right **426**; child wrote **536**; wrong.\n- 352 - 225: right **127**; child wrote **137**; wrong.\n\n### 2. Where the wrong answers differ\n\n- **513 - 409:** hundreds match at 1, ones match at 4, but tens should be 0 instead of 1.\n- **541 - 72:** hundreds should be 4 instead of 5, tens should be 6 instead of 7, ones match at 9.\n- **849 - 50:** hundreds should be 7 instead of 8, tens and ones match at 9.\n- **903 - 477:** hundreds should be 4 instead of 5, tens should be 2 instead of 3, ones match at 6.\n- **352 - 225:** tens should be 2 instead of 3, hundreds and ones match.\n\nIn each case, the child seems to add ten when borrowing but leaves the lending digit unchanged.\n\n### 3. Ideas tested\n\n- **Absolute digit differences:** gives 870 for item 1, but 116 instead of 114 for item 2. Drop.\n- **Add ten to the correct answer whenever borrowing is needed:** gives 114 for item 2, but 479 instead of 579 for item 4. Drop.\n- **Add ten for every borrowing action:** gives 124 instead of 114 for item 2. Drop.\n- **Ignore only the first borrowing reduction:** fits item 2, but gives 479 instead of 579 for item 4. Drop.\n- **Ignore every borrowing reduction:** predicts **870, 114, 229, 579, 899, 306, 201, 536, 137**, matching every answer.\n\n### 4. Hand checks for the best idea\n\n- **541 - 72:** ones: 11 - 2 = 9, leaving tens at 4. Tens: 14 - 7 = 7, leaving hundreds at 5. Result: **579**. Right answer is **469**.\n- **352 - 225:** ones: 12 - 5 = 7, leaving tens at 5. Tens: 5 - 2 = 3. Hundreds: 3 - 2 = 1. Result: **137**. Right answer is **127**.\n- **889 - 19:** no borrowing is needed: 8, 7, 0 gives **870**, which is right.\n\n```json\n{\"allRight\":false,\"rules\":[{\"rule\":\"Borrow by adding ten to the current top digit, but leave the digit to its left unchanged.\",\"steps\":[\"Write the numbers one above the other and start at the ones digit.\",\"When the top digit is smaller, add ten to it and do not reduce the next digit.\",\"Subtract and write that digit, then move left.\"],\"js\":\"s=>{let p=s.split('-').map(x=>parseInt(x,10));let a=String(p[0]);let b=String(p[1]).padStart(a.length,'0');let r='';for(let i=a.length-1;i>=0;i--){let x=Number(a[i]);let y=Number(b[i]);if(x<y)x+=10;r=String(x-y)+r;}return String(parseInt(r,10));}\"}],\"proposals\":[{\"q\":\"726 - 48\",\"right\":\"678\",\"notice\":\"After the ones borrow, the tens digit must go down before you subtract.\"},{\"q\":\"405 - 167\",\"right\":\"238\",\"notice\":\"A borrow can pass through zero; the hundreds digit must also go down.\"},{\"q\":\"680 - 295\",\"right\":\"385\",\"notice\":\"The tens borrowed from the hundreds, so the 6 must become 5.\"},{\"q\":\"912 - 85\",\"right\":\"827\",\"notice\":\"After the tens column borrows, the hundreds digit must change from 9 to 8.\"},{\"q\":\"300 - 145\",\"right\":\"155\",\"notice\":\"When a zero passes on a borrow, update the next digit too.\"},{\"q\":\"564 - 197\",\"right\":\"367\",\"notice\":\"Each digit that lends one must become one less.\"}]}\n```",
+  "usage": {
+    "prompt_tokens": 1911,
+    "completion_tokens": 7995,
+    "total_tokens": 9906,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6956
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 45136,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798741182986,
+  "finishedAt": 1798741228122
+}

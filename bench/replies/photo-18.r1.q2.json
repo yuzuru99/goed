@@ -1,0 +1,67 @@
+{
+  "requestHash": "80e04cafcff2aa1992abc81a667337c4fbe0a2381d91b49b7eeb0f71278d29ed",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "The child subtracts the smaller digit from the larger in each column instead of borrowing.",
+        "steps": [
+          "Split each number into its tens digit and ones digit.",
+          "In each column, subtract the smaller digit from the larger.",
+          "Write the tens-column difference first and the ones-column difference second, leaving off a leading zero."
+        ],
+        "js": "s=>{const m=s.match(/\\d+/g);const x=Number(m[0]);const y=Number(m[1]);const t=Math.abs(Math.floor(x/10)-Math.floor(y/10));const o=Math.abs(x%10-y%10);return String(t*10+o);}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "43 - 28",
+        "right": "15",
+        "notice": "Add your answer to 28. Do you get 43?"
+      },
+      {
+        "q": "61 - 47",
+        "right": "14",
+        "notice": "The top ones digit is smaller. Check whether you need to regroup before subtracting."
+      },
+      {
+        "q": "90 - 36",
+        "right": "54",
+        "notice": "Use a place-value chart. Did borrowing from the tens column change the 9?"
+      },
+      {
+        "q": "52 - 39",
+        "right": "13",
+        "notice": "Compare 2 and 9 in the ones column before writing the last digit."
+      },
+      {
+        "q": "80 - 27",
+        "right": "53",
+        "notice": "If you regroup one ten from 80, how many tens are left?"
+      },
+      {
+        "q": "64 - 38",
+        "right": "26",
+        "notice": "Check the ones column first, then see whether the tens digit needs to change."
+      }
+    ]
+  },
+  "content": "1. **Check each item**\n- 65 − 34: right **31**; child wrote **32**; wrong.\n- 57 − 51: right **6**; child wrote **6**; right.\n- 70 − 12: right **58**; child wrote **62**; wrong.\n- 75 − 65: right **10**; child wrote **12**; wrong.\n- 73 − 49: right **24**; child wrote **36**; wrong.\n- 69 − 49: right **20**; child wrote **20**; right.\n- 82 − 45: right **37**; child wrote **43**; wrong.\n- 50 − 16: right **34**; child wrote **46**; wrong.\n- 52 − 18: right **34**; child wrote **46**; wrong.\n\n2. **Where the wrong answers differ**\n- 65 − 34: tens digit **3** fits, but ones should be **1**, not **2**.\n- 70 − 12: child used **|7 − 1| = 6** and **|0 − 2| = 2**, giving **62** instead of borrowing.\n- 75 − 65: tens digit **1** fits, but ones should be **0**, not **2**.\n- 73 − 49: child used **|7 − 4| = 3** and **|3 − 9| = 6**, giving **36**.\n- 82 − 45: child used **|8 − 4| = 4** and **|2 − 5| = 3**, giving **43**.\n- 50 − 16: child used **|5 − 1| = 4** and **|0 − 6| = 6**, giving **46**.\n- 52 − 18: child used **|5 − 1| = 4** and **|2 − 8| = 6**, giving **46**.\n\n3. **Ideas tested**\n- **Column-by-column positive differences:** predicts 31, 6, 62, 10, 36, 20, 43, 46, 46. Matches **7 of 9**, so keep it.\n- **Find the correct answer, then reverse its digits:** fails immediately; 65 − 34 would give 13, not 32.\n- **Subtract the sums of the digits:** fails immediately; 65 − 34 would give 4, not 32.\n- **Round both numbers to the nearest ten, then subtract:** fails immediately; 65 − 34 would give 40, not 32.\n- **Use column differences, but always write 2 when the top ones digit is 5:** fits all nine, but it is an arbitrary special case, so reject it.\n\n4. **Best-supported rule, checked by hand**\n- 70 − 12: tens **|7 − 1| = 6**; ones **|0 − 2| = 2**; writes **62**.\n- 52 − 18: tens **|5 − 1| = 4**; ones **|2 − 8| = 6**; writes **46**.\n- 69 − 49: tens **|6 − 4| = 2**; ones **|9 − 9| = 0**; writes **20**.\n\nThis rule explains seven answers. It does not explain the two exceptions, 65 − 34 and 75 − 65.\n\n```json\n{\"allRight\":false,\"rules\":[{\"rule\":\"The child subtracts the smaller digit from the larger in each column instead of borrowing.\",\"steps\":[\"Split each number into its tens digit and ones digit.\",\"In each column, subtract the smaller digit from the larger.\",\"Write the tens-column difference first and the ones-column difference second, leaving off a leading zero.\"],\"js\":\"s=>{const m=s.match(/\\\\d+/g);const x=Number(m[0]);const y=Number(m[1]);const t=Math.abs(Math.floor(x/10)-Math.floor(y/10));const o=Math.abs(x%10-y%10);return String(t*10+o);}\"}],\"proposals\":[{\"q\":\"43 - 28\",\"right\":\"15\",\"notice\":\"Add your answer to 28. Do you get 43?\"},{\"q\":\"61 - 47\",\"right\":\"14\",\"notice\":\"The top ones digit is smaller. Check whether you need to regroup before subtracting.\"},{\"q\":\"90 - 36\",\"right\":\"54\",\"notice\":\"Use a place-value chart. Did borrowing from the tens column change the 9?\"},{\"q\":\"52 - 39\",\"right\":\"13\",\"notice\":\"Compare 2 and 9 in the ones column before writing the last digit.\"},{\"q\":\"80 - 27\",\"right\":\"53\",\"notice\":\"If you regroup one ten from 80, how many tens are left?\"},{\"q\":\"64 - 38\",\"right\":\"26\",\"notice\":\"Check the ones column first, then see whether the tens digit needs to change.\"}]}",
+  "usage": {
+    "prompt_tokens": 1911,
+    "completion_tokens": 11690,
+    "total_tokens": 13601,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 10593
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 63195,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798741250757,
+  "finishedAt": 1798741313953
+}

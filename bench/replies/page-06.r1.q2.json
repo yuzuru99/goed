@@ -1,0 +1,77 @@
+{
+  "requestHash": "44404eed8f6330a84ac4de0bf6310b0fbc884321be5dda2f06ba51d6b7ceaec2",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "When the ones must borrow through a 0 in the tens, change that 0 to 9 and add 10 to the ones but leave the hundreds unchanged; otherwise subtract normally.",
+        "steps": [
+          "Line up the digits and work from right to left.",
+          "For an ordinary borrow, add 10 to the top digit and reduce the next top digit by 1.",
+          "If the next top digit is 0, change it to 9 and leave the following digit unchanged."
+        ],
+        "js": "s=>{const m=s.match(/([0-9]+) *- *([0-9]+)/);const n=Math.max(m[1].length,m[2].length);const a=m[1].padStart(n,\"0\").split(\"\").map(Number);const b=m[2].padStart(n,\"0\").split(\"\").map(Number);let r=\"\";for(let i=n-1;i>=0;i--){let x=a[i];if(x<b[i]&&i>0){if(a[i-1]===0){a[i-1]=9;x+=10;}else{a[i-1]--;x+=10;}}r=String(x-b[i])+r;}return r.replace(/^0+(?=[0-9])/,\"\");}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "503 - 128",
+        "right": "375",
+        "notice": "The ones borrow through 0 tens; follow what should happen to the 5 hundreds."
+      },
+      {
+        "q": "804 - 259",
+        "right": "545",
+        "notice": "The 0 tens must first borrow from the 8 hundreds; check that step."
+      },
+      {
+        "q": "700 - 156",
+        "right": "544",
+        "notice": "Trace the chain: 7 hundreds, 0 tens, 0 ones. Which digit is missing after the borrow?"
+      },
+      {
+        "q": "305 - 178",
+        "right": "127",
+        "notice": "When 5 ones borrows through 0 tens, should the 3 hundreds stay 3?"
+      },
+      {
+        "q": "902 - 385",
+        "right": "517",
+        "notice": "The ones borrow through 0 tens; recheck the hundreds after the tens column."
+      },
+      {
+        "q": "640 - 127",
+        "right": "513",
+        "notice": "Here the tens digit is 4, not 0, so the borrow should go directly from the tens."
+      },
+      {
+        "q": "560 - 243",
+        "right": "317",
+        "notice": "Borrow from the 6 tens, then check that the hundreds is still 5."
+      },
+      {
+        "q": "721 - 304",
+        "right": "417",
+        "notice": "The 1 ones borrows from the 2 tens; the 7 hundreds should not change."
+      }
+    ]
+  },
+  "content": "Work on paper\n\n1. Page check\n- 741 - 604: right 137; child 137; right.\n- 602 - 106: right 496; child 596; wrong.\n- 906 - 297: right 609; child 709; wrong.\n- 606 - 307: right 299; child 399; wrong.\n- 710 - 175: right 535; child 535; right.\n- 550 - 20: right 530; child 530; right.\n- 353 - 344: right 9; child 9; right.\n- 471 - 270: right 201; child 201; right.\n- 400 - 307: right 93; child 193; wrong.\n\n2. Wrong columns\n- 602 - 106: right digits 4-9-6; child 5-9-6. Only the hundreds is 1 too high.\n- 906 - 297: right digits 6-0-9; child 7-0-9. Only the hundreds is 1 too high.\n- 606 - 307: right digits 2-9-9; child 3-9-9. Only the hundreds is 1 too high.\n- 400 - 307: right digits 0-9-3; child 1-9-3. Only the hundreds is 1 too high.\n- In all four, the ones must borrow through a 0 in the tens. The child changes that 0 to 9 and fixes the ones, but leaves the hundreds unchanged.\n\n3. Ideas tested\n- Ignore zero digits in the bottom number: fails 741 - 604, giving 677 instead of 137.\n- Make the borrowed-from digit 9 on every borrow: fails 741 - 604, giving 197 instead of 137.\n- Add 10 when borrowing but never reduce another digit: fails 741 - 604, giving 197 instead of 137.\n- Add 100 to every correct answer: fails 741 - 604, giving 237 instead of 137.\n- Only when borrowing through a 0 in the tens, change it to 9 and leave the hundreds unchanged; otherwise subtract normally: gives 137, 596, 709, 399, 535, 530, 9, 201, 193. This matches every answer.\n\n4. Hand checks\n- 602 - 106: ones 2 needs 6. Tens is 0, so tens becomes 9 and ones becomes 12; hundreds stays 6. Then 6, 9, and 5 give 596.\n- 906 - 297: ones 6 needs 7. Tens is 0, so tens becomes 9 and ones becomes 16; hundreds stays 9. Then 9, 0, and 7 give 709.\n- 741 - 604: ones 1 needs 4. Tens is not 0, so 4 tens becomes 3 tens and ones becomes 11. Then 7, 3, and 1 give 137.\n\n```json\n{\n  \"allRight\": false,\n  \"rules\": [\n    {\n      \"rule\": \"When the ones must borrow through a 0 in the tens, change that 0 to 9 and add 10 to the ones but leave the hundreds unchanged; otherwise subtract normally.\",\n      \"steps\": [\n        \"Line up the digits and work from right to left.\",\n        \"For an ordinary borrow, add 10 to the top digit and reduce the next top digit by 1.\",\n        \"If the next top digit is 0, change it to 9 and leave the following digit unchanged.\"\n      ],\n      \"js\": \"s=>{const m=s.match(/([0-9]+) *- *([0-9]+)/);const n=Math.max(m[1].length,m[2].length);const a=m[1].padStart(n,\\\"0\\\").split(\\\"\\\").map(Number);const b=m[2].padStart(n,\\\"0\\\").split(\\\"\\\").map(Number);let r=\\\"\\\";for(let i=n-1;i>=0;i--){let x=a[i];if(x<b[i]&&i>0){if(a[i-1]===0){a[i-1]=9;x+=10;}else{a[i-1]--;x+=10;}}r=String(x-b[i])+r;}return r.replace(/^0+(?=[0-9])/,\\\"\\\");}\"\n    }\n  ],\n  \"proposals\": [\n    {\n      \"q\": \"503 - 128\",\n      \"right\": \"375\",\n      \"notice\": \"The ones borrow through 0 tens; follow what should happen to the 5 hundreds.\"\n    },\n    {\n      \"q\": \"804 - 259\",\n      \"right\": \"545\",\n      \"notice\": \"The 0 tens must first borrow from the 8 hundreds; check that step.\"\n    },\n    {\n      \"q\": \"700 - 156\",\n      \"right\": \"544\",\n      \"notice\": \"Trace the chain: 7 hundreds, 0 tens, 0 ones. Which digit is missing after the borrow?\"\n    },\n    {\n      \"q\": \"305 - 178\",\n      \"right\": \"127\",\n      \"notice\": \"When 5 ones borrows through 0 tens, should the 3 hundreds stay 3?\"\n    },\n    {\n      \"q\": \"902 - 385\",\n      \"right\": \"517\",\n      \"notice\": \"The ones borrow through 0 tens; recheck the hundreds after the tens column.\"\n    },\n    {\n      \"q\": \"640 - 127\",\n      \"right\": \"513\",\n      \"notice\": \"Here the tens digit is 4, not 0, so the borrow should go directly from the tens.\"\n    },\n    {\n      \"q\": \"560 - 243\",\n      \"right\": \"317\",\n      \"notice\": \"Borrow from the 6 tens, then check that the hundreds is still 5.\"\n    },\n    {\n      \"q\": \"721 - 304\",\n      \"right\": \"417\",\n      \"notice\": \"The 1 ones borrows from the 2 tens; the 7 hundreds should not change.\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 741,
+    "completion_tokens": 9372,
+    "total_tokens": 10113,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 8026
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 53977,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798739958969,
+  "finishedAt": 1798740012946
+}

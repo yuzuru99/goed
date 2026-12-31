@@ -1,0 +1,77 @@
+{
+  "requestHash": "55736a07b9ff5ee6f7a50039a2391add24c920667dab7c4be92f138e5f5dbe2b",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "When the top ones digit is smaller, borrow 1 from the hundreds instead of the tens, then subtract the tens normally and borrow from the hundreds if needed.",
+        "steps": [
+          "Subtract the ones first, taking 1 from the hundreds rather than the tens if the ones need help.",
+          "Subtract the tens, taking 1 from the hundreds if the tens need help.",
+          "Subtract the hundreds and write the three digits."
+        ],
+        "js": "s=>{const p=s.indexOf(\"-\"),a=Number(s.slice(0,p)),b=Number(s.slice(p+1));let h=Math.floor(a/100),t=Math.floor(a/10)%10,o=a%10;const bh=Math.floor(b/100),bt=Math.floor(b/10)%10,bo=b%10;if(o<bo){h-=1;o+=10;}if(t<bt){h-=1;t+=10;}return \"\"+((h-bh)*100+(t-bt)*10+(o-bo));}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "532 - 48",
+        "right": "484",
+        "notice": "The 2 cannot take away 8. Check which column should lend the 1."
+      },
+      {
+        "q": "621 - 39",
+        "right": "582",
+        "notice": "Trace where the borrowed ten comes from before writing the tens digit."
+      },
+      {
+        "q": "805 - 67",
+        "right": "738",
+        "notice": "After borrowing for the ones, check what happened to the hundreds."
+      },
+      {
+        "q": "940 - 58",
+        "right": "882",
+        "notice": "Borrowing for the ones should change the tens column. Did yours?"
+      },
+      {
+        "q": "367 - 49",
+        "right": "318",
+        "notice": "The ones need help. Which digit should go down when they borrow?"
+      },
+      {
+        "q": "754 - 86",
+        "right": "668",
+        "notice": "Check each borrowing step, not just the final ones digit."
+      },
+      {
+        "q": "280 - 73",
+        "right": "207",
+        "notice": "The ones needed help; check whether the tens column changed correctly."
+      },
+      {
+        "q": "613 - 28",
+        "right": "585",
+        "notice": "Track the hundreds after both the ones and the tens borrow."
+      }
+    ]
+  },
+  "content": "### 1. Right answer, child’s answer, and result\n\n| Item | Right answer | Child wrote | Right? |\n|---|---:|---:|---|\n| 718 - 27 | 691 | 691 | Yes |\n| 650 - 46 | 604 | 514 | No |\n| 486 - 354 | 132 | 132 | Yes |\n| 788 - 99 | 689 | 599 | No |\n| 469 - 85 | 384 | 384 | Yes |\n| 747 - 412 | 335 | 335 | Yes |\n| 504 - 45 | 459 | 369 | No |\n| 492 - 18 | 474 | 384 | No |\n| 690 - 87 | 603 | 513 | No |\n\n### 2. Where the wrong answers differ\n\n- **650 - 46:** right 604, child 514. Ones match; tens are 1 too high; hundreds are 1 too low.\n- **788 - 99:** right 689, child 599. Ones match; tens are 1 too high; hundreds are 1 too low.\n- **504 - 45:** right 459, child 369. Ones match; tens are 1 too high; hundreds are 1 too low.\n- **492 - 18:** right 474, child 384. Ones match; tens are 1 too high; hundreds are 1 too low.\n- **690 - 87:** right 603, child 513. Ones match; tens are 1 too high; hundreds are 1 too low.\n\nIn every wrong answer, the ones needed a borrow. The child seems to take that borrow from the **hundreds** instead of the **tens**.\n\n### 3. Ideas tried\n\n- Ordinary borrowing: dropped at **650 - 46**, because it gives 604, not 514.\n- Borrow from the tens for the ones but leave the tens unchanged: dropped at **650 - 46**, because it gives 614, not 514.\n- Borrow from the hundreds when the ones need help; then subtract the tens normally, borrowing from the hundreds if needed: this fits every item.\n\n### 4. Hand checks for the best idea\n\n- **650 - 46:** ones need help, so 6 hundreds becomes 5 and ones becomes 10. Tens: 5 - 4 = 1. Ones: 10 - 6 = 4. Child writes **514**.\n- **504 - 45:** ones need help, so 5 hundreds becomes 4 and ones becomes 14. Tens also need help, so 4 hundreds becomes 3 and tens becomes 10. Child writes **369**.\n- **469 - 85:** ones need no help: 9 - 5 = 4. Tens need help, so 4 hundreds becomes 3 and tens becomes 16. Child writes **384**, which is right.\n\n```json\n{\"allRight\":false,\"rules\":[{\"rule\":\"When the top ones digit is smaller, borrow 1 from the hundreds instead of the tens, then subtract the tens normally and borrow from the hundreds if needed.\",\"steps\":[\"Subtract the ones first, taking 1 from the hundreds rather than the tens if the ones need help.\",\"Subtract the tens, taking 1 from the hundreds if the tens need help.\",\"Subtract the hundreds and write the three digits.\"],\"js\":\"s=>{const p=s.indexOf(\\\"-\\\"),a=Number(s.slice(0,p)),b=Number(s.slice(p+1));let h=Math.floor(a/100),t=Math.floor(a/10)%10,o=a%10;const bh=Math.floor(b/100),bt=Math.floor(b/10)%10,bo=b%10;if(o<bo){h-=1;o+=10;}if(t<bt){h-=1;t+=10;}return \\\"\\\"+((h-bh)*100+(t-bt)*10+(o-bo));}\"}],\"proposals\":[{\"q\":\"532 - 48\",\"right\":\"484\",\"notice\":\"The 2 cannot take away 8. Check which column should lend the 1.\"},{\"q\":\"621 - 39\",\"right\":\"582\",\"notice\":\"Trace where the borrowed ten comes from before writing the tens digit.\"},{\"q\":\"805 - 67\",\"right\":\"738\",\"notice\":\"After borrowing for the ones, check what happened to the hundreds.\"},{\"q\":\"940 - 58\",\"right\":\"882\",\"notice\":\"Borrowing for the ones should change the tens column. Did yours?\"},{\"q\":\"367 - 49\",\"right\":\"318\",\"notice\":\"The ones need help. Which digit should go down when they borrow?\"},{\"q\":\"754 - 86\",\"right\":\"668\",\"notice\":\"Check each borrowing step, not just the final ones digit.\"},{\"q\":\"280 - 73\",\"right\":\"207\",\"notice\":\"The ones needed help; check whether the tens column changed correctly.\"},{\"q\":\"613 - 28\",\"right\":\"585\",\"notice\":\"Track the hundreds after both the ones and the tens borrow.\"}]}\n```",
+  "usage": {
+    "prompt_tokens": 741,
+    "completion_tokens": 5269,
+    "total_tokens": 6010,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4191
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 29773,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798740409817,
+  "finishedAt": 1798740439590
+}

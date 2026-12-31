@@ -1,0 +1,67 @@
+{
+  "requestHash": "8d1b428a25adaee02850284c0094ff876eed2eac815b5a681ce90a19743dd1d0",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "Subtract normally, but write 0 in each answer column where the bottom number has 0 or a blank.",
+        "steps": [
+          "Line up the numbers by place value and work out the normal answer.",
+          "Copy each answer digit, except put 0 where the bottom digit is 0 or blank.",
+          "Drop leading zeros when writing the final answer."
+        ],
+        "js": "s=>{const[a,b]=s.split(' - ').map(Number);const top=String(a);const bottom=String(b).padStart(top.length,'0');const answer=String(a-b).padStart(top.length,'0');let out='';for(let i=0;i<top.length;i++){out+=bottom[i]==='0'?'0':answer[i];}return String(parseInt(out,10)||0);}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "325 - 104",
+        "right": "221",
+        "notice": "The 0 is under the tens, so 2 - 0 keeps the 2."
+      },
+      {
+        "q": "638 - 250",
+        "right": "388",
+        "notice": "The 0 is under the ones, so 8 - 0 keeps the 8."
+      },
+      {
+        "q": "915 - 600",
+        "right": "315",
+        "notice": "The zeros are under tens and ones, so 1 and 5 stay there."
+      },
+      {
+        "q": "507 - 240",
+        "right": "267",
+        "notice": "The 0 is under the ones, so 7 - 0 keeps the 7."
+      },
+      {
+        "q": "730 - 205",
+        "right": "525",
+        "notice": "The 0 is under the tens, so 3 - 0 keeps the 3."
+      },
+      {
+        "q": "742 - 30",
+        "right": "712",
+        "notice": "The blank hundreds still means 7 - 0, so keep the 7."
+      }
+    ]
+  },
+  "content": "1. Item checks:\n- 956 - 590: right 366; child 360; wrong.\n- 709 - 401: right 308; child 308; right.\n- 379 - 30: right 349; child 40; wrong.\n- 470 - 342: right 128; child 128; right.\n- 406 - 404: right 2; child 2; right.\n- 847 - 565: right 282; child 282; right.\n- 804 - 30: right 774; child 70; wrong.\n- 580 - 40: right 540; child 40; wrong.\n- 403 - 279: right 124; child 124; right.\n\n2. Wrong columns:\n- 956 - 590: ones should be 6, but the child wrote 0 under the bottom 0.\n- 379 - 30: hundreds and ones should be 3 and 9, but both became 0 under a blank and a bottom 0.\n- 804 - 30: hundreds and ones should be 7 and 4, but both became 0 under a blank and a bottom 0.\n- 580 - 40: hundreds should be 5, but became 0 under a blank; the ones were already 0.\n\n3. Ideas tested:\n- Bottom-zero rule: gives 360, 308, 40, 128, 2, 282, 70, 40, 124. All nine match.\n- Previous top-digit rule: matches the first six, but 804 - 30 gives 770, not 70. Drop it.\n- Delete unchanged columns completely: 709 - 401 gives 38, not 308. Drop it.\n- Subtract only nonzero bottom digits without keeping places: 956 - 590 gives 36, not 360. Drop it.\n\n4. Hand checks:\n- 804 - 30: normal answer 774; bottom is 030; blank and 0 force zeros, giving 070, or 70.\n- 379 - 30: normal answer 349; bottom is 030; giving 040, or 40.\n- 709 - 401: normal answer 308; bottom is 401; the forced tens zero is already 0, so 308 remains.\n\n```json\n{\"allRight\":false,\"rules\":[{\"rule\":\"Subtract normally, but write 0 in each answer column where the bottom number has 0 or a blank.\",\"steps\":[\"Line up the numbers by place value and work out the normal answer.\",\"Copy each answer digit, except put 0 where the bottom digit is 0 or blank.\",\"Drop leading zeros when writing the final answer.\"],\"js\":\"s=>{const[a,b]=s.split(' - ').map(Number);const top=String(a);const bottom=String(b).padStart(top.length,'0');const answer=String(a-b).padStart(top.length,'0');let out='';for(let i=0;i<top.length;i++){out+=bottom[i]==='0'?'0':answer[i];}return String(parseInt(out,10)||0);}\"}],\"proposals\":[{\"q\":\"325 - 104\",\"right\":\"221\",\"notice\":\"The 0 is under the tens, so 2 - 0 keeps the 2.\"},{\"q\":\"638 - 250\",\"right\":\"388\",\"notice\":\"The 0 is under the ones, so 8 - 0 keeps the 8.\"},{\"q\":\"915 - 600\",\"right\":\"315\",\"notice\":\"The zeros are under tens and ones, so 1 and 5 stay there.\"},{\"q\":\"507 - 240\",\"right\":\"267\",\"notice\":\"The 0 is under the ones, so 7 - 0 keeps the 7.\"},{\"q\":\"730 - 205\",\"right\":\"525\",\"notice\":\"The 0 is under the tens, so 3 - 0 keeps the 3.\"},{\"q\":\"742 - 30\",\"right\":\"712\",\"notice\":\"The blank hundreds still means 7 - 0, so keep the 7.\"}]}\n```",
+  "usage": {
+    "prompt_tokens": 997,
+    "completion_tokens": 10683,
+    "total_tokens": 11680,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9806
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 57303,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798740629915,
+  "finishedAt": 1798740687218
+}

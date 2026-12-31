@@ -1,0 +1,77 @@
+{
+  "requestHash": "725003c919d759b48cabca53a65ffd2d70b99c369b2b8022ccfffcd6b019b1ff",
+  "reply": {
+    "items": [
+      {
+        "q": "717 - 102",
+        "a": "615",
+        "unsure": false
+      },
+      {
+        "q": "590 - 578",
+        "a": "28",
+        "unsure": false
+      },
+      {
+        "q": "474 - 395",
+        "a": "81",
+        "unsure": false
+      },
+      {
+        "q": "772 - 557",
+        "a": "225",
+        "unsure": false
+      },
+      {
+        "q": "639 - 379",
+        "a": "260",
+        "unsure": false
+      },
+      {
+        "q": "970 - 114",
+        "a": "864",
+        "unsure": false
+      },
+      {
+        "q": "757 - 570",
+        "a": "516",
+        "unsure": false
+      },
+      {
+        "q": "669 - 153",
+        "a": "516",
+        "unsure": false
+      },
+      {
+        "q": "933 - 556",
+        "a": "383",
+        "unsafe": false,
+        "unsure": false
+      },
+      {
+        "q": "622 - 122",
+        "a": "500",
+        "unsure": false
+      }
+    ],
+    "name": "",
+    "subject": "subtraction"
+  },
+  "content": "{\"items\":[{\"q\":\"717 - 102\",\"a\":\"615\",\"unsure\":false},{\"q\":\"590 - 578\",\"a\":\"28\",\"unsure\":false},{\"q\":\"474 - 395\",\"a\":\"81\",\"unsure\":false},{\"q\":\"772 - 557\",\"a\":\"225\",\"unsure\":false},{\"q\":\"639 - 379\",\"a\":\"260\",\"unsure\":false},{\"q\":\"970 - 114\",\"a\":\"864\",\"unsure\":false},{\"q\":\"757 - 570\",\"a\":\"516\",\"unsure\":false},{\"q\":\"669 - 153\",\"a\":\"516\",\"unsure\":false},{\"q\":\"933 - 556\",\"a\":\"383\",\"unsafe\":false,\"unsure\":false},{\"q\":\"622 - 122\",\"a\":\"500\",\"unsure\":false}],\"name\":\"\",\"subject\":\"subtraction\"}",
+  "usage": {
+    "prompt_tokens": 1395,
+    "completion_tokens": 179,
+    "total_tokens": 1574,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 2578,
+  "attempts": 1,
+  "startedAt": 1798741051589,
+  "finishedAt": 1798741054168
+}

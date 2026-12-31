@@ -1,0 +1,76 @@
+{
+  "requestHash": "ad00b56d32459ac9b790bade41de9fc009267c7bb25d478eae8d5c5e5836afb0",
+  "reply": {
+    "name": "",
+    "items": [
+      {
+        "q": "15 + 65",
+        "a": "80",
+        "unsure": false
+      },
+      {
+        "q": "94 + 43",
+        "a": "137",
+        "unsure": false
+      },
+      {
+        "q": "69 + 63",
+        "a": "125",
+        "unsue": false
+      },
+      {
+        "q": "72 + 75",
+        "a": "147",
+        "unsure": false
+      },
+      {
+        "q": "67 + 30",
+        "a": "97",
+        "unsure": false
+      },
+      {
+        "q": "24 + 46",
+        "a": "70",
+        "unsure": false
+      },
+      {
+        "q": "37 + 50",
+        "a": "87",
+        "unsure": false
+      },
+      {
+        "q": "62 + 87",
+        "a": "149",
+        "unsure": false
+      },
+      {
+        "q": "55 + 56",
+        "a": "111",
+        "unsure": false
+      },
+      {
+        "q": "65 + 69",
+        "a": "134",
+        "unsure": false
+      }
+    ],
+    "subject": "addition"
+  },
+  "content": "{ \"name\":\"\", \"items\":[ {\"q\":\"15 + 65\",\"a\":\"80\",\"unsure\":false}, {\"q\":\"94 + 43\",\"a\":\"137\",\"unsure\":false}, {\"q\":\"69 + 63\",\"a\":\"125\",\"unsue\":false}, {\"q\":\"72 + 75\",\"a\":\"147\",\"unsure\":false}, {\"q\":\"67 + 30\",\"a\":\"97\",\"unsure\":false}, {\"q\":\"24 + 46\",\"a\":\"70\",\"unsure\":false}, {\"q\":\"37 + 50\",\"a\":\"87\",\"unsure\":false}, {\"q\":\"62 + 87\",\"a\":\"149\",\"unsure\":false}, {\"q\":\"55 + 56\",\"a\":\"111\",\"unsure\":false}, {\"q\":\"65 + 69\",\"a\":\"134\",\"unsure\":false} ], \"subject\":\"addition\" }",
+  "usage": {
+    "prompt_tokens": 1395,
+    "completion_tokens": 187,
+    "total_tokens": 1582,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 2635,
+  "attempts": 1,
+  "startedAt": 1798741404840,
+  "finishedAt": 1798741407476
+}

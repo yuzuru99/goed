@@ -1,0 +1,26 @@
+{
+  "requestHash": "6a24bf46b454007bf7ca61f0d9477738d583c6168cf5290f3b391c2d3bc75693",
+  "reply": {
+    "allRight": false,
+    "rules": [],
+    "proposals": []
+  },
+  "content": "",
+  "usage": {
+    "prompt_tokens": 741,
+    "completion_tokens": 18000,
+    "total_tokens": 18741,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 18000
+    }
+  },
+  "finishReason": "length",
+  "elapsedMs": 114114,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798740869151,
+  "finishedAt": 1798740983265
+}

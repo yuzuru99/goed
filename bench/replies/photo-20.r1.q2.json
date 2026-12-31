@@ -1,0 +1,68 @@
+{
+  "requestHash": "d29d4f65e2bd55d44fb6f7e8aca4ec52cc9c9c5eafb2fa46f5052bfe39535916",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "Subtract each place-value column separately without borrowing, writing 0 whenever the top digit is smaller.",
+        "steps": [
+          "Line the numbers up by place value.",
+          "Subtract the bottom digit from the top digit in each column separately.",
+          "If the top digit is smaller, write 0 instead of borrowing.",
+          "Join the column results and remove any leading zero."
+        ],
+        "js": "s=>{const m=s.match(/(\\d+)\\s*-\\s*(\\d+)/);const a=m[1],b=m[2];let i=a.length-1,j=b.length-1,r='';while(i>=0||j>=0){const x=i>=0?Number(a.charAt(i--)):0;const y=j>=0?Number(b.charAt(j--)):0;r=String(x>=y?x-y:0)+r;}return r.replace(/^0+(?=\\d)/,'');}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "752 - 468",
+        "right": "284",
+        "notice": "The ones and tens both need borrowing; neither column can just become 0."
+      },
+      {
+        "q": "503 - 178",
+        "right": "325",
+        "notice": "The tens digit is 0, so the ones borrow must pass through the hundreds."
+      },
+      {
+        "q": "620 - 185",
+        "right": "435",
+        "notice": "Both 0 and 2 are smaller than the digits below; borrow instead of writing 0."
+      },
+      {
+        "q": "915 - 267",
+        "right": "648",
+        "notice": "Check the ones first: 5 is less than 7, so a borrow changes the tens too."
+      },
+      {
+        "q": "341 - 158",
+        "right": "183",
+        "notice": "A smaller top digit needs a borrow, not a 0 in that column."
+      },
+      {
+        "q": "704 - 269",
+        "right": "435",
+        "notice": "The 0 in the tens makes the ones borrow travel through the hundreds."
+      }
+    ]
+  },
+  "content": "## 1. Check every item\n\n- 469 − 458: right answer 11; child wrote 11; **right**.\n- 846 − 764: right answer 82; child wrote 102; **wrong**.\n- 646 − 622: right answer 24; child wrote 24; **right**.\n- 435 − 280: right answer 155; child wrote 205; **wrong**.\n- 795 − 200: right answer 595; child wrote 595; **right**.\n- 366 − 325: right answer 41; child wrote 41; **right**.\n- 808 − 126: right answer 682; child wrote 702; **wrong**.\n- 823 − 565: right answer 258; child wrote 300; **wrong**.\n- 499 − 118: right answer 381; child wrote 381; **right**.\n- 746 − 537: right answer 209; child wrote 210; **wrong**.\n\n## 2. Examine each wrong item by column\n\n- **846 − 764:** Correct borrowing gives hundreds 7, tens 8, ones 2. The child wrote hundreds 1, tens 0, ones 2. They kept 8 − 7 = 1, changed the negative tens result to 0, and wrote 6 − 4 = 2.\n- **435 − 280:** Correct borrowing gives hundreds 1, tens 5, ones 5. The child wrote 2, 0, 5. They kept 4 − 2 = 2, changed the negative tens result to 0, and wrote 5 − 0 = 5.\n- **808 − 126:** Correct borrowing gives hundreds 6, tens 8, ones 2. The child wrote 7, 0, 2. They wrote 8 − 1 = 7, changed the negative tens result to 0, and wrote 8 − 6 = 2.\n- **823 − 565:** Correct borrowing gives hundreds 2, tens 5, ones 8. The child wrote 3, 0, 0. They wrote 8 − 5 = 3 and changed both negative column results to 0.\n- **746 − 537:** Correct borrowing gives hundreds 2, tens 0, ones 9. The child wrote 2, 1, 0. They wrote 7 − 5 = 2, kept 4 − 3 = 1, and changed the negative ones result to 0.\n\n## 3. Test possible rules\n\n1. **Use ordinary borrowing.** It matches 469 − 458 = 11, but gives 846 − 764 = 82, not 102. Drop it.\n2. **Add the two numbers.** It gives 469 + 458 = 927 on the first item, not 11. Drop it.\n3. **Subtract each column without borrowing and keep negative results.** It matches the first item, but gives 1, −2, 2 for 846 − 764, not 102. Drop it.\n4. **Subtract each column without borrowing; write 0 whenever the top digit is smaller.** Test:\n   - 469 − 458 → 0,1,1 → 11\n   - 846 − 764 → 1,0,2 → 102\n   - 646 − 622 → 0,2,4 → 24\n   - 435 − 280 → 2,0,5 → 205\n   - 795 − 200 → 5,9,5 → 595\n   - 366 − 325 → 0,4,1 → 41\n   - 808 − 126 → 7,0,2 → 702\n   - 823 − 565 → 3,0,0 → 300\n   - 499 − 118 → 3,8,1 → 381\n   - 746 − 537 → 2,1,0 → 210  \n   This matches every answer.\n5. **Reverse the digits of the correct answer.** It matches 11, but gives 28 for 846 − 764, not 102. Drop it.\n\n## 4. Hand-check the best rule\n\n- Wrong item **435 − 280:** 4 − 2 = 2; 3 is smaller than 8, so write 0; 5 − 0 = 5. Joined result: **205**.\n- Wrong item **746 − 537:** 7 − 5 = 2; 4 − 3 = 1; 6 is smaller than 7, so write 0. Joined result: **210**.\n- Right item **499 − 118:** 4 − 1 = 3; 9 − 1 = 8; 9 − 8 = 1. Joined result: **381**.\n\n```json\n{\"allRight\":false,\"rules\":[{\"rule\":\"Subtract each place-value column separately without borrowing, writing 0 whenever the top digit is smaller.\",\"steps\":[\"Line the numbers up by place value.\",\"Subtract the bottom digit from the top digit in each column separately.\",\"If the top digit is smaller, write 0 instead of borrowing.\",\"Join the column results and remove any leading zero.\"],\"js\":\"s=>{const m=s.match(/(\\\\d+)\\\\s*-\\\\s*(\\\\d+)/);const a=m[1],b=m[2];let i=a.length-1,j=b.length-1,r='';while(i>=0||j>=0){const x=i>=0?Number(a.charAt(i--)):0;const y=j>=0?Number(b.charAt(j--)):0;r=String(x>=y?x-y:0)+r;}return r.replace(/^0+(?=\\\\d)/,'');}\"}],\"proposals\":[{\"q\":\"752 - 468\",\"right\":\"284\",\"notice\":\"The ones and tens both need borrowing; neither column can just become 0.\"},{\"q\":\"503 - 178\",\"right\":\"325\",\"notice\":\"The tens digit is 0, so the ones borrow must pass through the hundreds.\"},{\"q\":\"620 - 185\",\"right\":\"435\",\"notice\":\"Both 0 and 2 are smaller than the digits below; borrow instead of writing 0.\"},{\"q\":\"915 - 267\",\"right\":\"648\",\"notice\":\"Check the ones first: 5 is less than 7, so a borrow changes the tens too.\"},{\"q\":\"341 - 158\",\"right\":\"183\",\"notice\":\"A smaller top digit needs a borrow, not a 0 in that column.\"},{\"q\":\"704 - 269\",\"right\":\"435\",\"notice\":\"The 0 in the tens makes the ones borrow travel through the hundreds.\"}]}\n```",
+  "usage": {
+    "prompt_tokens": 1927,
+    "completion_tokens": 8120,
+    "total_tokens": 10047,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6664
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 44213,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798741471571,
+  "finishedAt": 1798741515785
+}

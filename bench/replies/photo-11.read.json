@@ -1,0 +1,71 @@
+{
+  "requestHash": "912af085ff7f89b01c8d81a8a50211c0d2a8161ac660ffbc45cba802c393052a",
+  "reply": {
+    "name": "",
+    "items": [
+      {
+        "q": "85 + 47",
+        "a": "1212",
+        "unsure": false
+      },
+      {
+        "q": "65 + 46",
+        "a": "1011",
+        "unsure": false
+      },
+      {
+        "q": "83 + 64",
+        "a": "147",
+        "unsure": false
+      },
+      {
+        "q": "38 + 21",
+        "a": "59",
+        "unsure": false
+      },
+      {
+        "q": "86 + 94",
+        "a": "1710",
+        "unsure": false
+      },
+      {
+        "q": "17 + 55",
+        "a": "612",
+        "unsure": false
+      },
+      {
+        "q": "33 + 55",
+        "a": "88",
+        "unsure": false
+      },
+      {
+        "q": "83 + 30",
+        "a": "113",
+        "unsure": false
+      },
+      {
+        "q": "24 + 68",
+        "a": "812",
+        "unsure": false
+      }
+    ],
+    "subject": "addition"
+  },
+  "content": "{\"name\":\"\",\"items\":[{\"q\":\"85 + 47\",\"a\":\"1212\",\"unsure\":false},{\"q\":\"65 + 46\",\"a\":\"1011\",\"unsure\":false},{\"q\":\"83 + 64\",\"a\":\"147\",\"unsure\":false},{\"q\":\"38 + 21\",\"a\":\"59\",\"unsure\":false},{\"q\":\"86 + 94\",\"a\":\"1710\",\"unsure\":false},{\"q\":\"17 + 55\",\"a\":\"612\",\"unsure\":false},{\"q\":\"33 + 55\",\"a\":\"88\",\"unsure\":false},{\"q\":\"83 + 30\",\"a\":\"113\",\"unsure\":false},{\"q\":\"24 + 68\",\"a\":\"812\",\"unsure\":false}],\"subject\":\"addition\"}",
+  "usage": {
+    "prompt_tokens": 1395,
+    "completion_tokens": 161,
+    "total_tokens": 1556,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 2684,
+  "attempts": 1,
+  "startedAt": 1798739781243,
+  "finishedAt": 1798739783928
+}

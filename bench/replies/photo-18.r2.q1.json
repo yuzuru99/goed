@@ -1,0 +1,67 @@
+{
+  "requestHash": "098c134ef4266c2d705f9f68d5898daf6a5e1cf7d171cd7827efbd9899a5f337",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "Subtract the tens digits and the ones digits separately, always taking the larger minus the smaller, then write the two results side by side.",
+        "steps": [
+          "Find the tens digit in each number and subtract the smaller from the larger.",
+          "Find the ones digit in each number and subtract the smaller from the larger.",
+          "Write the tens result first and the ones result second, leaving off a leading zero."
+        ],
+        "js": "s=>{const n=s.match(/\\d+/g);const a=Number(n[0]),b=Number(n[1]);const t=Math.abs(Math.floor(a/10)-Math.floor(b/10));const o=Math.abs(a%10-b%10);return Number(String(t)+String(o)).toString();}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "81 - 27",
+        "right": "54",
+        "notice": "The ones column needs borrowing because 1 is smaller than 7."
+      },
+      {
+        "q": "92 - 35",
+        "right": "57",
+        "notice": "Borrow from the tens before subtracting 5 from 2."
+      },
+      {
+        "q": "64 - 28",
+        "right": "36",
+        "notice": "After borrowing, check the ones with 14 - 8."
+      },
+      {
+        "q": "70 - 26",
+        "right": "44",
+        "notice": "Borrow from the 7 before doing 0 - 6."
+      },
+      {
+        "q": "53 - 47",
+        "right": "6",
+        "notice": "After borrowing, the tens digits are 4 and 4, so the answer is not 16."
+      },
+      {
+        "q": "86 - 59",
+        "right": "27",
+        "notice": "Use 16 - 9 in the ones column, then subtract the reduced tens."
+      }
+    ]
+  },
+  "content": "### 1. Right answer, child’s answer, and correctness\n\n- 65 − 34: right **31**, child **32** — wrong\n- 57 − 51: right **6**, child **6** — right\n- 70 − 12: right **58**, child **62** — wrong\n- 75 − 65: right **10**, child **12** — wrong\n- 73 − 49: right **24**, child **36** — wrong\n- 69 − 49: right **20**, child **20** — right\n- 82 − 45: right **37**, child **43** — wrong\n- 50 − 16: right **34**, child **46** — wrong\n- 52 − 18: right **34**, child **46** — wrong\n\n### 2. Where the wrong answers differ\n\n- **65 − 34:** tens match at 3; ones should be 1, but child wrote 2.\n- **70 − 12:** child wrote tens 6 instead of 5, and ones 2 instead of 8.\n- **75 − 65:** tens match at 1; ones should be 0, but child wrote 2.\n- **73 − 49:** child wrote 3 and 6 instead of 2 and 4.\n- **82 − 45:** child wrote 4 and 3 instead of 3 and 7.\n- **50 − 16:** child wrote 4 and 6 instead of 3 and 4.\n- **52 − 18:** child wrote 4 and 6 instead of 3 and 4.\n\nIn every borrowing case, the child’s ones digit is the simple difference between the ones digits, ignoring the ten borrowed.\n\n### 3. Ideas tested\n\n- Ordinary subtraction with borrowing: fails at **70 − 12**.\n- Reverse the digits of the correct answer: fails at **65 − 34**.\n- Add or subtract digit sums: fails at **65 − 34**.\n- Subtract each column separately, always taking larger minus smaller: matches **7 of 9** items.\n- Special-case a top ones digit of 5: can fit all items, but it is an arbitrary special case, so I reject it.\n\nThe strongest general rule is the separate-column rule. Its two misses are **65 − 34** and **75 − 65**.\n\n### 4. Hand check of the best rule\n\n- **70 − 12:** tens give |7 − 1| = 6; ones give |0 − 2| = 2; joined result **62**.\n- **73 − 49:** tens give |7 − 4| = 3; ones give |3 − 9| = 6; joined result **36**.\n- **57 − 51:** tens give |5 − 5| = 0; ones give |7 − 1| = 6; joined result **6**.\n\nPhoto check: the two mismatching lines still appear to read **65 − 34 = 32** and **75 − 65 = 12**. Under the column rule, **66 − 34** would give 32 and **77 − 65** would give 12, but those are not the written items.\n\n```json\n{\n  \"allRight\": false,\n  \"rules\": [\n    {\n      \"rule\": \"Subtract the tens digits and the ones digits separately, always taking the larger minus the smaller, then write the two results side by side.\",\n      \"steps\": [\n        \"Find the tens digit in each number and subtract the smaller from the larger.\",\n        \"Find the ones digit in each number and subtract the smaller from the larger.\",\n        \"Write the tens result first and the ones result second, leaving off a leading zero.\"\n      ],\n      \"js\": \"s=>{const n=s.match(/\\\\d+/g);const a=Number(n[0]),b=Number(n[1]);const t=Math.abs(Math.floor(a/10)-Math.floor(b/10));const o=Math.abs(a%10-b%10);return Number(String(t)+String(o)).toString();}\"\n    }\n  ],\n  \"proposals\": [\n    {\n      \"q\": \"81 - 27\",\n      \"right\": \"54\",\n      \"notice\": \"The ones column needs borrowing because 1 is smaller than 7.\"\n    },\n    {\n      \"q\": \"92 - 35\",\n      \"right\": \"57\",\n      \"notice\": \"Borrow from the tens before subtracting 5 from 2.\"\n    },\n    {\n      \"q\": \"64 - 28\",\n      \"right\": \"36\",\n      \"notice\": \"After borrowing, check the ones with 14 - 8.\"\n    },\n    {\n      \"q\": \"70 - 26\",\n      \"right\": \"44\",\n      \"notice\": \"Borrow from the 7 before doing 0 - 6.\"\n    },\n    {\n      \"q\": \"53 - 47\",\n      \"right\": \"6\",\n      \"notice\": \"After borrowing, the tens digits are 4 and 4, so the answer is not 16.\"\n    },\n    {\n      \"q\": \"86 - 59\",\n      \"right\": \"27\",\n      \"notice\": \"Use 16 - 9 in the ones column, then subtract the reduced tens.\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 2175,
+    "completion_tokens": 15339,
+    "total_tokens": 17514,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 14195
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 90869,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798741313959,
+  "finishedAt": 1798741404829
+}
