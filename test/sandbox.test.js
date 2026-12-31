@@ -29,3 +29,11 @@ test('a function that remembers three page answers is refused', async () => {
   assert.equal(result.ok, false);
   assert.equal(result.code, 'ANSWERS');
 });
+
+test('ordinary arithmetic and array indexes are not answer literals', async () => {
+  const result = await runFunction('s=>{let p=s.split(" ");return String((Number(p[0])+Number(p[1]))%10);}', ['2 3'], {
+    pageAnswers: ['2', '1', '10', '0', '5', '7']
+  });
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.outputs, ['5']);
+});

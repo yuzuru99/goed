@@ -60,3 +60,9 @@
 - Test before: the new equivalent-wording test failed with no guess because two candidates were always required to disagree.
 - Changed: when all candidates produce the same outputs on the proposed items, choose the guess and practice from their shared behaviour while retaining each wording.
 - Test after: `npm test` passed 25 of 25 tests; equivalent rules now produce a guess and three practice items.
+
+### 5. False answer-literal refusals
+
+- Test before: the new arithmetic test was refused on a page with answers `2, 1, 10, 0, 5, 7` because `% 10`, `p[0]`, and `p[1]` were counted as remembered answers.
+- Changed: ignore bracketed index expressions and numbers used directly after `%` when scanning for numeric answer literals; quoted answer lists are still refused.
+- Test after: `npm test` passed 26 of 26 tests.
