@@ -1,4 +1,5 @@
 import { childName, childPossessive, they } from './text.js';
+import { chooseWorkedExample, localAnswer, ruleSummary } from './reasoning.js';
 
 const main = document.querySelector('#main');
 const live = document.querySelector('#live');
@@ -275,8 +276,7 @@ function renderRule() {
   const name = childName(state.reading.name);
   const diagnosis = state.diagnosis;
   const guess = diagnosis.guess;
-  const example = state.reading.items.find((item) => item.a !== localAnswer(item.q)) || state.reading.items[0];
-  const correctCount = state.reading.items.filter((item) => localAnswer(item.q) !== null && item.a === localAnswer(item.q)).length;
+  const example = chooseWorkedExample(state.reading.items);
   document.title = `${name}’s rule — Goed`;
   main.innerHTML = `
     <section class="rule-layout" aria-labelledby="rule-title">
@@ -288,7 +288,7 @@ function renderRule() {
             <ol class="rule-steps">${diagnosis.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol>
           </div>
         </div>
-        <p class="rule-summary">This gives all ${state.reading.items.length} answers on ${pronoun(name)} page${correctCount ? `, the ${correctCount} right ones too` : ''}. ${escapeHtml(name)} is not careless.</p>
+        <p class="rule-summary">${ruleSummary({ outcome: diagnosis.outcome, items: state.reading.items, misfits: diagnosis.misfits })}</p>
       </div>
       <section class="panel guess-panel" aria-labelledby="guess-title">
         <h2 id="guess-title">See if we are right</h2>
@@ -309,21 +309,6 @@ function workedExample(item) {
   const arithmetic = item.q.match(/^(-?\d+)\s*([+\-x])\s*(-?\d+)$/);
   if (arithmetic) return `<span>${escapeHtml(arithmetic[1])}</span><span>${escapeHtml(arithmetic[2])} ${escapeHtml(arithmetic[3])}</span><span class="worked-line">${escapeHtml(item.a)}</span>`;
   return `<span>${escapeHtml(item.q)}</span><span class="worked-arrow">→</span><span>${escapeHtml(item.a)}</span>`;
-}
-
-function localAnswer(text) {
-  const clock = text.match(/^(\d{1,2}):(\d{2})\s*\+\s*(\d+)$/);
-  if (clock) {
-    const total = Number(clock[1]) * 60 + Number(clock[2]) + Number(clock[3]);
-    const hours = Math.floor(total / 60);
-    const hour = Number(clock[1]) > 12 ? String(hours % 24).padStart(2, '0') : String(hours % 12 || 12);
-    return `${hour}:${String(total % 60).padStart(2, '0')}`;
-  }
-  const match = text.match(/^(-?\d+(?:\.\d+)?)\s*([+\-x])\s*(-?\d+(?:\.\d+)?)$/);
-  if (!match) return null;
-  const left = Number(match[1]);
-  const right = Number(match[3]);
-  return String(match[2] === '+' ? left + right : match[2] === '-' ? left - right : left * right);
 }
 
 async function openFlap() {

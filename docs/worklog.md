@@ -156,3 +156,9 @@
 - Changed: added shared child-name and singular-they helpers, an unnamed-child fallback of “your child”, and corrected possessive, object, and subject forms on every screen.
 - Reason: sample-specific gender guesses produced “what his wrote”, “Let his find out”, and “Sit with his”, and a missing name could leave a gap.
 - Retest: the new text regression failed before the helper module existed and now passes for missing, blank, Emma, and all five sample names; a source regression also rejects gendered pronouns. Chromium stand-ins for missing-name and Emma pages walked reading, misfits, rule, flap, practice, no-rule, all-correct, and unreadable screens with no gendered wording, undefined/null text, or name gaps. `npm test` passed 37 of 37 tests.
+
+## Part 2 audit 2: honest rule claims and real mistakes
+
+- Changed: moved answer checking and worked-example selection into a tested reasoning module. Nearly-right rules now report the checked count, and worked examples must be locally known mistakes; common past-tense answers prevent correct forms such as “smiled” from being chosen.
+- Reason: Noah’s screen claimed all nine answers although only seven matched, and Leo’s first correct answer was shown as the mistaken example.
+- Retest: the new reasoning regression failed before the module existed and now passes. It rejects an “all 9” claim for Noah, accepts a full claim only for fitting rules, and checks the first worked mistake for every sample. Chromium showed Leo’s `drop → droped` and Noah’s “7 of 9” summary. `npm test` passed 40 of 40 tests.
