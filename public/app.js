@@ -3,6 +3,7 @@ import { chooseWorkedExample, localAnswer, ruleSummary } from './reasoning.js';
 import { runRequest } from './request.js';
 import { errorActions, normaliseReading } from './recovery.js';
 import { misfitContext } from './misfits.js';
+import { noRuleAdvice, whyExplanation } from './explanations.js';
 
 const main = document.querySelector('#main');
 const live = document.querySelector('#live');
@@ -409,10 +410,7 @@ function renderPractice() {
           <div class="practice-check">${countUp ? countUpMarkup(item) : `<p>${escapeHtml(item.notice)}</p>`}</div>
         </article>`).join('')}
       </div>
-      <div class="practice-footer"><p>${whyText(practice.find((item) => {
-    const parts = item.q.match(/^(\d+)\s*-\s*(\d+)$/);
-    return parts && Number(parts[1]) % 10 < Number(parts[2]) % 10;
-  }) || practice[0])}</p><div class="button-row"><button class="button" type="button" data-action="print">Print a page for ${escapeHtml(name)}</button><button class="button button-light" type="button" data-action="home">Check another page</button></div></div>
+      <div class="practice-footer"><p>${whyExplanation({ name, subject: state.reading.subject, practice })}</p><div class="button-row"><button class="button" type="button" data-action="print">Print a page for ${escapeHtml(name)}</button><button class="button button-light" type="button" data-action="home">Check another page</button></div></div>
     </section>`;
   focusMain();
 }
@@ -431,28 +429,11 @@ function countUpMarkup(item) {
   return `<span>Count up from ${escapeHtml(match[2])}:</span><div class="count-up">${countUpSteps(item).map((number) => `<span>${number}</span>`).join('')}</div><span>That is ${escapeHtml(localAnswer(item.q))}.</span>`;
 }
 
-function whyText(item) {
-  const match = item?.q.match(/^(\d+)\s*-\s*(\d+)$/);
-  if (match && Number(match[1]) % 10 < Number(match[2]) % 10) {
-    const tens = Math.floor(Number(match[1]) / 10);
-    const ones = Number(match[1]) % 10;
-    const onesToTake = Number(match[2]) % 10;
-    return `When ${childName(state.reading.name)} asks why, put out ${tens} tens and ${ones} ones. To take away ${onesToTake} ${onesToTake === 1 ? 'one' : 'ones'} ${childName(state.reading.name)} has to swap a ten first. That is the step missing from their rule.`;
-  }
-  return `When ${childName(state.reading.name)} asks why, use the notice beside the question and work through one step together.`;
-}
-
 function renderOutcome() {
   const name = childName(state.reading.name);
   const outcome = state.diagnosis.outcome;
   if (outcome === 'none') {
-    const examples = state.reading.items.filter((item) => {
-      const parts = item.q.match(/^(\d+)\s*-\s*(\d+)$/);
-      return parts && item.a !== localAnswer(item.q) && Number(parts[1]) % 10 >= Number(parts[2]) % 10;
-    }).slice(0, 2);
-    const advice = examples.length === 2
-      ? `Sit with ${pronoun(name)} for two of these and ask ${pronoun(name)} to say each step out loud: ${examples[0].q.replace('-', '−')} and ${examples[1].q.replace('-', '−')}. ${name} missed both, and neither needs a ten swapped.`
-      : `Sit with ${name} for two of these and ask ${pronoun(name)} to say each step out loud. Work out together where the first step becomes uncertain.`;
+    const advice = noRuleAdvice({ name, items: state.reading.items });
     document.title = `No single rule for ${name} — Goed`;
     main.innerHTML = `
       <section class="outcome-layout" aria-labelledby="outcome-title">

@@ -180,3 +180,9 @@
 - Changed: every misfit card now prints the full question and the child’s answer as text beneath the close-up. Handwriting, long answers, practice outputs, and guess equations now wrap or scale within their boxes; short clock equations stay on one line on a phone.
 - Reason: the crop alone could be ambiguous or blank for an uploaded photo, and long Schoolbell answers such as “tryed” could escape their answer box or panel.
 - Retest: the new misfit-context regression failed before the helper existed and now passes. Chromium checked Noah and an uploaded Emma page at 390 and 1280 pixels: both misfits showed the complete question and answer inside the card. Leo’s “tryed” and Ada’s “1:50 + 20 = 1:70” passed bounding-box and scroll-width checks at both widths. `npm test` passed 46 of 46 tests.
+
+## Part 2 audit 6: concrete practice explanations
+
+- Changed: replaced the generic “use the notice” paragraph with worked explanations for borrowing, carrying, clock rollover, and past-tense spelling. Sam’s no-rule advice now comes from the same tested module and names two real non-borrowing mistakes.
+- Reason: the paragraph did not explain the actual mistake for Leo, Ada, or Noah, and a generic instruction was not concrete enough for a child.
+- Retest: the new explanation regression failed before the module existed and now passes for Mia, Leo, Ada, Noah, and Sam. Chromium showed a ten-swap explanation, `carry → carried`, the 4:45-to-5:15 clock rollover, the 7 + 8 carry calculation, and Sam’s two named questions. `npm test` passed 48 of 48 tests.
