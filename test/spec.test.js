@@ -25,7 +25,7 @@ test('the spec documents the measured two-question engine', async () => {
 +  assert.match(spec, /textbook milliseconds are omitted/);
 +  assert.match(spec, /fresh-checkout regression/);
 +  assert.match(spec, /copyist/);
-+  assert.match(spec, /Second set: pending/);
++  assert.match(spec, /second photo set is missing/);
 });
 
 test('the spec documents offline and live benchmark commands', async () => {

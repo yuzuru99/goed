@@ -32,3 +32,35 @@ test('the report explains the test and prints the child’s real rule instead of
   assert.doesNotMatch(markdown, /expected 2, predicted 11/);
   assert.doesNotMatch(markdown, /Textbook ms/);
 });
+
+test('photo problems are explained once in plain words without a photo-key rule label', () => {
+  const photo = (id, values) => ({
+    id, outcome: 'none', hit: 0, total: 10, settledHit: 0,
+    misread: 0, marked: 0, unmarked: 0, misses: [], elapsedMs: 1,
+    ...values
+  });
+  const photo28 = photo('photo-28', { misread: 7, unmarked: 7 });
+  const photo29 = photo('photo-29', { misread: 7, marked: 4, unmarked: 3, settledHit: 12, total: 12 });
+  const photo30 = photo('photo-30', { outcome: 'nearly', hit: 10, settledHit: 10, misread: 1, unmarked: 1 });
+  const markdown = renderReport({
+    step5: { pages: [], claims: [], totals: totals(0, 0) },
+    textbook: { pages: [], claims: [], totals: totals(0, 0) },
+    step5Photos: {
+      pages: [photo28, photo29, photo30, { ...photo30 }],
+      reading: { exact: 0, misread: 0, marked: 0, unmarked: 0, rightMarked: 0 },
+      next: { hit: 0, total: 0, settledHit: 0 }
+    },
+    textbookPhotos: {
+      pages: [photo28, photo29, photo30].map((row) => ({ ...row, outcome: 'fits', hit: row.total })),
+      reading: { exact: 0, misread: 0, marked: 0, unmarked: 0, rightMarked: 0 },
+      next: { hit: 0, total: 0, settledHit: 0 }
+    },
+    metrics: new Map(), incomplete: []
+  });
+  const wrong = markdown.split('## Every page that went wrong')[1];
+  assert.match(wrong, /Both readings read the same 7 lines differently[\s\S]*?many digits are written back to front/);
+  assert.match(wrong, /The readings misread 7 answers and marked 4 of them[\s\S]*?all 12 next answers were right/);
+  assert.match(wrong, /Both readings misread one answer in the same way[\s\S]*?rule was found anyway/);
+  assert.equal((wrong.match(/\*\*photo-30\*\*/g) || []).length, 1);
+  assert.doesNotMatch(wrong, /child’s rule: not recorded in the photo key/);
+});

@@ -20,7 +20,7 @@ Goed reports whether a rule fits, nearly fits, does not fit, or whether the page
 
 ## Comparison
 
-The sealed benchmark gives Step 5 and a fixed list of 363 known mistakes, from research and classroom experience, the same 34 page-only inputs, sandbox, and fit thresholds. It checks exact new wrong answers, false rule claims, reading errors, time, and price. The textbook list was written with the practice pages in view; it cannot read a photo and receives the perfect reading.
+The sealed benchmark gives Step 5 and a fixed list of 363 known mistakes, from research and classroom experience, the same 34 page-only inputs, sandbox, and fit thresholds. It checks exact new wrong answers, false rule claims, reading errors, time, and price. The textbook list was written with the practice pages in view.
 
 | Measure | Step 5 | Textbook |
 |---|---:|---:|
@@ -30,11 +30,16 @@ The sealed benchmark gives Step 5 and a fixed list of 363 known mistakes, from r
 | Pages without a rule or all right, called correctly | 9/9 | 7/9 |
 | Median time per page | 32.98 s | Not reported |
 | Average price per page | $0.0335 | $0 (local) |
-| Photo answers read exactly | Second set: pending | Perfect reading |
+| Photo answers read exactly | 83/95 | Perfect reading |
+| Misread photo answers marked for the adult | 5/13 | — |
+| Next wrong answers from photos, nobody looking | 80/100 | 100/100 |
+| Next wrong answers from photos, adult settled marked answers | 90/100 | 100/100 |
+
+The textbook list cannot read a photo; it was given the perfect reading. The weak spot is digits written back to front, where both readings can make the same mistake and no disagreement is marked.
 
 On the practice pages, JSON mode without thinking predicted 91 of 226 next wrong answers; working on paper first predicted 224 of 226. The photo tests also changed the app: the reader quietly calculated right answers instead of copying wrong ones, so Goed now compares it with a mark-by-mark copyist and asks an adult to settle disagreements.
 
-The page results and every failed page are in [bench/results.md](bench/results.md). The second photo set is pending; the first ten photos are archived in `bench/first-photos/` and excluded from the final result.
+The page results and every failed page are in [bench/results.md](bench/results.md). The first set, run before the second reading was added, is archived in `bench/first-photos/` and predicted 74 of 100 next wrong answers.
 
 ## Run it in two minutes
 
@@ -111,6 +116,7 @@ The app serves its fonts locally:
 - It is for one short-answer page at a time, not worksheets with long working, essays, or many-part word problems.
 - It handles English language items and the arithmetic, decimal, rounding, comparison, and clock formats shown in the samples; it is not a full curriculum.
 - An unclear photo can still be misread; disagreements between the two readings are marked for an adult to settle.
+- Digits written back to front can make both readings produce the same wrong answer, so no disagreement is marked for an adult.
 - It looks for one consistent rule. A page made from several unrelated mistakes may correctly return “no single rule”.
 - It is a guided explanation, not a replacement for a teacher or tutor.
 - Reading your own photos needs a network connection, a valid Step 5 key, and account credit.

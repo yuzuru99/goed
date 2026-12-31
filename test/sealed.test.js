@@ -19,7 +19,9 @@ test('the first photo set is archived outside the final result', async () => {
   await access(new URL('../bench/first-photos/photos.json', import.meta.url));
   await access(new URL('../bench/first-photos/photos/photo-19.jpg', import.meta.url));
   await access(new URL('../bench/first-photos/replies/photo-19.read.json', import.meta.url));
-  await assert.rejects(access(new URL('../bench/photos.json', import.meta.url)));
+  const photos = JSON.parse(await readFile(new URL('../bench/photos.json', import.meta.url), 'utf8'));
+  assert.equal(photos.length, 10);
+  assert.ok(photos.every((photo) => /^photo-(?:2[1-9]|30)$/.test(photo.id)));
 });
 
 test('sealed verification accepts exact bytes and rejects changes', async () => {

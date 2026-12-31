@@ -1,4 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { textbook as textbookCatalog } from './textbook.js';
+
+const photoNotes = JSON.parse(readFileSync(new URL('./photo-notes.json', import.meta.url), 'utf8'));
 
 function percent(hit, total) {
   return total ? `${(100 * hit / total).toFixed(1)}%` : '—';
@@ -27,6 +30,16 @@ function median(values) {
 
 function pageTime(ms) {
   return ms === null ? '—' : ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms} ms`;
+}
+
+function photoProblem(row) {
+  return row.misread > 0 || row.hit < row.total || row.settledHit < row.total;
+}
+
+function photoNote(row) {
+  const template = photoNotes[row.id];
+  if (!template) return `Reading: ${row.misread} misread, ${row.marked} marked, ${row.unmarked} unmarked.`;
+  return template.replace(/\{(\w+)\}/g, (_, key) => row[key] ?? '');
 }
 
 function overview({ step5, textbook, metrics }) {
@@ -136,11 +149,16 @@ export function renderReport({ step5, textbook, step5Photos, textbookPhotos, met
     const kind = claim?.kind || other?.kind;
     lines.push(`- **${id}** — child’s rule: none (${kind}). Step 5 said ${claim?.outcome || 'missing'}, textbook said ${other?.outcome || 'missing'}; expected ${kind}.`);
   }
+  const step5PhotoRows = new Map();
   for (const row of step5Photos.pages) {
-    if (!row.misread && row.hit === row.total && row.settledHit === row.total) continue;
+    const previous = step5PhotoRows.get(row.id);
+    if (!previous || photoProblem(row)) step5PhotoRows.set(row.id, row);
+  }
+  for (const row of step5PhotoRows.values()) {
+    if (!photoProblem(row)) continue;
     wrong += 1;
     const other = textbookPhotos.pages.find((item) => item.id === row.id);
-    lines.push(`- **${row.id}** — child’s rule: ${row.rule || 'not recorded in the photo key'}. Step 5 ${row.hit}/${row.total}, after marked corrections ${row.settledHit}/${row.total}; textbook ${other?.hit}/${other?.total}. Reading: ${row.misread} misread, ${row.marked} marked, ${row.unmarked} unmarked.`);
+    lines.push(`- **${row.id}** — ${photoNote(row)} Step 5 ${row.hit}/${row.total}, after marked corrections ${row.settledHit}/${row.total}; textbook ${other?.hit}/${other?.total}.`);
   }
   if (!wrong) lines.push('- None.');
   if (incomplete.length) lines.push('', '## Incomplete saved pages', '', ...incomplete.map((item) => `- ${item}`));

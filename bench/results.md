@@ -118,6 +118,6 @@ Step 5 price uses $1.00 per million input and $2.70 per million output tokens, t
 - **page-30** — child’s rule: Moves the hour on after 60 but takes only 50 minutes away. Step 5 fits 10/10; textbook none 0/10.
 - **page-01** — child’s rule: none (no single rule). Step 5 said none, textbook said nearly; expected no single rule.
 - **page-15** — child’s rule: none (no single rule). Step 5 said none, textbook said nearly; expected no single rule.
-- **photo-28** — child’s rule: not recorded in the photo key. Step 5 0/10, after marked corrections 0/10; textbook 10/10. Reading: 6 misread, 0 marked, 6 unmarked.
-- **photo-29** — child’s rule: not recorded in the photo key. Step 5 0/10, after marked corrections 10/10; textbook 10/10. Reading: 6 misread, 5 marked, 1 unmarked.
-- **photo-30** — child’s rule: not recorded in the photo key. Step 5 10/10, after marked corrections 10/10; textbook 10/10. Reading: 1 misread, 0 marked, 1 unmarked.
+- **photo-28** — Both readings read the same 6 lines differently from what the child meant because many digits are written back to front; nothing was marked, so no rule was found, also not after the adult had settled the marked answers. Step 5 0/10, after marked corrections 0/10; textbook 10/10.
+- **photo-29** — The readings misread 6 answers and marked 5 of them; after the adult settled these, all 10 next answers were right. Step 5 0/10, after marked corrections 10/10; textbook 10/10.
+- **photo-30** — Both readings misread one answer in the same way; it was not marked, and the rule was found anyway. Step 5 10/10, after marked corrections 10/10; textbook 10/10.
