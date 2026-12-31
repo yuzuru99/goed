@@ -2158,6 +2158,23 @@ test('every function is self-contained in the QuickJS sandbox', async () => {
   }
 });
 
+test('the best textbook rule wins by matches and ties keep catalog order', async () => {
+  const items = Array.from({ length: 9 }, (_, index) => ({ q: `900 - ${index + 1}`, a: String(1000 + index) }));
+  const originals = textbook.slice(0, 2);
+  const weaker = { ...originals[0], id: 'test-weaker', fn: (s) => Number(s.split(' - ')[1]) <= 6 ? String(999 + Number(s.split(' - ')[1])) : '0' };
+  const perfectFirst = { ...originals[0], id: 'test-perfect-first', fn: (s) => String(999 + Number(s.split(' - ')[1])) };
+  const perfectSecond = { ...originals[0], id: 'test-perfect-second', fn: (s) => String(1000 + Number(s.split(' - ')[1]) - 1) };
+  try {
+    textbook.splice(0, 2, weaker, perfectFirst, perfectSecond);
+    const result = await diagnoseTextbook({ subject: originals[0].subject, items });
+    assert.equal(result.outcome, 'fits');
+    assert.deepEqual(result.candidates.map((rule) => rule.id), ['test-perfect-first', 'test-perfect-second']);
+    assert.equal(result.js, `s=>(${perfectFirst.fn.toString()})(s)`);
+  } finally {
+    textbook.splice(0, 3, ...originals);
+  }
+});
+
 test('the textbook side checks locally certain all-right pages before running rules', async () => {
   const result = await diagnoseTextbook({ subject: 'subtraction', items: ['1 - 1', '2 - 1', '3 - 1', '4 - 1'].map((q) => ({ q, a: String(Number(q.split(' - ')[0]) - Number(q.split(' - ')[1])) })) });
   assert.equal(result.outcome, 'right');

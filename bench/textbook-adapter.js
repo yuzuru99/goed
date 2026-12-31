@@ -28,7 +28,7 @@ export async function diagnoseTextbook(page) {
   })) return { outcome: 'right', candidates: [] };
   const candidates = await textbookCandidates(page);
   const qualifying = candidates.filter((rule) => rule.matches >= nearlyThreshold(page.items.length) && rule.misfits.length <= 3);
-  const bestMatches = qualifying[0]?.matches || 0;
+  const bestMatches = qualifying.reduce((best, rule) => Math.max(best, rule.matches), 0);
   const best = qualifying.filter((rule) => rule.matches === bestMatches);
   if (bestMatches === page.items.length) return { outcome: 'fits', candidates: best, js: best[0]?.js };
   if (best.length) {

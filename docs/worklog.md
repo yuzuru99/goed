@@ -397,3 +397,11 @@ Final validation: `npm test` passed 515 of 515 tests with no failures, skips, or
 - Reason: the opponent previously solved only 10 of the 23 ruled practice pages and missed standard errors such as forgetting a multiplication carry, skipping a zero while borrowing, and reversing a carry with its written digit.
 - Test before: `npm test` passed 515 of 515 tests, but only 10 of 23 ruled practice pages were solved exactly; the new coverage regression failed first on `page-03`.
 - Test after: `node --test test/textbook.test.js` passed 401 of 401 tests and `npm test` passed 538 of 538 tests with no failures, skips, or cancellations. Exact practice coverage is 23 of 23 pages. The catalog has 363 mistakes: subtraction 50, addition 33, multiplication 33, adding fractions 27, adding decimals 28, which decimal is larger 25, round to the nearest ten 25, round to the nearest hundred 25, work it out 26, the time after so many minutes 17, write the number in digits 19, plural of the word 18, past tense of the verb 21, and a or an before the word 16. `git diff --check` was clean.
+
+## Textbook candidate ranking review fix — 2026-12-31
+
+- Task: keep the strongest textbook candidates when functions are checked one at a time, and recheck the complete page-to-score path.
+- Changed: `diagnoseTextbook` now finds the maximum qualifying match count before filtering, preserving catalog order for equal matches.
+- Reason: the previous code initialized the maximum from the first qualifying function, so a 6-of-9 match could hide a later 9-of-9 match.
+- Test before: the new regression failed with `nearly` instead of `fits`.
+- Test after: the focused regression passed, and `npm test` passed 539 of 539 tests. A temporary direct function-by-function solver matched `scorePages` on all 35 practice pages: 226/226 next answers across 23 ruled pages, with identical outcomes and claims; the script was deleted.
