@@ -1,5 +1,6 @@
 import { childName, childPossessive, they } from './text.js';
 import { chooseWorkedExample, localAnswer, ruleSummary } from './reasoning.js';
+import { runRequest } from './request.js';
 
 const main = document.querySelector('#main');
 const live = document.querySelector('#live');
@@ -123,28 +124,42 @@ main.addEventListener('change', async (event) => {
 });
 
 async function readSample() {
+  const controller = new AbortController();
+  state.controller = controller;
   state.busy = true;
   renderLoading(`Reading ${samples[state.sample].name}’s page`);
   try {
-    state.reading = await api('/api/read', { sample: state.sample });
-    renderReading();
+    await runRequest((signal) => api('/api/read', { sample: state.sample }, signal), {
+      signal: controller.signal,
+      onResult: (reading) => { state.reading = reading; renderReading(); }
+    });
   } catch (error) {
-    renderError(error.message);
+    if (error.name !== 'AbortError') renderError(error.message);
   } finally {
-    state.busy = false;
+    if (state.controller === controller) {
+      state.busy = false;
+      state.controller = null;
+    }
   }
 }
 
 async function readPhoto() {
+  const controller = new AbortController();
+  state.controller = controller;
   state.busy = true;
   renderLoading('Reading the handwriting');
   try {
-    state.reading = await api('/api/read', { image: state.image });
-    renderReading();
+    await runRequest((signal) => api('/api/read', { image: state.image }, signal), {
+      signal: controller.signal,
+      onResult: (reading) => { state.reading = reading; renderReading(); }
+    });
   } catch (error) {
-    renderError(error.message);
+    if (error.name !== 'AbortError') renderError(error.message);
   } finally {
-    state.busy = false;
+    if (state.controller === controller) {
+      state.busy = false;
+      state.controller = null;
+    }
   }
 }
 
@@ -198,18 +213,23 @@ function possessive(name) {
 }
 
 async function startDiagnosis() {
+  const controller = new AbortController();
+  state.controller = controller;
   state.busy = true;
-  state.controller = new AbortController();
   renderLoading(`Checking ${childPossessive(state.reading.name)} answers and testing possible rules`);
   try {
     const body = state.sample ? { sample: state.sample, items: state.reading.items } : { items: state.reading.items, image: state.image, subject: state.reading.subject };
-    state.diagnosis = await api('/api/diagnose', body, state.controller.signal);
-    renderDiagnosis();
+    await runRequest((signal) => api('/api/diagnose', body, signal), {
+      signal: controller.signal,
+      onResult: (diagnosis) => { state.diagnosis = diagnosis; renderDiagnosis(); }
+    });
   } catch (error) {
     if (error.name !== 'AbortError') renderError(error.message);
   } finally {
-    state.busy = false;
-    state.controller = null;
+    if (state.controller === controller) {
+      state.busy = false;
+      state.controller = null;
+    }
   }
 }
 

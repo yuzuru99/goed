@@ -162,3 +162,9 @@
 - Changed: moved answer checking and worked-example selection into a tested reasoning module. Nearly-right rules now report the checked count, and worked examples must be locally known mistakes; common past-tense answers prevent correct forms such as “smiled” from being chosen.
 - Reason: Noah’s screen claimed all nine answers although only seven matched, and Leo’s first correct answer was shown as the mistaken example.
 - Retest: the new reasoning regression failed before the module existed and now passes. It rejects an “all 9” claim for Noah, accepts a full claim only for fitting rules, and checks the first worked mistake for every sample. Chromium showed Leo’s `drop → droped` and Noah’s “7 of 9” summary. `npm test` passed 40 of 40 tests.
+
+## Part 2 audit 3: stop during reading
+
+- Changed: photo reading now owns an AbortController like diagnosis, and a shared request guard suppresses any result that arrives after cancellation. Each request only clears its own busy state.
+- Reason: Stop previously aborted diagnosis but not photo reading, so a slow reading response could replace the start screen after the adult stopped.
+- Retest: the new request regression failed before the guard existed and now proves a late result cannot call its update callback. Chromium used a 1.2-second slow photo-read stand-in, pressed Stop, waited past the response, and confirmed only the start screen remained; the same check passed for a slow diagnosis. `npm test` passed 42 of 42 tests.
