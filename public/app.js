@@ -1,3 +1,5 @@
+import { childName, childPossessive, they } from './text.js';
+
 const main = document.querySelector('#main');
 const live = document.querySelector('#live');
 const printSheet = document.querySelector('#print-sheet');
@@ -146,7 +148,8 @@ async function readPhoto() {
 }
 
 function renderReading() {
-  const { name, items } = state.reading;
+  const { items } = state.reading;
+  const name = childName(state.reading.name);
   const image = state.sample ? `/samples/${state.sample}.jpg` : state.image;
   const uncertainCount = items.filter((item) => item.unsure).length;
   document.title = `Check ${name}’s reading — Goed`;
@@ -167,7 +170,7 @@ function renderReading() {
                 <input class="answer-input handwritten" id="answer-${index}" name="answer-${index}" value="${escapeHtml(item.a)}" autocomplete="off" required>
               </div>`).join('')}
           </div>
-          <div class="reading-actions"><button class="button" type="submit">Yes, find ${pronoun(name)} rule</button><button class="button button-light" type="button" data-action="home">Check another page</button></div>
+          <div class="reading-actions"><button class="button" type="submit">Yes, find their rule</button><button class="button button-light" type="button" data-action="home">Check another page</button></div>
         </form>
       </div>
     </section>`;
@@ -186,17 +189,17 @@ function renderReading() {
 }
 
 function pronoun(name) {
-  return ['Mia', 'Ada'].includes(name) ? 'her' : 'his';
+  return they.subject;
 }
 
 function possessive(name) {
-  return ['Mia', 'Ada'].includes(name) ? 'her' : 'his';
+  return they.possessive;
 }
 
 async function startDiagnosis() {
   state.busy = true;
   state.controller = new AbortController();
-  renderLoading(`Checking ${state.reading.name}’s answers and testing possible rules`);
+  renderLoading(`Checking ${childPossessive(state.reading.name)} answers and testing possible rules`);
   try {
     const body = state.sample ? { sample: state.sample, items: state.reading.items } : { items: state.reading.items, image: state.image, subject: state.reading.subject };
     state.diagnosis = await api('/api/diagnose', body, state.controller.signal);
@@ -216,7 +219,7 @@ function renderDiagnosis() {
 }
 
 function renderMisfits() {
-  const { name } = state.reading;
+  const name = childName(state.reading.name);
   const misfits = state.diagnosis.misfits;
   const total = state.reading.items.length;
   document.title = `Review ${name}’s uncertain answers — Goed`;
@@ -228,7 +231,7 @@ function renderMisfits() {
         ${misfits.map((item, index) => {
           const readingIndex = state.reading.items.findIndex((reading) => reading.q === item.q);
           const choices = String(item.maybe || '').match(/\d+/g) || [];
-          const title = /second number/i.test(item.maybe || '') ? 'What is the second number?' : /answer/i.test(item.maybe || '') ? 'What is his answer?' : `What did ${escapeHtml(name)} write?`;
+          const title = /second number/i.test(item.maybe || '') ? 'What is the second number?' : /answer/i.test(item.maybe || '') ? 'What is their answer?' : `What did ${escapeHtml(name)} write?`;
           return `<article class="panel misfit-card">
             <div class="misfit-crop" role="img" aria-label="Close-up of ${escapeHtml(item.q)}" style="${cropStyle(readingIndex)}"></div>
             <div class="misfit-question"><h2>${title}</h2><div class="choice-list">
@@ -269,7 +272,7 @@ function updateReading(oldQuestion, changes) {
 }
 
 function renderRule() {
-  const { name } = state.reading;
+  const name = childName(state.reading.name);
   const diagnosis = state.diagnosis;
   const guess = diagnosis.guess;
   const example = state.reading.items.find((item) => item.a !== localAnswer(item.q)) || state.reading.items[0];
@@ -344,13 +347,13 @@ async function openFlap() {
         state.diagnosis.steps = result.rules[0].steps || [];
       }
       main.querySelector('#answer-feedback').textContent = result.holds && result.rules.length === 1
-        ? `${state.reading.name} wrote ${answer} too. The rule holds.`
+        ? `${childName(state.reading.name)} wrote ${answer} too. The rule holds.`
         : result.message;
     } catch (error) {
       main.querySelector('#answer-feedback').textContent = error.message;
     }
   } else {
-    main.querySelector('#answer-feedback').textContent = `Ask ${state.reading.name} first, then type what ${pronoun(state.reading.name)} wrote.`;
+    main.querySelector('#answer-feedback').textContent = `Ask ${childName(state.reading.name)} first, then type what they wrote.`;
   }
   main.querySelector('#practice-button').focus();
 }
@@ -367,7 +370,7 @@ function closeFlap() {
 }
 
 function renderPractice() {
-  const { name } = state.reading;
+  const name = childName(state.reading.name);
   const practice = state.diagnosis.practice;
   const countUp = practice.length === 3 && practice.every((item) => countUpSteps(item).length);
   document.title = `Practice for ${name} — Goed`;
@@ -379,7 +382,7 @@ function renderPractice() {
       <div class="panel practice-panel">
         ${practice.map((item) => `<article class="practice-row">
           <div class="practice-question">${escapeHtml(item.q)}</div>
-          <div class="practice-rule">${pronoun(name)[0].toUpperCase() + pronoun(name).slice(1)} rule gives <span class="handwritten">${escapeHtml(item.child)}</span></div>
+          <div class="practice-rule">Their rule gives <span class="handwritten">${escapeHtml(item.child)}</span></div>
           <div class="practice-check">${countUp ? countUpMarkup(item) : `<p>${escapeHtml(item.notice)}</p>`}</div>
         </article>`).join('')}
       </div>
@@ -411,13 +414,13 @@ function whyText(item) {
     const tens = Math.floor(Number(match[1]) / 10);
     const ones = Number(match[1]) % 10;
     const onesToTake = Number(match[2]) % 10;
-    return `When ${state.reading.name} asks why, put out ${tens} tens and ${ones} ones. To take away ${onesToTake} ${onesToTake === 1 ? 'one' : 'ones'} ${state.reading.name} has to swap a ten first. That is the step missing from ${possessive(state.reading.name)} rule.`;
+    return `When ${childName(state.reading.name)} asks why, put out ${tens} tens and ${ones} ones. To take away ${onesToTake} ${onesToTake === 1 ? 'one' : 'ones'} ${childName(state.reading.name)} has to swap a ten first. That is the step missing from their rule.`;
   }
-  return `When ${state.reading.name} asks why, use the notice beside the question and work through one step together.`;
+  return `When ${childName(state.reading.name)} asks why, use the notice beside the question and work through one step together.`;
 }
 
 function renderOutcome() {
-  const { name } = state.reading;
+  const name = childName(state.reading.name);
   const outcome = state.diagnosis.outcome;
   if (outcome === 'none') {
     const examples = state.reading.items.filter((item) => {
