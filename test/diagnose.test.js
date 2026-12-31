@@ -120,3 +120,27 @@ test('two fitting rules are separated by the guess and the answer drops one', as
   assert.equal(answered.rules.length, 1);
   assert.equal(answered.rules[0].rule, 'Multiply.');
 });
+
+test('a correct child answer is a good moment and asks for one more item', () => {
+  const result = applyAnswer({
+    guess: { q: '2 + 2', child: '5', right: '4' },
+    rules: [{ rule: 'Add one.', guess: '5' }]
+  }, '4');
+  assert.equal(result.holds, false);
+  assert.equal(result.correct, true);
+  assert.equal(result.needMore, true);
+  assert.match(result.message, /right answer|one more/i);
+  assert.doesNotMatch(result.message, /try again/i);
+});
+
+test('when two rules remain, an answer fitting the first drops the second', () => {
+  const result = applyAnswer({
+    guess: { q: '2 + 3', child: '5', right: '5' },
+    rules: [
+      { rule: 'Add.', guess: '5' },
+      { rule: 'Multiply.', guess: '6' }
+    ]
+  }, '5');
+  assert.equal(result.holds, true);
+  assert.deepEqual(result.rules.map((rule) => rule.rule), ['Add.']);
+});

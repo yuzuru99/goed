@@ -90,3 +90,9 @@
 - Test before: the new answer-key test accepted `52 - 38 = 15`; it also covered a wrong decimal key and a wrong clock key.
 - Changed: calculate right answers locally for integer and decimal `+`, `-`, and `x`, plus clock-time addition, and replace Step 5's key when parsing succeeds.
 - Test after: `npm test` passed 30 of 30 tests; the three bad keys were corrected to `14`, `0.3`, and `2:10`.
+
+### 10. Correct answers and two-rule elimination
+
+- Test before: a correct child answer was sent to the generic retry message, and an answer matching the first of two rules left both rules in place.
+- Changed: recognize the right answer as a positive “ask one more item” moment; when an answer matches a candidate, keep only matching candidates and report whether the first rule held.
+- Test after: `npm test` passed 32 of 32 tests.
