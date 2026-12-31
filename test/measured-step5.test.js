@@ -55,6 +55,32 @@ test('one question may take 200 seconds', () => {
   assert.equal(DEFAULT_TIMEOUT_MS, 200000);
 });
 
+test('an unfenced rules reply uses its last complete JSON object', async () => {
+  const value = { allRight: false, rules: [], proposals: [{ q: '1 + 1', notice: 'Keep {braces} and "quotes" intact.' }] };
+  const content = `Paper {"old":true}\n${JSON.stringify(value)}`;
+  const result = await callStep5(rulesPrompt({ items: [] }), {
+    apiKey: 'test-key', fetchImpl: async () => envelope(content)
+  });
+  assert.deepEqual(result, value);
+});
+
+test('an incomplete trailing object does not hide the last complete object', async () => {
+  const value = { rules: [], proposals: [] };
+  const result = await callStep5(rulesPrompt({ items: [] }), {
+    apiKey: 'test-key', fetchImpl: async () => envelope(`${JSON.stringify(value)}\n{"unfinished":`)
+  });
+  assert.deepEqual(result, value);
+});
+
+test('the last fenced block still wins even when unfenced JSON follows it', async () => {
+  const value = { rules: [], proposals: [] };
+  const content = `\`\`\`json\n${JSON.stringify(value)}\n\`\`\`\n{"later":true}`;
+  const result = await callStep5(rulesPrompt({ items: [] }), {
+    apiKey: 'test-key', fetchImpl: async () => envelope(content)
+  });
+  assert.deepEqual(result, value);
+});
+
 test('a cut-off reading is still an error rather than a null reading', async () => {
   await assert.rejects(callStep5(readPrompt('data:image/jpeg;base64,AA=='), {
     apiKey: 'test-key', fetchImpl: async () => envelope('{"items":[', 'length')
