@@ -198,3 +198,9 @@
 - Changed: no further production changes; reran every audit regression and browser stand-in after all seven fixes.
 - Reason: the fixes share screen state, request cancellation, upload preparation, and text helpers, so the complete flows needed a final integration pass.
 - Retest: all five samples completed at 390, 820, and 1280 pixels with no browser errors or horizontal overflow. Separate Chromium stand-ins passed for missing names, Emma, slow reads, slow diagnosis, failed reads, failed checks, empty item lists, uploaded misfits, long handwriting, clock equations, and an oriented 12MP photo. `npm test` passed 50 of 50 tests; `git diff --check` was clean; no `design/`, `uji/`, or key files were tracked.
+
+## Part 2 second audit 1: every sentence
+
+- Changed: corrected the remaining singular-they case errors: “their rule”, “let them”, “tell them”, and “not them”. Removed the now-unused pronoun helpers.
+- Reason: the first language pass fixed gender assumptions but still used the subject form “they” where object or possessive forms were required.
+- Retest: the new copy regression failed on the four bad constructions and now passes. Read the rendered text of every reading, misfits, rule, flap, practice, and no-rule screen for all five samples at 390 and 1280 pixels; no gendered or mis-cased pronouns, undefined text, or name gaps remained. `npm test` passed 51 of 51 tests.

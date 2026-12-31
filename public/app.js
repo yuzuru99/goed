@@ -230,14 +230,6 @@ function renderReading() {
   focusMain();
 }
 
-function pronoun(name) {
-  return they.subject;
-}
-
-function possessive(name) {
-  return they.possessive;
-}
-
 async function startDiagnosis() {
   const controller = new AbortController();
   state.controller = controller;
@@ -273,7 +265,7 @@ function renderMisfits() {
   main.innerHTML = `
     <section aria-labelledby="misfits-title">
       <h1 id="misfits-title">One rule fits ${total - misfits.length} of ${escapeHtml(name)}’s ${total} answers.</h1>
-      <p class="lede">The other ${misfits.length === 1 ? 'one may' : `${misfits.length} may`} be our mistake, not ${pronoun(name)}. Look at what ${pronoun(name)} wrote and tell us.</p>
+      <p class="lede">The other ${misfits.length === 1 ? 'one may' : `${misfits.length} may`} be our mistake, not ${they.object}. Look at what ${they.subject} wrote and tell us.</p>
       <div class="misfit-grid">
         ${misfits.map((item, index) => {
           const readingIndex = state.reading.items.findIndex((reading) => reading.q === item.q);
@@ -408,8 +400,8 @@ function renderPractice() {
   printSheet.innerHTML = `<h1>Practice for ${escapeHtml(name)}</h1>${practice.map((item) => `<p class="print-question">${escapeHtml(item.q)} =</p>`).join('')}`;
   main.innerHTML = `
     <section aria-labelledby="practice-title">
-      <h1 id="practice-title">Three questions ${pronoun(name)} rule cannot survive</h1>
-      <p class="lede">${countUp ? `The two numbers are close together, so ${escapeHtml(name)} can check by counting up. Let ${pronoun(name)} find out that ${possessive(name)} answer is far too big. Do not tell ${pronoun(name)} first.` : `Let ${escapeHtml(name)} try these three questions. Each one exposes a different part of the rule. Do not give the answers first.`}</p>
+      <h1 id="practice-title">Three questions ${they.possessive} rule cannot survive</h1>
+      <p class="lede">${countUp ? `The two numbers are close together, so ${escapeHtml(name)} can check by counting up. Let ${they.object} find out that ${they.possessive} answer is far too big. Do not tell ${they.object} first.` : `Let ${escapeHtml(name)} try these three questions. Each one exposes a different part of the rule. Do not give the answers first.`}</p>
       <div class="panel practice-panel">
         ${practice.map((item) => `<article class="practice-row">
           <div class="practice-question">${escapeHtml(item.q)}</div>
@@ -446,7 +438,7 @@ function renderOutcome() {
       <section class="outcome-layout" aria-labelledby="outcome-title">
         <div class="reading-photo paper-frame"><img src="${escapeHtml(state.sample ? `/samples/${state.sample}.jpg` : state.image)}" alt="${escapeHtml(name)}’s homework page"></div>
         <div><h1 id="outcome-title">There is no single rule behind ${escapeHtml(name)}’s page.</h1>
-          <p class="lede">Goed tried several, and none of them gives all ${possessive(name)} answers. ${escapeHtml(name)}’s mistakes are off by a different amount each time, which looks more like guessing or rushing than a habit.</p>
+          <p class="lede">Goed tried several, and none of them gives all ${they.possessive} answers. ${escapeHtml(name)}’s mistakes are off by a different amount each time, which looks more like guessing or rushing than a habit.</p>
           <section class="panel advice-panel" aria-labelledby="advice-title"><h2 id="advice-title">What to do instead</h2><p>${escapeHtml(advice)}</p></section>
           <div class="button-row"><button class="button" type="button" data-action="home">Check another page</button><button class="button button-light" type="button" data-action="back-reading">Fix what it read</button></div>
         </div>
