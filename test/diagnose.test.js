@@ -1,0 +1,74 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { diagnose, applyAnswer } from '../lib/diagnose.js';
+
+const page = [
+  { q: '1 + 1', a: '3', unsure: false },
+  { q: '2 + 2', a: '5', unsure: false },
+  { q: '3 + 3', a: '7', unsure: false },
+  { q: '4 + 4', a: '9', unsure: false }
+];
+
+const proposals = [
+  { q: '5 + 5', right: '10', notice: 'Check the extra one.' },
+  { q: '6 + 6', right: '12', notice: 'Count without the extra one.' },
+  { q: '7 + 7', right: '14', notice: 'Compare with a direct count.' },
+  { q: '8 + 8', right: '16', notice: 'Look for the extra one again.' }
+];
+
+const good = {
+  rules: [{ rule: 'Add one after adding.', steps: ['Add the numbers.', 'Add one more.'], js: 's=>{let p=s.split(" + ");return String(Number(p[0])+Number(p[1])+1);}' }],
+  proposals
+};
+
+test('wrong replies are sent back until the third round fits', async () => {
+  let round = 0;
+  const result = await diagnose({
+    items: page,
+    step5: async () => (++round < 3 ? { rules: [{ rule: 'Wrong.', steps: [], js: 's=>"0"' }], proposals } : good)
+  });
+  assert.equal(result.outcome, 'fits');
+  assert.equal(result.rounds, 3);
+});
+
+test('the loop stops after four rounds', async () => {
+  let calls = 0;
+  const result = await diagnose({
+    items: page,
+    step5: async () => {
+      calls += 1;
+      return { rules: [{ rule: 'Wrong.', steps: [], js: 's=>"0"' }], proposals };
+    }
+  });
+  assert.equal(calls, 4);
+  assert.equal(result.rounds, 4);
+  assert.equal(result.outcome, 'none');
+});
+
+test('two fitting rules are separated by the guess and the answer drops one', async () => {
+  const add = 's=>{let p=s.split(" + ");return String(Number(p[0])+Number(p[1]));}';
+  const multiply = 's=>{let p=s.split(" + ");return String(Number(p[0])*Number(p[1]));}';
+  const fittingPage = [
+    { q: '1 + 1', a: '2', unsure: false },
+    { q: '2 + 2', a: '4', unsure: false },
+    { q: '3 + 3', a: '6', unsure: false },
+    { q: '4 + 4', a: '8', unsure: false }
+  ];
+  const result = await diagnose({
+    items: fittingPage,
+    step5: async () => ({
+      rules: [
+        { rule: 'Add.', steps: ['Add the numbers.'], js: add },
+        { rule: 'Multiply.', steps: ['Multiply the numbers.'], js: multiply }
+      ],
+      proposals: [{ q: '2 + 3', right: '5', notice: 'Add the amounts.' }]
+    })
+  });
+  assert.equal(result.outcome, 'fits');
+  assert.equal(result.rules.length, 2);
+  assert.notEqual(result.guess.child, result.rules[1].guess);
+  const answered = applyAnswer(result, result.rules[1].guess);
+  assert.equal(answered.holds, false);
+  assert.equal(answered.rules.length, 1);
+  assert.equal(answered.rules[0].rule, 'Add.');
+});

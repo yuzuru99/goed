@@ -1,0 +1,80 @@
+# Goed: what we build and when it is done
+
+Goed is for parents and teachers of children aged 6 to 11. They photograph one page of homework with short answers. Goed finds the one wrong rule behind the child's mistakes, proves it by guessing the child's next wrong answer, and gives three questions that make the child notice.
+
+The name: a child who writes "goed" instead of "went" is not careless. The child is following a rule.
+
+## How it works
+
+1. **Read.** Step 5 looks at the photo and returns every item with exactly what the child wrote, mistakes included.
+2. **Find.** Step 5 writes up to three candidate rules, each as a small function `s => text` that returns what this child would write.
+3. **Check.** Our own code runs each function on the page in a sandbox. What does not match goes back to Step 5, at most four rounds. The model never decides by itself that it is right.
+4. **Guess.** Step 5 proposes new items with their right answers. Our code runs the rule on them and picks one where the rule gives a wrong answer. When two rules are left, it picks an item on which they differ.
+5. **Practise.** Three items on which the wrong rule and the right answer are far apart, with a way for the child to notice it alone.
+
+## Outcomes for a page
+
+| Outcome | When | What the adult sees |
+|---|---|---|
+| `fits` | one rule gives every answer | the rule and the guess |
+| `nearly` | one rule gives at least two thirds of the answers and at most three do not fit | "One rule fits 7 of Noah's 9 answers", then the cut-out of each item that does not fit, with the readings that are possible |
+| `none` | no rule gives two thirds of the page | "There is no single rule behind this page", and what to do instead |
+| `right` | every answer is right | "Nothing to fix here" |
+| `unreadable` | fewer than four answers could be read | what to do for a better photo, and a way to type the answers |
+
+## Technical frame
+
+- Node 20 or newer. One server file with the built-in `http` module, plain JavaScript modules, plain HTML and CSS in the browser. No build step. The only runtime dependency is `quickjs-emscripten`.
+- Must work on Windows and on Linux. `npm install`, `npm test`, `npm start`.
+- Step 5 is called from the server only: `POST https://api.stepfun.ai/v1/chat/completions`, model `step-5`, key from the environment variable `STEP_API_KEY`. Photos go in as a base64 data URL with `detail: "high"` (the default `low` is too coarse for handwriting). Use `response_format: {"type":"json_object"}` and `reasoning_effort: "high"`.
+- The key never reaches the browser, a log or the repository. Photos are not stored.
+- Functions written by the model run in QuickJS with a time limit of 200 ms and a memory limit of 16 MB. They see nothing of Node: no `process`, no `require`, no `fetch`. A function that contains three or more of the page's own answers as literals is refused, because it remembers the page and explains nothing.
+
+## Files
+
+```
+server.js            http server, static files, the three routes
+lib/step5.js         one function that calls Step 5: timeout, one retry, clear errors
+lib/sandbox.js       runs a function on a list of items, safely
+lib/diagnose.js      the loop: find, check, send back what does not match, decide the outcome
+lib/questions.js     picks the guess and the three practice items
+lib/prompts.js       the texts for Step 5
+public/              index.html, app.js, style.css, samples/
+samples/*.json       recorded replies of Step 5 for the sample pages
+test/*.test.js       node --test
+```
+
+## Routes
+
+- `POST /api/read` with `{image}` or `{sample}` gives `{name, items: [{q, a, unsure}], subject}`
+- `POST /api/diagnose` with `{items, sample?}` gives `{outcome, rule, steps, js, misfits: [{q, a, maybe}], guess: {q, child, right}, practice: [{q, child, right, notice}], rounds}`
+- `POST /api/answer` with `{diagnosis, answer}` gives `{holds, message}`; when two rules were left, it drops the one that the answer rules out
+
+Every error comes back as `{error: {code, message}}` with a message an adult can act on.
+
+## Without a key
+
+The sample pages work without a key, from recorded replies of Step 5. The page then says "Saved reply from Step 5". Uploading an own photo without a key gives a clear message, never a crash. The checking code runs live in both cases.
+
+## Done when: part 1, the engine
+
+1. `npm test` passes on a fresh clone. The tests never call the network.
+2. For all five sample pages the outcome is as expected: Mia `fits`, Leo `fits`, Ada `fits`, Noah `nearly` with exactly the two items 19 + 27 and 39 + 37 as misfits, Sam `none`.
+3. An endless loop in a function ends within a second and counts as "does not match". `process`, `require` and `fetch` are undefined inside the sandbox.
+4. A function that lists the page's answers is refused.
+5. With a fake Step 5 that answers wrongly twice and correctly the third time, the loop ends with `fits` and `rounds: 3`. With one that never gets there, it stops after four rounds.
+6. A reply that is not JSON, a timeout, and the statuses 401, 402 and 429 each give their own clear message.
+7. The guess is always an item on which the rule gives a wrong answer and which is not on the page. The practice items are three different ones.
+8. When two rules fit the page, the guess separates them, and the child's answer drops the wrong one.
+
+## Done when: part 2, the screens
+
+1. The screens follow `design/`: start, check the reading, the misfits, the rule and the guess, practice, no single rule. They work at 390, 820 and 1280 pixels wide without sideways scrolling.
+2. The flap opens with the button and with the keyboard, and it respects reduced motion.
+3. An adult can correct every reading. A correction starts the check again.
+4. While Step 5 works, the page says what it is doing in plain words, and it can be stopped.
+5. "Print a page" prints only the three questions, without answers.
+
+## Done when: part 3, the comparison
+
+A command `npm run bench` prints, for the same pages, how many next wrong answers are predicted with Step 5 and with a fixed list of textbook mistakes without Step 5. It writes the numbers to `bench/results.md`.
