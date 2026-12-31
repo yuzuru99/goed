@@ -45,6 +45,24 @@ test('the loop stops after four rounds', async () => {
   assert.equal(result.outcome, 'none');
 });
 
+test('a nearly right first rule does not stop a later full rule', async () => {
+  let call = 0;
+  const near = {
+    rules: [{
+      rule: 'Add one, but miss the last item.',
+      steps: [],
+      js: 's=>{let p=s.split(" + ");return String(Number(p[0])+Number(p[1])+(s==="4 + 4"?0:1));}'
+    }],
+    proposals
+  };
+  const result = await diagnose({
+    items: page,
+    step5: async () => (++call === 1 ? near : good)
+  });
+  assert.equal(result.outcome, 'fits');
+  assert.equal(result.rounds, 2);
+});
+
 test('two fitting rules are separated by the guess and the answer drops one', async () => {
   const add = 's=>{let p=s.split(" + ");return String(Number(p[0])+Number(p[1]));}';
   const multiply = 's=>{let p=s.split(" + ");return String(Number(p[0])*Number(p[1]));}';

@@ -42,3 +42,9 @@
 - Test before: the new envelope test failed because `callStep5` returned `choices[0].message.content`'s envelope instead of the JSON object inside the message text.
 - Changed: parse the chat-completions envelope, require text content, and parse that text as JSON; updated successful fakes to use the real envelope shape.
 - Test after: `npm test` passed 22 of 22 tests.
+
+### 2. Do not stop at the first nearly-right rule
+
+- Test before: the new regression failed with `nearly` on round 1 even though round 2 contained a full rule.
+- Changed: keep the best nearly-right candidate while later rounds run; return `nearly` only after four rounds or when Step 5 has no better candidate.
+- Test after: `npm test` passed 23 of 23 tests; the new case now returns `fits` on round 2.
