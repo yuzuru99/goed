@@ -405,12 +405,12 @@ function equationSize(q) {
 }
 
 function wholeNumberSum(q) {
-  return /^\d+\s*\+\s*\d+$/.test(q);
+  return q.match(/^(\d+)\s*([+-]|x)\s*(\d+)$/);
 }
 
 function workedExample(item) {
-  const sum = item.q.match(/^(\d+)\s*\+\s*(\d+)$/);
-  if (sum) return `<span>${escapeHtml(sum[1])}</span><span>+ ${escapeHtml(sum[2])}</span><span class="worked-line">${escapeHtml(item.a)}</span>`;
+  const arithmetic = wholeNumberSum(item.q);
+  if (arithmetic) return `<span>${escapeHtml(arithmetic[1])}</span><span>${arithmetic[2]} ${escapeHtml(arithmetic[3])}</span><span class="worked-line">${escapeHtml(item.a)}</span>`;
   return `<span>${escapeHtml(item.q)}</span><span class="worked-line">${escapeHtml(item.a)}</span>`;
 }
 
