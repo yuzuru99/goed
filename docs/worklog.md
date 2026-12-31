@@ -462,10 +462,10 @@ Final validation: `npm test` passed 515 of 515 tests with no failures, skips, or
 - Test after: the new regressions failed first on the old markup, CSS, settlement result, and README; focused tests then passed 33 of 33. `npm test` passed 573 of 573. Two `npm run bench` runs produced byte-identical `bench/results.md` (SHA-256 `1550bccc97994813838b1bd3bb54cc65c1a46d34e87e9ba0b4e848b9602cd676`). Headless Chrome inspected `611 - 112`, `10:30 + 50`, and `611 + 112` at 1280 and 390 pixels: the requested cases stayed on one line, addition stood in columns at the required sizes, and there was no horizontal overflow or page exception. No live Step 5 call was made.
 - 2026-12-31: restored `+`, `-`, and `x` whole-number column examples through one shared check, with regressions for column and one-line cases; `npm test` passed 573 of 573 tests.
 
-## Final sealed photo run — 2026-12-31
-+
-+- Ran: the ten second-set photos through offline replay with both saved readings, the raw diagnosis, and a fresh diagnosis after an adult settled only marked answers; the textbook side received the perfect reading. No live calls were made.
-+- Numbers: 83 of 95 answers were read exactly; 13 were misread, 5 marked and 8 unmarked, with 7 right answers marked for nothing. From the photos, Step 5 predicted 80 of 100 next wrong answers with nobody looking and 90 of 100 after marked corrections; the textbook scored 100 of 100 both ways.
-+- Went wrong: `photo-28` had the same six lines misread by both readings because many digits were written back to front; none were marked, so no rule was found before or after the settlement pass. `photo-29` had six misread answers, five marked, and all 10 next answers were right after settlement. `photo-30` had one answer misread the same way by both readings, not marked, but the rule was found anyway.
-+- Cost: the ten photo rows in the report total $0.6671 by their displayed prices.
-+- Validation: `npm test` passed 574 of 574 tests; two offline `npm run bench` runs on the same sealed files produced byte-identical `bench/results.md`.
+## Final sealed photo run — 2027-01-01
+
+- Ran: `npm run bench:live` on 1 January 2027, right after the ten second-set photos were added: both readings of every photo, the diagnosis, and a second diagnosis where the adult's answers to the marked lines changed the page. Every reply was saved; the report comes from replaying them offline. The textbook side received the perfect reading.
+- Numbers: 83 of 95 answers were read exactly; 13 were misread, 5 marked and 8 unmarked, with 7 right answers marked for nothing. From the photos, Step 5 predicted 80 of 100 next wrong answers with nobody looking and 90 of 100 after marked corrections; the textbook scored 100 of 100 both ways.
+- Went wrong: `photo-28` had the same six lines misread by both readings because many digits were written back to front; none were marked, so no rule was found before or after the settlement pass. `photo-29` had six misread answers, five marked, and all 10 next answers were right after settlement. `photo-30` had one answer misread the same way by both readings, not marked, but the rule was found anyway.
+- Cost: the ten photo rows in the report total $0.6671 by their displayed prices.
+- Validation: `npm test` passed 574 of 574 tests; two offline `npm run bench` runs on the same sealed files produced byte-identical `bench/results.md`.

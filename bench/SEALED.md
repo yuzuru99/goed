@@ -8,6 +8,6 @@ These SHA-256 sums are recorded before the final answer key arrives, so the comp
 
 A second set is used because the first ten photos led to the two-reading change and are excluded from the final result.
 
-The pages were added after their sums in commit `f4defd5`. For the second photo set, the sums are pushed before the photos are added.
+The pages were added after their sums in commit `f4defd5`. The sums of the second photo set were pushed before the photos were added: the sums with commit `484f4d3`, the photos in `20a2c07`.
 
 The JPEG hashes are recorded per photo in `bench/photos.json`; live and replay runs verify them too.
