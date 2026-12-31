@@ -4,6 +4,8 @@ These SHA-256 sums are recorded before the final answer key arrives, so the comp
 
 - `bench/pages.json` `2743d126a1f664ff2a2425a2ddbeefaee7d78f4a5ea1c082ee55bd1e8b42bccf`
 - `bench/next.json` `8fe74945c203f4890eb633d120c32c8f474f409d0c15e19d9dc4d60b16c3441f`
-- `bench/photos.json` `465b499d21016f557fbf2a4f303816418a293caf3ff93886bf74ef14b369f5c7`
+- `bench/photos.json` `189eb1fd2a82f36a71c7420c855690bef2217002285f25a65c129b629abd16c7`
+
+A second set is used because the first ten photos led to the two-reading change and are excluded from the final result.
 
 The JPEG hashes are recorded per photo in `bench/photos.json`; live and replay runs verify them too.

@@ -56,7 +56,7 @@ test('offline benchmark works without a key and writes tables and costs', async 
     }
     const result = await runBenchmark({ benchDir: f.benchDir, hashes: f.hashes });
     assert.equal(result.step5.totals.common.hit, 1);
-    assert.match(result.markdown, /Next wrong answers/);
+    assert.match(result.markdown, /next wrong answers/i);
     assert.match(result.markdown, /Time.*tokens.*price/i);
     assert.match(result.markdown, /\$0\.001280/);
     assert.equal(await readFile(path.join(f.benchDir, 'results.md'), 'utf8'), result.markdown);
@@ -160,14 +160,16 @@ test('try mode asks about only two pages and one photo', async () => {
         const body = JSON.parse(options.body);
         if (body.response_format) {
           reads += 1;
-          const content = JSON.stringify({ name: '', subject: 'subtraction', items: f.pages[0].items });
+          const content = body.messages[0].content.startsWith('You copy')
+            ? JSON.stringify({ name: '', subject: 'subtraction', blank: [], items: f.photos[0].items.map((item) => ({ q: item.q, count: item.a.length, marks: item.a.split('').join(' '), unsure: false })) })
+            : JSON.stringify({ name: '', subject: 'subtraction', items: f.photos[0].items });
           return new Response(JSON.stringify({ choices: [{ message: { content }, finish_reason: 'stop' }], usage: {} }), { status: 200 });
         }
         rules += 1;
         return new Response(JSON.stringify({ choices: [{ message: { content: `\`\`\`json\n${JSON.stringify(rule)}\n\`\`\`` }, finish_reason: 'stop' }], usage: {} }), { status: 200 });
       }
     });
-    assert.equal(reads, 1);
+    assert.equal(reads, 2);
     assert.equal(rules, 6);
     assert.equal(await readFile(replyPath(f.repliesDir, 'p3', 1, 1), 'utf8').then(() => true, () => false), false);
     assert.equal(await readFile(readPath(f.repliesDir, 'photo2'), 'utf8').then(() => true, () => false), false);
@@ -278,6 +280,54 @@ test('photo diagnosis uses the subject returned by the reading call', async () =
     assert.equal(calls, beforeReplay);
     assert.equal(replay.incomplete.length, 0);
     assert.equal(replay.step5Photos.next.hit, 1);
+  } finally {
+    await rm(f.root, { recursive: true, force: true });
+  }
+});
+
+test('pages-only replay works while the second photo set is missing', async () => {
+  const f = await fixture();
+  try {
+    const request = rulesPrompt({ items: f.pages[0].items, subject: f.pages[0].subject, round: 1 });
+    const reply = { rules: [{ rule: 'Add two.', steps: [], js: 's=>{let p=s.split(" - ");return String(Number(p[0])-Number(p[1])+2);}' }], proposals: [] };
+    for (const question of [1, 2]) await saveReply(replyPath(f.repliesDir, 'p1', 1, question), { requestHash: requestHash(request), reply, usage: {}, elapsedMs: 1 });
+    await rm(path.join(f.benchDir, 'photos.json'));
+    const result = await runBenchmark({ benchDir: f.benchDir, hashes: f.hashes });
+    assert.equal(result.step5.totals.common.hit, 1);
+    assert.equal(result.photosPending, true);
+    assert.match(result.markdown, /second set: pending/i);
+  } finally {
+    await rm(f.root, { recursive: true, force: true });
+  }
+});
+
+test('live photo mode saves both readings and asks fresh questions after marked corrections', async () => {
+  const f = await fixture({ pageCount: 0, photoCount: 1 });
+  try {
+    const rule = { rules: [{ rule: 'Add two.', steps: [], js: 's=>{let p=s.split(" - ");return String(Number(p[0])-Number(p[1])+2);}' }], proposals: [] };
+    let reads = 0;
+    let rules = 0;
+    await runBenchmark({
+      benchDir: f.benchDir, hashes: f.hashes, live: true, apiKey: 'test-key',
+      fetchImpl: async (_, options) => {
+        const body = JSON.parse(options.body);
+        if (body.response_format) {
+          reads += 1;
+          const content = body.messages[0].content.startsWith('You copy')
+            ? JSON.stringify({ name: '', subject: 'subtraction', blank: [], items: [{ q: '51 - 23', count: 2, marks: '9 9', unsure: '99 or 32 for the answer' }, ...f.photos[0].items.slice(1).map((item) => ({ q: item.q, count: 2, marks: item.a.split('').join(' '), unsure: false }))] })
+            : JSON.stringify({ name: '', subject: 'subtraction', items: [{ q: '51 - 23', a: '99', unsure: '99 or 32 for the answer' }, ...f.photos[0].items.slice(1)] });
+          return new Response(JSON.stringify({ choices: [{ message: { content }, finish_reason: 'stop' }], usage: {} }), { status: 200 });
+        }
+        rules += 1;
+        return new Response(JSON.stringify({ choices: [{ message: { content: `\`\`\`json\n${JSON.stringify(rule)}\n\`\`\`` }, finish_reason: 'stop' }], usage: {} }), { status: 200 });
+      }
+    });
+    assert.equal(reads, 2);
+    assert.equal(rules, 6);
+    assert.ok(await readFile(readPath(f.repliesDir, 'photo1'), 'utf8'));
+    assert.ok(await readFile(path.join(f.repliesDir, 'photo1.copy.json'), 'utf8'));
+    assert.ok(await readFile(replyPath(f.repliesDir, 'photo1.corrected', 1, 1), 'utf8'));
+    assert.equal(await readFile(path.join(f.benchDir, 'results.md'), 'utf8').then((text) => /Misread.*marked/i.test(text)), true);
   } finally {
     await rm(f.root, { recursive: true, force: true });
   }

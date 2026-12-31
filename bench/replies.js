@@ -20,6 +20,10 @@ export function readPath(dir, id) {
   return path.join(dir, `${id}.read.json`);
 }
 
+export function copyPath(dir, id) {
+  return path.join(dir, `${id}.copy.json`);
+}
+
 export async function saveReply(file, record) {
   await mkdir(path.dirname(file), { recursive: true });
   const temporary = `${file}.${process.pid}.tmp`;

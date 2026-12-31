@@ -64,9 +64,36 @@ test('photo scoring reports exact misread unsure and uncorrected next answers', 
       { q: '42 - 21', a: '99', unsure: true }
     ] })
   });
-  assert.deepEqual(result.reading, { exact: 1, misread: 1, unsure: 1 });
+  assert.deepEqual(result.reading, { exact: 1, misread: 1, marked: 1, unmarked: 0, rightMarked: 0 });
   assert.equal(result.next.hit, 1);
   assert.equal(result.next.total, 2);
+  assert.equal(result.next.settledHit, 1);
+});
+
+test('only marked misreadings are settled from the key, with a fresh diagnosis', async () => {
+  const photos = [{ id: 'p', subject: 'addition', items: [
+    { q: '15 + 65', a: '710' }, { q: '24 + 46', a: '610' },
+    { q: '55 + 56', a: '1011' }, { q: '65 + 69', a: '1214' }
+  ], next: next('p') }];
+  const calls = [];
+  const result = await scorePhotos({
+    photos,
+    diagnose: async (page) => { calls.push(['raw', page.items]); return prediction('46'); },
+    diagnoseCorrected: async (page) => { calls.push(['settled', page.items]); return prediction('54'); },
+    read: async () => ({ items: [
+      { q: '15 + 65', a: '80', unsure: '80 or 710 for the answer' },
+      { q: '24 + 46', a: '70', unsure: false },
+      { q: '55 + 56', a: '1011', unsure: '1011 or 111 for the answer' },
+      { q: '65 + 69', a: '134', unsure: '134 or 1214 for the answer' }
+    ] })
+  });
+  assert.deepEqual(result.reading, { exact: 1, misread: 3, marked: 2, unmarked: 1, rightMarked: 1 });
+  assert.equal(calls.length, 2);
+  assert.deepEqual(calls[1][1].map((item) => item.a), ['710', '70', '1011', '1214']);
+  assert.ok(calls[1][1].every((item) => item.unsure === false));
+  assert.equal(result.pages[0].corrections, 2);
+  assert.equal(result.next.hit, 1);
+  assert.equal(result.next.settledHit, 1);
 });
 
 test('majority vote resolves equally fitting textbook rules', () => {
@@ -114,7 +141,7 @@ test('photo readings match by question text first and unmatched items are misrea
       { q: '42 - 21', a: '21' }, { q: '51 - 23', a: '28' }, { q: '64 - 32', a: '32' }
     ] })
   });
-  assert.deepEqual(result.reading, { exact: 2, misread: 1, unsure: 0 });
+  assert.deepEqual(result.reading, { exact: 2, misread: 1, marked: 0, unmarked: 1, rightMarked: 0 });
 });
 
 test('unmatched photo readings fall back to the first remaining position', async () => {
@@ -127,7 +154,7 @@ test('unmatched photo readings fall back to the first remaining position', async
       { q: '42 - 21', a: '21' }, { q: 'changed question', a: '28' }, { q: '35 - 14', a: '21' }
     ] })
   });
-  assert.deepEqual(result.reading, { exact: 1, misread: 2, unsure: 0 });
+  assert.deepEqual(result.reading, { exact: 1, misread: 2, marked: 0, unmarked: 2, rightMarked: 0 });
 });
 
 test('photo items without any remaining partner are misread', async () => {

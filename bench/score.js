@@ -79,15 +79,41 @@ export async function scorePages({ pages, keys, diagnose, stopOnError = false })
   return { pages: rows, claims, totals, errors };
 }
 
-export async function scorePhotos({ photos, diagnose, read, stopOnError = false }) {
-  const reading = { exact: 0, misread: 0, unsure: 0 };
+export function settleMarkedReadings(photo, actual) {
+  const items = (Array.isArray(actual?.items) ? actual.items : []).map((item) => ({ ...item }));
+  const remaining = new Set(items.map((_, index) => index));
+  let corrections = 0;
+  for (const expected of photo.items) {
+    let index = items.findIndex((item, candidate) => remaining.has(candidate) && item?.q === expected.q);
+    if (index < 0 && remaining.size) index = Math.min(...remaining);
+    if (index === undefined) continue;
+    remaining.delete(index);
+    const item = items[index];
+    if (!item?.unsure) continue;
+    if (item.q !== expected.q || item.a !== expected.a) corrections += 1;
+    items[index] = { ...item, q: expected.q, a: expected.a, unsure: false, alternatives: [] };
+  }
+  return { items, corrections };
+}
+
+async function nextScore(diagnosis, next) {
+  const predictions = await predictNext(diagnosis, next);
+  const answered = new Set(predictions.map((item) => item.q));
+  const missing = next.filter((item) => !answered.has(item.q)).map((item) => ({ q: item.q, expected: item.child, predicted: null }));
+  const misses = [...predictions, ...missing].filter((item) => item.predicted !== item.expected);
+  return { hit: next.length - misses.length, total: next.length, misses };
+}
+
+export async function scorePhotos({ photos, diagnose, diagnoseCorrected, read, stopOnError = false }) {
+  const reading = { exact: 0, misread: 0, marked: 0, unmarked: 0, rightMarked: 0 };
   const rows = [];
   const errors = [];
-  const next = { hit: 0, total: 0 };
+  const next = { hit: 0, total: 0, settledHit: 0 };
   for (const photo of photos) {
     const started = Date.now();
     let actual;
     let diagnosis;
+    let settled;
     try {
       actual = await read(photo);
       diagnosis = await diagnose({
@@ -95,6 +121,10 @@ export async function scorePhotos({ photos, diagnose, read, stopOnError = false 
         subject: actual?.subject || photo.subject,
         items: Array.isArray(actual?.items) ? actual.items : []
       });
+      const correction = settleMarkedReadings(photo, actual);
+      settled = correction.corrections && diagnoseCorrected
+        ? await diagnoseCorrected({ ...photo, subject: actual?.subject || photo.subject, items: correction.items })
+        : diagnosis;
     } catch (error) {
       if (stopOnError) throw new Error(`${photo.id}: ${error.message}`);
       errors.push(`${photo.id}: ${error.message}`);
@@ -102,29 +132,40 @@ export async function scorePhotos({ photos, diagnose, read, stopOnError = false 
     }
     const items = Array.isArray(actual?.items) ? actual.items : [];
     let exact = 0;
-    let misread = 0;
-    let unsure = 0;
+    let marked = 0;
+    let unmarked = 0;
+    let rightMarked = 0;
     const remaining = new Set(items.map((_, index) => index));
     for (const [position, expected] of photo.items.entries()) {
       let index = items.findIndex((item, candidate) => remaining.has(candidate) && item?.q === expected.q);
       if (index < 0 && remaining.has(position)) index = position;
       const item = index === undefined ? undefined : items[index];
       remaining.delete(index);
-      if (item?.q === expected.q && item?.a === expected.a) exact += 1;
-      else misread += 1;
+      if (item?.q === expected.q && item?.a === expected.a) {
+        exact += 1;
+        if (item.unsure) rightMarked += 1;
+      } else if (item?.unsure) marked += 1;
+      else unmarked += 1;
     }
-    misread += remaining.size;
-    unsure = items.filter((item) => item?.unsure).length;
+    unmarked += remaining.size;
+    const misread = marked + unmarked;
     reading.exact += exact;
     reading.misread += misread;
-    reading.unsure += unsure;
-    const predictions = await predictNext(diagnosis, photo.next || []);
-    const answered = new Set(predictions.map((item) => item.q));
-    const missing = (photo.next || []).filter((item) => !answered.has(item.q)).map((item) => ({ q: item.q, expected: item.child, predicted: null }));
-    const misses = [...predictions, ...missing].filter((item) => item.predicted !== item.expected);
-    next.hit += (photo.next || []).length - misses.length;
-    next.total += (photo.next || []).length;
-    rows.push({ id: photo.id, exact, misread, unsure, outcome: diagnosis.outcome, hit: (photo.next || []).length - misses.length, total: (photo.next || []).length, misses, elapsedMs: Date.now() - started });
+    reading.marked += marked;
+    reading.unmarked += unmarked;
+    reading.rightMarked += rightMarked;
+    const raw = await nextScore(diagnosis, photo.next || []);
+    const corrected = await nextScore(settled, photo.next || []);
+    next.hit += raw.hit;
+    next.settledHit += corrected.hit;
+    next.total += raw.total;
+    rows.push({
+      id: photo.id, exact, misread, marked, unmarked, rightMarked,
+      corrections: settleMarkedReadings(photo, actual).corrections,
+      outcome: diagnosis.outcome, hit: raw.hit, total: raw.total, misses: raw.misses,
+      settledOutcome: settled.outcome, settledHit: corrected.hit, settledMisses: corrected.misses,
+      elapsedMs: Date.now() - started
+    });
   }
   return { reading, next, pages: rows, errors };
 }

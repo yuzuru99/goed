@@ -413,3 +413,11 @@ Final validation: `npm test` passed 515 of 515 tests with no failures, skips, or
 - Reason: the reader had replaced `710`, `610`, `1011`, and `1214` with `80`, `70`, `111`, and `134`, erasing the child’s rule before diagnosis.
 - Test before: the new reader/comparator and route tests failed because the module did not exist; the source regression found no alternative-reading controls.
 - Test after: focused tests passed 42 of 42. Chromium at 390 px showed both alternatives on the yellow row; one tap adopted `80`, removed the mark, and caused no horizontal overflow. `npm test` passed 551 of 551 tests.
+
+## Job 2: archive the first photos and prepare the second set — 2026-12-31
+
+- Task: remove the used photos from the final comparison, seal the second set, and score both raw and adult-settled dual readings.
+- Changed: moved the ten JPEGs, `photos.json`, and every photo reply to `bench/first-photos/` with a README; recorded the supplied second-set hash; made photos optional for pages-only replay; saved reader and copyist replies separately in live mode through the app’s shared comparator; added marked/unmarked/false-mark reading counts and a separate corrected diagnosis when marked values change.
+- Reason: the first photos caused the reading change and must not influence the final result; the second set arrives only after this code is committed.
+- Test before: the new archive, pages-only, dual-save, and correction tests failed first (8 failures), including missing archive files and no fresh corrected diagnosis.
+- Test after: focused tests passed 36 of 36, `npm run bench` scored the 34 pages and printed `Second set: pending.`, and `npm test` passed 555 of 555 tests.

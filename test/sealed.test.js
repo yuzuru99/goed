@@ -7,8 +7,17 @@ test('the final inputs are sealed before they arrive', async () => {
   const text = await readFile(new URL('../bench/SEALED.md', import.meta.url), 'utf8');
   assert.equal(SEALED['pages.json'], '2743d126a1f664ff2a2425a2ddbeefaee7d78f4a5ea1c082ee55bd1e8b42bccf');
   assert.equal(SEALED['next.json'], '8fe74945c203f4890eb633d120c32c8f474f409d0c15e19d9dc4d60b16c3441f');
-  assert.equal(SEALED['photos.json'], '465b499d21016f557fbf2a4f303816418a293caf3ff93886bf74ef14b369f5c7');
+  assert.equal(SEALED['photos.json'], '189eb1fd2a82f36a71c7420c855690bef2217002285f25a65c129b629abd16c7');
   assert.match(text, /before.*answer key|answer key.*before/i);
+  assert.match(text, /second set/i);
+});
+
+test('the first photo set is archived outside the final result', async () => {
+  const { access } = await import('node:fs/promises');
+  await access(new URL('../bench/first-photos/photos.json', import.meta.url));
+  await access(new URL('../bench/first-photos/photos/photo-19.jpg', import.meta.url));
+  await access(new URL('../bench/first-photos/replies/photo-19.read.json', import.meta.url));
+  await assert.rejects(access(new URL('../bench/photos.json', import.meta.url)));
 });
 
 test('sealed verification accepts exact bytes and rejects changes', async () => {

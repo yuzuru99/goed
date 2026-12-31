@@ -48,7 +48,7 @@ function overview({ step5, textbook, step5Photos, textbookPhotos, metrics }) {
   ];
 }
 
-export function renderReport({ step5, textbook, step5Photos, textbookPhotos, metrics, incomplete, message }) {
+export function renderReport({ step5, textbook, step5Photos, textbookPhotos, metrics, incomplete, message, photosPending = false }) {
   if (message) return `# Goed comparison\n\n${message}\n`;
   const lines = [
     '# Goed comparison', '',
@@ -73,14 +73,23 @@ export function renderReport({ step5, textbook, step5Photos, textbookPhotos, met
     const kind = claim?.kind || other?.kind;
     lines.push(`| ${id} | ${kind} | ${claim?.outcome || 'missing'} | ${claim ? (claim.correct ? 'yes' : 'no') : '—'} | ${other?.outcome || 'missing'} | ${other ? (other.correct ? 'yes' : 'no') : '—'} |`);
   }
-  lines.push('', '## Photos', '',
-    '| Reading | Count |', '|---|---:|',
-    `| Exact | ${step5Photos.reading.exact} |`,
-    `| Misread | ${step5Photos.reading.misread} |`,
-    `| Marked unsure | ${step5Photos.reading.unsure} |`, '',
-    '| End-to-end, uncorrected | Step 5 | Textbook |', '|---|---:|---:|',
-    `| Next wrong answers | ${step5Photos.next.hit}/${step5Photos.next.total} (${percent(step5Photos.next.hit, step5Photos.next.total)}) | ${textbookPhotos.next.hit}/${textbookPhotos.next.total} (${percent(textbookPhotos.next.hit, textbookPhotos.next.total)}) |`, '',
-    'The textbook list cannot read a photo, so it was given the perfect reading.', '',
+  lines.push('', '## Photos', '');
+  if (photosPending) {
+    lines.push('Second set: pending.', '');
+  } else {
+    lines.push(
+      '| Reading | Count |', '|---|---:|',
+      `| Exact | ${step5Photos.reading.exact} |`,
+      `| Misread | ${step5Photos.reading.misread} |`,
+      `| Misread, marked | ${step5Photos.reading.marked} |`,
+      `| Misread, not marked | ${step5Photos.reading.unmarked} |`,
+      `| Right answers marked for nothing | ${step5Photos.reading.rightMarked} |`, '',
+      '| From the photo to next wrong answers | Step 5 | Textbook |', '|---|---:|---:|',
+      `| Nobody looking at the reading | ${step5Photos.next.hit}/${step5Photos.next.total} (${percent(step5Photos.next.hit, step5Photos.next.total)}) | ${textbookPhotos.next.hit}/${textbookPhotos.next.total} (${percent(textbookPhotos.next.hit, textbookPhotos.next.total)}) |`,
+      `| Adult settled only marked answers | ${step5Photos.next.settledHit}/${step5Photos.next.total} (${percent(step5Photos.next.settledHit, step5Photos.next.total)}) | ${textbookPhotos.next.settledHit}/${textbookPhotos.next.total} (${percent(textbookPhotos.next.settledHit, textbookPhotos.next.total)}) |`, '',
+      'The textbook list cannot read a photo, so it was given the perfect reading.', '');
+  }
+  lines.push(
     '## Per-page time, tokens, and price', '',
     'Step 5 price uses $1.00 per million input and $2.70 per million output tokens, thinking included. Time is the saved request wall time; textbook time is local checking time.', '',
     '| Page | Step 5 outcome | Step 5 score | Step 5 seconds | Input tokens | Output tokens | Reasoning tokens | Step 5 price | Textbook outcome | Textbook score | Textbook ms |',
@@ -132,7 +141,7 @@ export function renderReport({ step5, textbook, step5Photos, textbookPhotos, met
   for (const row of step5Photos.pages) {
     if (!row.misread) continue;
     wrong += 1;
-    lines.push(`- **${row.id} reading**: ${row.misread} misread answer(s), ${row.unsure} marked unsure; the uncorrected reading scored ${row.hit}/${row.total}.`);
+    lines.push(`- **${row.id} reading**: ${row.misread} misread answer(s), ${row.marked} marked and ${row.unmarked} not marked; the uncorrected reading scored ${row.hit}/${row.total}.`);
   }
   if (!wrong) lines.push('- None.');
   if (incomplete.length) lines.push('', '## Incomplete saved pages', '', ...incomplete.map((item) => `- ${item}`));
