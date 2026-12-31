@@ -78,7 +78,7 @@ test('a disagreement without a calculated right answer keeps the reader’s valu
 test('a line found by only one reading is kept and marked', () => {
   const result = compareReadings(reader([read('1 + 1', '3')]), copyist([]));
   assert.equal(result.items.length, 1);
-  assert.equal(result.items[0].unsure, 'only one of two readings found this line');
+  assert.equal(result.items[0].unsure, 'Only one of two readings found this line.');
 });
 
 test('an answer against a copyist blank is marked unsure', () => {
@@ -86,7 +86,7 @@ test('an answer against a copyist blank is marked unsure', () => {
     reader([read('757 - 570', '187')]), copyist([], ['757 - 570'])
   );
   assert.equal(result.items[0].a, '187');
-  assert.equal(result.items[0].unsure, 'only one of two readings found this line');
+  assert.equal(result.items[0].unsure, 'Only one of two readings found this line.');
 });
 
 test('one failed reading is used alone without a failure mark', async () => {

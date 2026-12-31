@@ -445,3 +445,11 @@ Final validation: `npm test` passed 515 of 515 tests with no failures, skips, or
 - Reason: the old normaliser split words such as `fox`, and one missing line shifted every later reading.
 - Test before: the new regressions failed on word splitting, shifted exact matches, marked fallback consuming unmarked items, phantom empty questions, worked-example wrapping, and the outdated wording/history.
 - Test after: `npm test` passed 567 of 567 tests. Two `npm run bench` runs produced byte-identical `bench/results.md`. Chromium visual verification was unavailable because the installed browser failed with `cannot change profile for the next exec call: Operation not permitted`; rendered-markup and CSS regressions pass.
+
+## Reading-screen reviewer fixes — 2026-12-31
+
+- Task: let an adult remove a line found by only one reading, and keep alternative selection from opening the phone keyboard.
+- Changed: capitalised the one-sided-reading note and added “This line is not on the page” beneath it. Removing the line preserves other edits and focuses the next question, or “Add a question” when no lines remain. Choosing an alternative now focuses the next open mark, or the main submit button when none remains.
+- Reason: a line absent from the page could leave an empty question that received its neighbour’s answer, while focusing the answer field after a tap opened the keyboard over the page.
+- Test before: the new regressions failed on the lower-case note and the missing next-mark helper/removal control.
+- Test after: focused tests passed 16 of 16 and `npm test` passed 570 of 570. Headless Chrome checked both interactions at 1280 and 390 pixels: the remove control was visible, focus moved to the next mark and then the main button, removal focused the next question, and neither width had horizontal overflow or page exceptions. No live Step 5 call was made.

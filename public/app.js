@@ -7,7 +7,7 @@ import { noRuleAdvice, whyExplanation } from './explanations.js';
 import { preparePhoto } from './photo.js';
 import { sampleMisfitPhoto } from './misfit-photo.js';
 import { diagnosisProgress } from './progress.js';
-import { answerAlternatives } from './reading.js';
+import { answerAlternatives, nextOpenReadingMark } from './reading.js';
 
 const main = document.querySelector('#main');
 const live = document.querySelector('#live');
@@ -108,6 +108,19 @@ main.addEventListener('click', async (event) => {
   if (button.dataset.action === 'back-reading') return renderReading();
   if (button.dataset.action === 'retry-read') return state.sample ? readSample() : readPhoto();
   if (button.dataset.action === 'retry-diagnosis') return startDiagnosis();
+  if (button.dataset.action === 'remove-reading' && button.dataset.readingIndex !== undefined) {
+    const form = main.querySelector('#reading-form');
+    state.reading.items = state.reading.items.map((item, index) => ({ ...item, q: form.elements[`question-${index}`].value.trim(), a: form.elements[`answer-${index}`].value.trim() }));
+    const index = Number(button.dataset.readingIndex);
+    state.reading.items.splice(index, 1);
+    renderReading();
+    const nextIndex = Math.min(index, state.reading.items.length - 1);
+    const target = nextIndex < 0
+      ? main.querySelector('[data-action="add-reading"]')
+      : main.querySelector(`#question-${nextIndex}`);
+    target?.focus();
+    return;
+  }
   if (button.dataset.action === 'use-reading-choice' && button.dataset.readingIndex !== undefined) {
     const index = Number(button.dataset.readingIndex);
     const item = state.reading.items[index];
@@ -121,7 +134,11 @@ main.addEventListener('click', async (event) => {
     input.removeAttribute('aria-describedby');
     row.querySelector('.reading-note')?.remove();
     row.querySelector('.reading-choices')?.remove();
-    input.focus();
+    const nextIndex = nextOpenReadingMark(state.reading.items, index);
+    const target = nextIndex === null
+      ? main.querySelector('#reading-form button[type="submit"]')
+      : main.querySelector(`.reading-item [data-reading-index="${nextIndex}"]`);
+    (target || main.querySelector('#reading-form button[type="submit"]')).focus();
     return;
   }
   if (button.dataset.action === 'add-reading') {
@@ -233,7 +250,7 @@ function renderReading() {
                 <label class="visually-hidden" for="answer-${index}">${escapeHtml(name)}’s answer to ${escapeHtml(item.q)}</label>
                 <input class="answer-input handwritten" id="answer-${index}" name="answer-${index}" value="${escapeHtml(item.a)}" autocomplete="off" required${item.unsure ? ` aria-describedby="reading-note-${index}"` : ''}>
               </div>
-              ${item.unsure ? `<div class="reading-note" id="reading-note-${index}">${escapeHtml(item.unsure)}</div>${choices.length > 1 ? `<div class="reading-choices" role="group" aria-label="Choose the reading for ${escapeHtml(item.q)}">${choices.map((choice) => `<button class="reading-choice" type="button" data-action="use-reading-choice" data-reading-index="${index}" data-choice="${escapeHtml(choice)}">${escapeHtml(choice)}</button>`).join('')}</div>` : ''}` : ''}
+              ${item.unsure ? `<div class="reading-note" id="reading-note-${index}">${escapeHtml(item.unsure)}</div>${choices.length > 1 ? `<div class="reading-choices" role="group" aria-label="Choose the reading for ${escapeHtml(item.q)}">${choices.map((choice) => `<button class="reading-choice" type="button" data-action="use-reading-choice" data-reading-index="${index}" data-choice="${escapeHtml(choice)}">${escapeHtml(choice)}</button>`).join('')}</div>` : ''}${item.unsure === 'Only one of two readings found this line.' ? `<button class="reading-remove" type="button" data-action="remove-reading" data-reading-index="${index}">This line is not on the page</button>` : ''}` : ''}
             </div>`;
             }).join('')}
           </div>

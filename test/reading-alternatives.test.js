@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from '../server.js';
-import { answerAlternatives } from '../public/reading.js';
+import { answerAlternatives, nextOpenReadingMark } from '../public/reading.js';
 import { readFile } from 'node:fs/promises';
 
 const envelope = (content) => new Response(JSON.stringify({
@@ -46,4 +46,30 @@ test('reading alternatives expose both values at the answer for one-tap correcti
   assert.match(app, /data-reading-index=/);
   assert.match(app, /aria-describedby=/);
   assert.match(css, /\.reading-note/);
+});
+
+test('a one-sided line can be removed instead of leaving an empty question', async () => {
+  const app = await readFile(new URL('../public/app.js', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../public/style.css', import.meta.url), 'utf8');
+  assert.match(app, /data-action="remove-reading"/);
+  assert.match(app, /This line is not on the page/);
+  assert.match(app, /state\.reading\.items\.splice\(index, 1\)/);
+  assert.match(css, /\.reading-remove/);
+});
+
+test('choosing an alternative moves focus to the next open mark or the main button', async () => {
+  const app = await readFile(new URL('../public/app.js', import.meta.url), 'utf8');
+  assert.match(app, /nextOpenReadingMark\(state\.reading\.items, index\)/);
+  assert.doesNotMatch(app, /input\.focus\(\);\n\s*return;\n\s*\}\n\s*if \(button\.dataset\.action === 'add-reading'\)/);
+});
+
+test('the next open reading mark skips settled lines and falls back to the main button', () => {
+  const items = [
+    { unsure: '80 or 710 for the answer' },
+    { unsure: false },
+    { unsure: 'Only one of two readings found this line.' },
+    { unsure: false }
+  ];
+  assert.equal(nextOpenReadingMark(items, 0), 2);
+  assert.equal(nextOpenReadingMark(items, 2), null);
 });
