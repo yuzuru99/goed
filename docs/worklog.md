@@ -210,3 +210,9 @@
 - Changed: replaced Noah’s estimated CSS crop with two exact cropped photos that include the complete question and answer. Uploaded photos now appear in a 250%-zoom, scrollable viewport so the adult can inspect the actual handwriting instead of a tiny whole page.
 - Reason: the old 39 + 37 crop cut off the answer, and an uploaded page was reduced to an unreadable thumbnail.
 - Retest: the new crop regression failed before the helper and assets existed and now passes. Chromium checked Noah and an uploaded page at 390 and 1280 pixels: both Noah crops contained the full question and answer, and uploaded photos rendered at least twice the viewport width with working scroll. `npm test` passed 53 of 53 tests.
+
+## Part 2 second audit 3: phone flap text
+
+- Changed: reduced the yellow flap’s phone font size and padding and set an explicit line height so the full label fits inside the 110 px flap.
+- Reason: “Our guess is under here” overflowed vertically at 390 pixels.
+- Retest: the new flap regression failed before the phone rule existed and now passes. Chromium measured the closed flap at 390 and 1280 pixels: the text stayed within the yellow box, with no horizontal or vertical scroll overflow. `npm test` passed 54 of 54 tests.
