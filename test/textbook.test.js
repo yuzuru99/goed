@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { textbook } from '../bench/textbook.js';
 import { runFunction } from '../lib/sandbox.js';
+import { diagnoseTextbook } from '../bench/textbook-adapter.js';
 import { secondPassExamples } from './textbook-examples.js';
 
 // Expected answers were worked out from each stated rule, not from another rule.
@@ -2150,5 +2153,22 @@ test('every function is self-contained in the QuickJS sandbox', async () => {
     assert.equal(run.ok, true, rule.id);
     assert.deepEqual(run.errors, [null, null], rule.id);
     assert.deepEqual(run.outputs, cases.map(([, expected]) => expected), rule.id);
+  }
+});
+
+test('the textbook side checks locally certain all-right pages before running rules', async () => {
+  const result = await diagnoseTextbook({ subject: 'subtraction', items: ['1 - 1', '2 - 1', '3 - 1', '4 - 1'].map((q) => ({ q, a: String(Number(q.split(' - ')[0]) - Number(q.split(' - ')[1])) })) });
+  assert.equal(result.outcome, 'right');
+});
+
+test('a subject without a textbook list stops the run', async () => {
+  await assert.rejects(diagnoseTextbook({ subject: 'unknown subject', items: [{ q: '1', a: '1' }] }), /no textbook list.*unknown subject/i);
+});
+
+test('every practice page and photo subject has a textbook list', async () => {
+  const read = async (name) => JSON.parse(await readFile(fileURLToPath(new URL(`../bench/practice/${name}.json`, import.meta.url)), 'utf8'));
+  const { pages, photos } = { pages: await read('pages'), photos: await read('photos') };
+  for (const page of [...pages, ...photos]) {
+    assert.ok(textbook.some((rule) => rule.subject === page.subject), `${page.id}: ${page.subject}`);
   }
 });

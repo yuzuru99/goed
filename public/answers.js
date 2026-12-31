@@ -35,3 +35,10 @@ export function calculateRight(q) {
 export function localAnswer(text) {
   return calculateRight(text) ?? pastTense[String(text).trim().toLowerCase()] ?? null;
 }
+
+export function allAnswersRight(items) {
+  return items.length > 0 && items.every((item) => {
+    const right = localAnswer(item.q);
+    return right !== null && item.a === right;
+  });
+}

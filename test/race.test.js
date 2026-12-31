@@ -69,8 +69,36 @@ test('allRight is refused where local arithmetic knows there is a wrong answer',
 
 test('allRight is accepted where local arithmetic cannot contradict it', async () => {
   const items = ['story', 'lady', 'cat', 'key'].map((q) => ({ q, a: `${q}s` }));
-  const result = await diagnose({ items, step5: async () => ({ allRight: true, rules: [], proposals: [] }) });
+  let calls = 0;
+  const result = await diagnose({ items, step5: async () => { calls += 1; return { allRight: true, rules: [], proposals: [] }; } });
   assert.equal(result.outcome, 'right');
+  assert.equal(calls, 2);
+});
+
+test('every locally confirmed right answer wins without asking Step 5', async () => {
+  const items = ['1 + 1', '2 + 2', '3 + 3', '4 + 4'].map((q) => ({ q, a: String(q[0] === '1' ? 2 : q[0] === '2' ? 4 : q[0] === '3' ? 6 : 8) }));
+  const result = await diagnose({ items, step5: async () => assert.fail('Step 5 should not be asked') });
+  assert.equal(result.outcome, 'right');
+  assert.equal(result.rounds, 0);
+});
+
+test('one allRight reply does not end the race', async () => {
+  const items = ['story', 'lady', 'cat', 'key'].map((q) => ({ q, a: `${q}s` }));
+  let calls = 0;
+  const result = await diagnose({ items, step5: async () => {
+    calls += 1;
+    return calls === 1 ? { allRight: true, rules: [] } : { rules: [] };
+  } });
+  assert.equal(calls, 2);
+  assert.equal(result.outcome, 'none');
+});
+
+test('a verified fitting rule beats allRight from the sibling question', async () => {
+  const items = ['story', 'lady', 'cat', 'key'].map((q) => ({ q, a: `${q}!` }));
+  const result = await diagnose({ items, step5: async (_, { question } = {}) => question === 1
+    ? { allRight: true, rules: [] }
+    : { rules: [{ rule: 'Add a mark.', steps: [], js: 's=>s+"!"' }] } });
+  assert.equal(result.outcome, 'fits');
 });
 
 test('the better nearly rule gets one feedback round and at most two rounds run', async () => {

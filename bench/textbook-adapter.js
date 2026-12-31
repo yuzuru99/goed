@@ -4,6 +4,9 @@ import { localAnswer } from '../lib/answers.js';
 
 export async function textbookCandidates(page) {
   if (!Array.isArray(page.items) || page.items.length < 4) return [];
+  if (!textbook.some((rule) => rule.subject === page.subject)) {
+    throw new Error(`No textbook list for subject "${page.subject}".`);
+  }
   const rules = textbook
     .filter((rule) => rule.subject === page.subject)
     .map((rule) => ({ rule: rule.rule, steps: [], js: `s=>(${rule.fn.toString()})(s)`, source: rule.source, id: rule.id }));
@@ -11,6 +14,9 @@ export async function textbookCandidates(page) {
 }
 
 export async function diagnoseTextbook(page) {
+  if (!textbook.some((rule) => rule.subject === page.subject)) {
+    throw new Error(`No textbook list for subject "${page.subject}".`);
+  }
   if (!Array.isArray(page.items) || page.items.length < 4) return { outcome: 'unreadable', candidates: [] };
   if (page.items.every((item) => {
     const right = localAnswer(item.q);
