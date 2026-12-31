@@ -80,7 +80,7 @@ test('feedback includes the candidate function and its actual outputs', async ()
 });
 
 test('a page of endless rules has a shared one-second budget', async () => {
-  const items = Array.from({ length: 10 }, (_, i) => ({ q: `${i} + 1`, a: `${i + 1}`, unsure: false }));
+  const items = Array.from({ length: 10 }, (_, i) => ({ q: `${i} + 1`, a: `${i + 2}`, unsure: false }));
   const started = Date.now();
   const result = await diagnose({
     items,
@@ -105,13 +105,13 @@ test('time waiting for Step 5 does not spend the sandbox budget', async () => {
 });
 
 test('two fitting rules are separated by the guess and the answer drops one', async () => {
-  const add = 's=>{let p=s.split(" + ");return String(Number(p[0])+Number(p[1]));}';
-  const multiply = 's=>{let p=s.split(" + ");return String(Number(p[0])*Number(p[1]));}';
+  const add = 's=>{let p=s.split(" + ");return String(Number(p[0])+Number(p[1])+(s==="2 + 2"?1:0));}';
+  const multiply = 's=>{let p=s.split(" + ");return String(Number(p[0])*Number(p[1])+(s==="2 + 2"?1:0));}';
   const fittingPage = [
     { q: '0 + 0', a: '0', unsure: false },
-    { q: '2 + 2', a: '4', unsure: false },
+    { q: '2 + 2', a: '5', unsure: false },
     { q: '0 + 0', a: '0', unsure: false },
-    { q: '2 + 2', a: '4', unsure: false }
+    { q: '2 + 2', a: '5', unsure: false }
   ];
   const result = await diagnose({
     items: fittingPage,

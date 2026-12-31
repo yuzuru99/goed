@@ -83,3 +83,15 @@ test('replay preserves a saved question failure without inventing a reply', asyn
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test('two cancelled saved questions are incomplete rather than a fabricated reply', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'goed-replies-'));
+  try {
+    for (const question of [1, 2]) {
+      await saveReply(replyPath(dir, 'page-1', 1, question), { requestHash: requestHash(request), cancelled: true });
+    }
+    await assert.rejects(replayQuestion(dir, 'page-1')(request, { question: 1 }), (error) => error.code === 'INCOMPLETE');
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

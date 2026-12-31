@@ -20,6 +20,9 @@ test('the README explains the workflow, Step 5 boundary, and comparison link', (
   assert.match(readme, /failed page|went wrong/i);
   assert.match(readme, /Two independent Step 5 questions/i);
   assert.match(readme, /at most two rounds/i);
+  assert.match(readme, /every answer.*right.*without asking Step 5/i);
+  assert.match(readme, /both replies/i);
+  assert.match(readme, /two pages at a time/i);
   assert.doesNotMatch(readme, /up to four rounds/i);
   assert.doesNotMatch(readme, /made-up fixture data/i);
 });

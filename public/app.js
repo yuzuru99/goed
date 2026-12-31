@@ -375,7 +375,7 @@ async function openFlap() {
   main.querySelector('#answer-value').setAttribute('aria-hidden', 'false');
   button.setAttribute('aria-expanded', 'true');
   button.hidden = true;
-  main.querySelector('#practice-button').hidden = false;
+  main.querySelector('#practice-button').hidden = !state.diagnosis.practice?.length;
   main.querySelector('#close-flap').hidden = false;
   const answer = main.querySelector('#child-answer').value.trim();
   if (answer) {
@@ -396,7 +396,7 @@ async function openFlap() {
   } else {
     main.querySelector('#answer-feedback').textContent = `Ask ${childName(state.reading.name)} first, then type what they wrote.`;
   }
-  main.querySelector('#practice-button').focus();
+  (state.diagnosis.practice?.length ? main.querySelector('#practice-button') : main.querySelector('#close-flap')).focus();
 }
 
 function closeFlap() {
@@ -410,24 +410,23 @@ function closeFlap() {
   button.focus();
 }
 
-function renderPractice() {
-  const name = childName(state.reading.name);
-  const practice = state.diagnosis.practice;
+export function renderPractice(practice = state.diagnosis.practice, reading = state.reading) {
+  const name = childName(reading.name);
   const countUp = practice.length === 3 && practice.every((item) => countUpSteps(item).length);
   document.title = `Practice for ${name} — Goed`;
   printSheet.innerHTML = `<h1>Practice for ${escapeHtml(name)}</h1>${practice.map((item) => `<p class="print-question">${escapeHtml(item.q)} =</p>`).join('')}`;
   main.innerHTML = `
     <section aria-labelledby="practice-title">
-      <h1 id="practice-title">Three questions ${they.possessive} rule cannot survive</h1>
-      <p class="lede">${countUp ? `The two numbers are close together, so ${escapeHtml(name)} can check by counting up. Let ${they.object} find out that ${they.possessive} answer is far too big. Do not tell ${they.object} first.` : `Let ${escapeHtml(name)} try these three questions. Each one exposes a different part of the rule. Do not give the answers first.`}</p>
-      <div class="panel practice-panel">
+      <h1 id="practice-title">${!practice.length ? 'No practice questions yet' : `${practice.length === 3 ? 'Three questions' : `${practice.length} practice ${practice.length === 1 ? 'question' : 'questions'}`} ${they.possessive} rule cannot survive`}</h1>
+      <p class="lede">${!practice.length ? 'We do not have new questions that test this rule yet. Ask for another example before using it for practice.' : countUp ? `The two numbers are close together, so ${escapeHtml(name)} can check by counting up. Let ${they.object} find out that ${they.possessive} answer is far too big. Do not tell ${they.object} first.` : `Let ${escapeHtml(name)} try ${practice.length === 3 ? 'these three questions' : 'this question'}. Do not give the answers first.`}</p>
+      ${practice.length ? `<div class="panel practice-panel">
         ${practice.map((item) => `<article class="practice-row">
           <div class="practice-question">${escapeHtml(item.q)}</div>
           <div class="practice-rule">Their rule gives <span class="handwritten">${escapeHtml(item.child)}</span></div>
           <div class="practice-check">${countUp ? countUpMarkup(item) : `<p>${escapeHtml(item.notice)}</p>`}</div>
         </article>`).join('')}
-      </div>
-      <div class="practice-footer"><p>${whyExplanation({ name, subject: state.reading.subject, practice })}</p><div class="button-row"><button class="button" type="button" data-action="print">Print a page for ${escapeHtml(name)}</button><button class="button button-light" type="button" data-action="home">Check another page</button></div></div>
+      </div>` : ''}
+      <div class="practice-footer"><p>${whyExplanation({ name, subject: reading.subject, practice })}</p>${practice.length ? `<div class="button-row"><button class="button" type="button" data-action="print">Print a page for ${escapeHtml(name)}</button><button class="button button-light" type="button" data-action="home">Check another page</button></div>` : ''}</div>
     </section>`;
   focusMain();
 }

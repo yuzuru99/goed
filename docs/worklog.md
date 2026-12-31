@@ -72,9 +72,7 @@
 - Test before: the new 10-item, 3-rule, 4-round endless-loop test took 24,186 ms and failed the 1.5-second limit.
 - Changed: give the whole diagnosis one one-second sandbox budget, share it with question checking, cap each QuickJS call by the remaining budget, and yield between items so other requests can run.
 - Test after: `npm test` passed 27 of 27 tests; the endless page completed in about 1,001 ms.
-+- Test after: `npm test` passed 27 of 27 tests; the endless page completed in about 1,001 ms.
-+- Interaction check: a later regression showed that wall-clock time waiting for Step 5 was spending the sandbox budget. Before the fix, a 1.1-second fake reply ended as `none`; after tracking remaining sandbox time instead of a wall-clock deadline, the same page returned `fits`. The full suite then passed 33 of 33 tests.
-*** End Patch
+- Interaction check: a later regression showed that wall-clock time waiting for Step 5 was spending the sandbox budget. Before the fix, a 1.1-second fake reply ended as `none`; after tracking remaining sandbox time instead of a wall-clock deadline, the same page returned `fits`. The full suite then passed 33 of 33 tests.
 
 ### 7. Longer Step 5 timeout
 
@@ -105,8 +103,7 @@
 - Test before: the new Ada regression failed because the recorded reply still named `10:20 + 35` as a slip.
 - Changed: removed that slip from `samples/ada.json` and removed the outdated claim from the worklog.
 - Test after: pending full-suite run.
-+- Test after: `npm test` passed 32 of 32 tests; Ada has no slip and all ten answers match.
-*** End Patch
+- Test after: `npm test` passed 32 of 32 tests; Ada has no slip and all ten answers match.
 
 ## Part 2, step 1: start screen and shared shell
 
@@ -362,3 +359,33 @@ The two single replies that failed: one said that everything is right about a pa
 - Reason: the old list was thin outside subtraction, and a public comparison needs the opponent to cover carrying, borrowing, place value, zero, rollover, fraction and word meanings, and overgeneral spelling rules as well as the observed practice mistakes.
 - Test before: the catalog had 162 mistakes; the initial full run passed 302 of 303 tests, with one unrelated pre-existing `bench-run.test.js` failure.
 - Test after: `node --test test/textbook.test.js` passed 373 of 373 before the final source/count regressions; final `npm test` passed 488 of 488, including two hand-worked examples per function, no-throw and thirty-item separation checks for every subject, count floors, checked source labels, and QuickJS self-containment. `git diff --check` was clean.
+
+## Browser and benchmark review fixes — 2026-12-31
+
+1. **Task:** make the real browser dependency graph reachable without exposing `lib/`. **Change:** moved the shared answer keys to `public/answers.js`, kept `lib/answers.js` as a server-side re-export, and added a server crawl from `index.html` through scripts, stylesheets, imports, fonts, and images. **Reason:** the browser mistake was real: `public/reasoning.js` imported `../lib/answers.js`, so the browser requested `/lib/answers.js`, received 404, and ran none of the app code; Node-only tests could not catch it. **Test before:** the new crawl failed at `/lib/answers.js` with 404. **Test after:** the complete graph returned 200 with the expected MIME types, while `/lib/diagnose.js` remained 404.
+
+2. **Task:** stop a single uncertain “all right” reply from ending the race. **Change:** locally confirmed all-right pages return `right` with zero Step 5 calls; otherwise both replies must agree on `allRight`, and any verified fitting rule beats that claim. The textbook side uses the same local shortcut, fit threshold, and nearly threshold. **Test before:** one `allRight` reply won immediately and the local all-right page still called Step 5. **Test after:** zero-call local success, two-call agreement, and fitting-rule precedence tests pass.
+
+3. **Task:** parse useful rules replies without a fence. **Change:** use the last fenced block when present; otherwise use the last complete JSON object, respecting nested objects and quoted braces. **Test before:** unfenced JSON and a complete object before an incomplete tail both returned empty rules. **Test after:** both parse correctly and the last fenced block still takes precedence.
+
+4. **Task:** use identical first checks and thresholds on both comparison sides. **Change:** both sides use `allAnswersRight`, `nearlyThreshold`, and the same three-misfit limit; a subject without a textbook list throws instead of scoring zero. **Test before:** the textbook side lacked the local shortcut and silently accepted an unknown subject. **Test after:** parity, unknown-subject rejection, and practice subject-coverage tests pass.
+
+5. **Task:** keep photo denominators and reading matches honest. **Change:** `next.total` always counts the photo's expected next questions; readings match by question text first, then the same remaining position, with unmatched items misread. **Test before:** `none` and `right` photos had a zero next denominator, and reordered or missing readings shifted later comparisons. **Test after:** totals and reorder/omission/extra-item tests pass.
+
+6. **Task:** do not erase a tied textbook prediction. **Change:** a tied vote keeps the first equally fitting rule's answer; a strict majority still wins. **Test before:** two tied answers produced `null`. **Test after:** tie-order and majority tests pass.
+
+7. **Task:** isolate textbook function budgets and failures. **Change:** each textbook function gets its own 1000 ms budget; refusal or throwing stops the run with the page and rule reason. **Test before:** two slow functions shared one budget and thrown/refused functions were silently scored. **Test after:** both slow functions complete, and refusal, throw, and unknown-subject run failures name the cause.
+
+8. **Task:** use the allowed live concurrency. **Change:** live pages run two at a time, allowing four question requests in flight. **Test before:** the peak was two requests. **Test after:** the concurrency regression reaches four and the limiter tests still pass.
+
+9. **Task:** report cancellations and the textbook photo advantage. **Change:** cancelled questions are saved and counted below the token/price table with a billing caveat; the photo table states that the textbook cannot read a photo and received the perfect reading. **Test before:** no cancellation record or report sentence existed. **Test after:** cancellation count, report wording, and photo-note tests pass.
+
+10. **Task:** add the requested report overview. **Change:** the report opens with perfect rule predictions, correct no-rule/all-right claims, and median/longest page time for both sides. **Test before:** the report began directly with exact-answer totals. **Test after:** the overview values and its position are regression-tested.
+
+11. **Task:** preserve sealed bytes on Windows. **Change:** added `.gitattributes` with `bench/** -text` and a Git attribute regression. **Test before:** `.gitattributes` was missing. **Test after:** Git reports `text: unset` for benchmark JSON and JPEG paths.
+
+12. **Task:** handle a fitting rule with no next question. **Change:** `renderRule` shows “No new question yet” and asks for another example instead of reading `guess.q`; the normal flap remains when a guess exists. **Test before:** the rendered rule view threw on `guess.q`. **Test after:** empty and normal guess views pass.
+
+13. **Task:** audit today's changes as a stranger. **Change:** removed worklog patch artifacts, updated README/spec promises, corrected two all-right test fixtures, made cancellation counts survive resume, made two cancelled replies fail immediately as incomplete, and made practice wording/actions match the actual question count. **Reason:** the old text still promised bare fenced-only JSON, one-reply certainty, three practice questions, and no cancellation accounting. **Test before:** documentation assertions failed, resume erased the cancellation count, and empty practice rendered “Three questions”. **Test after:** focused documentation, replay, resume, and practice-view tests pass; final full-suite result is recorded below.
+
+Final validation: `npm test` passed 515 of 515 tests with no failures, skips, or cancellations. A real headless Chromium walk loaded the start screen, clicked Mia's saved sample, submitted the reading, and reached “Mia's rule” with the `83 - 57 = 34` guess; `/answers.js` returned 200, there were no page exceptions, and the rendered screenshot was inspected. `git diff --check` was clean. No live Step 5 request was made.

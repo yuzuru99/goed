@@ -241,7 +241,13 @@ test('a cancelled live question is saved and counted in the report', async () =>
     });
     assert.equal(result.metrics.get('p1').cancelled, 1);
     assert.match(result.markdown, /1 question was cancelled;.*may bill/i);
-    assert.match(await readFile(replyPath(f.repliesDir, 'p1', 1, 2), 'utf8'), /"cancelled": true/);
+    const records = await Promise.all([1, 2].map((question) => readFile(replyPath(f.repliesDir, 'p1', 1, question), 'utf8').then(JSON.parse)));
+    assert.equal(records.filter((record) => record.cancelled).length, 1);
+    const resumed = await runBenchmark({
+      benchDir: f.benchDir, hashes: f.hashes, live: true, apiKey: 'test-key',
+      fetchImpl: async () => new Response(JSON.stringify({ choices: [{ message: { content: `\`\`\`json\n${JSON.stringify(reply)}\n\`\`\`` }, finish_reason: 'stop' }], usage: {} }), { status: 200 })
+    });
+    assert.equal(resumed.metrics.get('p1').cancelled, 1, 'resuming must not erase the cancelled question');
   } finally {
     await rm(f.root, { recursive: true, force: true });
   }

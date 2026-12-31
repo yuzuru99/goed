@@ -45,10 +45,10 @@ async function savedFiles(repliesDir) {
 
 function savedRecord(file, prompt) {
   return loadReply(file).then((record) => {
-    if (record?.cancelled) return null;
     if (record && record.requestHash !== requestHash(prompt)) {
       throw Object.assign(new Error(`Saved reply ${path.basename(file)} does not match the current prompt. Run bench:live again.`), { code: 'STALE_REPLY' });
     }
+    if (record?.cancelled) return null;
     return record;
   });
 }
@@ -82,6 +82,7 @@ function liveQuestion(repliesDir, id, page, { apiKey, fetchImpl, retryDelayMs })
   return async (request, options = {}) => {
     const prompt = rulesPrompt({ ...request, subject: page.subject, image: page.image });
     const file = path.join(repliesDir, `${id}.r${request.round}.q${options.question}.json`);
+    const previous = await loadReply(file);
     const saved = await savedRecord(file, prompt);
     if (saved) {
       if (saved.error) {
@@ -91,15 +92,16 @@ function liveQuestion(repliesDir, id, page, { apiKey, fetchImpl, retryDelayMs })
       }
     }
     const startedAt = Date.now();
+    const cancelledQuestions = previous?.cancelledQuestions ?? (previous?.cancelled ? 1 : 0);
     try {
       const detail = await callStep5Detailed(prompt, {
         apiKey, fetchImpl, signal: options.signal, retryDelayMs, maxAttempts: 6
       });
-      await saveReply(file, { requestHash: requestHash(prompt), ...detail, startedAt, finishedAt: Date.now() });
+      await saveReply(file, { requestHash: requestHash(prompt), ...detail, cancelledQuestions, startedAt, finishedAt: Date.now() });
       return detail.reply;
     } catch (error) {
-      if (error.name === 'AbortError') await saveReply(file, { requestHash: requestHash(prompt), cancelled: true, startedAt, finishedAt: Date.now() });
-      else await saveReply(file, { requestHash: requestHash(prompt), error: { code: error.code || 'STEP5', message: error.message }, startedAt, finishedAt: Date.now() });
+      if (error.name === 'AbortError') await saveReply(file, { requestHash: requestHash(prompt), cancelled: true, cancelledQuestions: cancelledQuestions + 1, startedAt, finishedAt: Date.now() });
+      else await saveReply(file, { requestHash: requestHash(prompt), error: { code: error.code || 'STEP5', message: error.message }, cancelledQuestions, startedAt, finishedAt: Date.now() });
       throw error;
     }
   };
@@ -153,7 +155,7 @@ async function pageMetrics(repliesDir, id, files) {
     sum.output += usage.completion_tokens || usage.output_tokens || 0;
     sum.reasoning += usage.completion_tokens_details?.reasoning_tokens || usage.reasoning_tokens || 0;
     return sum;
-  }, { elapsedMs, input: 0, output: 0, reasoning: 0, cancelled: records.filter((record) => record.cancelled).length });
+  }, { elapsedMs, input: 0, output: 0, reasoning: 0, cancelled: records.reduce((sum, record) => sum + (record.cancelledQuestions ?? (record.cancelled ? 1 : 0)), 0) });
 }
 
 export async function runBenchmark({

@@ -1,6 +1,6 @@
 # Goed
 
-Goed helps **parents and teachers of children aged 6–11** understand the rule behind a mistake in short-answer homework. A child who writes “goed” instead of “went” may be following a rule, not being careless. Goed looks for that rule, predicts the child's next wrong answer, and gives three questions that help the child notice the pattern.
+Goed helps **parents and teachers of children aged 6–11** understand the rule behind a mistake in short-answer homework. A child who writes “goed” instead of “went” may be following a rule, not being careless. Goed looks for that rule, predicts the child's next wrong answer when a new test question is available, and gives up to three practice questions that help the child notice the pattern.
 
 ![The Goed misfits screen, showing two of Noah’s answers beside their close-up photos](docs/goed-app.png)
 
@@ -10,17 +10,17 @@ Goed helps **parents and teachers of children aged 6–11** understand the rule 
 
 1. **Read the page.** Step 5 reads a homework photo and records each question and the child's exact answer, including mistakes.
 2. **Find candidate rules.** Two independent Step 5 questions work through the page on paper and propose up to three rules each, written as small `s => text` functions that predict what the child would write.
-3. **Check the rules.** Goed runs those functions in a QuickJS sandbox and compares their outputs with the page. The first rule confirmed on every item wins and cancels the other question. Otherwise the better nearly-right rule goes back for feedback, with two questions again, for at most two rounds; the model cannot simply declare itself correct.
+3. **Check the rules.** Goed runs those functions in a QuickJS sandbox and compares their outputs with the page. The first rule confirmed on every item wins and cancels the other question. Otherwise the better nearly-right rule goes back for feedback, with two questions again, for at most two rounds. An “all right” claim needs both replies when local code cannot check every answer, and a verified fitting rule always beats that claim.
 4. **Make a testable guess.** Goed chooses a new question where a candidate rule gives a wrong answer. When two rules fit, it chooses a question on which their predictions differ.
-5. **Practise.** Three questions expose the difference between the rule and the correct approach, with a prompt that helps the child notice it independently.
+5. **Practise.** Up to three questions expose the difference between the rule and the correct approach, with a prompt that helps the child notice it independently.
 
-Goed reports whether a rule fits, nearly fits, does not fit, or whether the page is already correct or unreadable. Arithmetic, decimal, and clock answer keys are also checked locally.
+Goed reports whether a rule fits, nearly fits, does not fit, or whether the page is already correct or unreadable. Arithmetic, decimal, clock, and known past-tense answer keys are also checked locally. When every answer is locally calculable and every answer is right, Goed returns `right` without asking Step 5.
 
 **What only Step 5 can do:** read the handwriting in a photo, propose candidate rules, and propose new questions. Goed’s own code checks every rule, enforces sandbox limits, verifies known answer keys, and chooses the guess and practice items. The API key stays on the server and is never sent to the browser. Photos are not stored.
 
 ## Comparison
 
-The benchmark gives Step 5 and a fixed list of published textbook mistakes the same page-only input, sandbox, and fit thresholds. It then checks how many new wrong answers each side predicts exactly.
+The benchmark gives Step 5 and a fixed list of published textbook mistakes the same page-only input, sandbox, and fit thresholds. It then checks how many new wrong answers each side predicts exactly. The textbook list cannot read a photo, so the photo comparison gives it the perfect reading and says so in the report.
 
 | Measure | Result |
 |---|---|
@@ -83,7 +83,7 @@ npm run bench:try
 npm run bench:live
 ```
 
-`bench:try` asks about two pages and one photo. `bench:live` asks about all pages and photos, reuses anything the try run already saved, saves every reply immediately, and resumes after an interruption.
+`bench:try` asks about two pages and one photo. `bench:live` asks about all pages and photos two pages at a time, reuses anything the try run already saved, saves every reply immediately, and resumes after an interruption. The report counts cancelled questions and notes that the service may bill tokens written before cancellation.
 
 ## Who made what
 

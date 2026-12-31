@@ -8,7 +8,7 @@ test('screen copy uses they, them, and their in the correct grammatical roles', 
   assert.doesNotMatch(source, /Let \$\{pronoun\(name\)\} find out/);
   assert.doesNotMatch(source, /Do not tell \$\{pronoun\(name\)\} first/);
   assert.doesNotMatch(source, /not \$\{pronoun\(name\)\}/);
-  assert.match(source, /Three questions \$\{they\.possessive\} rule/);
+  assert.match(source, /\$\{they\.possessive\} rule cannot survive/);
   assert.match(source, /Let \$\{they\.object\} find out/);
   assert.match(source, /Do not tell \$\{they\.object\} first/);
   assert.match(source, /not \$\{they\.object\}/);

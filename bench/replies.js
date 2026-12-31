@@ -47,7 +47,7 @@ export function replayQuestion(dir, id) {
       return saved.reply;
     }
     const sibling = await loadReply(replyPath(dir, id, request.round, options.question === 1 ? 2 : 1));
-    if (!sibling) throw Object.assign(new Error(`No saved replies for ${id} round ${request.round}.`), { code: 'INCOMPLETE' });
+    if (!sibling || sibling.cancelled) throw Object.assign(new Error(`No saved replies for ${id} round ${request.round}.`), { code: 'INCOMPLETE' });
     return new Promise((_, reject) => {
       if (options.signal?.aborted) {
         reject(new DOMException('Cancelled saved question', 'AbortError'));
