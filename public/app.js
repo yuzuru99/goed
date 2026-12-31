@@ -76,6 +76,22 @@ main.addEventListener('click', async (event) => {
     state.image = null;
     await readSample();
   }
+  if (button.dataset.misfit !== undefined && button.dataset.choice) {
+    const item = state.diagnosis.misfits[Number(button.dataset.misfit)];
+    const changes = /second number/i.test(item.maybe || '')
+      ? { q: item.q.replace(/\d+$/, button.dataset.choice) }
+      : { a: button.dataset.choice };
+    updateReading(item.q, changes);
+    await startDiagnosis();
+    return;
+  }
+  if (button.dataset.action === 'something-else') {
+    main.querySelector(`#correction-${button.dataset.misfit}`).hidden = false;
+    main.querySelector(`#correction-question-${button.dataset.misfit}`).focus();
+    return;
+  }
+  if (button.dataset.action === 'show-rule') return renderRule();
+  if (button.dataset.action === 'back-reading') return renderReading();
   if (button.dataset.action === 'home' || button.dataset.action === 'cancel') {
     stopChecking();
     focusMain();
@@ -157,7 +173,11 @@ function renderReading() {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
-    state.reading.items = state.reading.items.map((item, index) => ({ ...item, q: form.elements[`question-${index}`].value.trim(), a: form.elements[`answer-${index}`].value.trim(), unsure: false }));
+    state.reading.items = state.reading.items.map((item, index) => {
+      const q = form.elements[`question-${index}`].value.trim();
+      const a = form.elements[`answer-${index}`].value.trim();
+      return { ...item, q, a, unsure: q === item.q && a === item.a ? item.unsure : false };
+    });
     startDiagnosis();
   });
   focusMain();
@@ -187,6 +207,59 @@ function renderDiagnosis() {
   if (state.diagnosis.outcome === 'nearly') return renderMisfits();
   if (state.diagnosis.outcome === 'fits') return renderRule();
   renderOutcome();
+}
+
+function renderMisfits() {
+  const { name } = state.reading;
+  const misfits = state.diagnosis.misfits;
+  const total = state.reading.items.length;
+  document.title = `Review ${name}’s uncertain answers — Goed`;
+  main.innerHTML = `
+    <section aria-labelledby="misfits-title">
+      <h1 id="misfits-title">One rule fits ${total - misfits.length} of ${escapeHtml(name)}’s ${total} answers.</h1>
+      <p class="lede">The other ${misfits.length === 1 ? 'one may' : `${misfits.length} may`} be our mistake, not ${pronoun(name)}. Look at what ${pronoun(name)} wrote and tell us.</p>
+      <div class="misfit-grid">
+        ${misfits.map((item, index) => {
+          const readingIndex = state.reading.items.findIndex((reading) => reading.q === item.q);
+          const choices = String(item.maybe || '').match(/\d+/g) || [];
+          const title = /second number/i.test(item.maybe || '') ? 'What is the second number?' : /answer/i.test(item.maybe || '') ? 'What is his answer?' : `What did ${escapeHtml(name)} write?`;
+          return `<article class="panel misfit-card">
+            <div class="misfit-crop" role="img" aria-label="Close-up of ${escapeHtml(item.q)}" style="${cropStyle(readingIndex)}"></div>
+            <div class="misfit-question"><h2>${title}</h2><div class="choice-list">
+              ${choices.map((choice) => `<button class="choice" type="button" data-misfit="${index}" data-choice="${escapeHtml(choice)}">${escapeHtml(choice)}</button>`).join('')}
+              <button class="choice" type="button" data-action="something-else" data-misfit="${index}">Something else</button>
+            </div><form class="correction-form" id="correction-${index}" hidden>
+              <label for="correction-question-${index}">Question</label><input id="correction-question-${index}" value="${escapeHtml(item.q)}">
+              <label for="correction-answer-${index}">${escapeHtml(name)}’s answer</label><input id="correction-answer-${index}" value="${escapeHtml(item.a)}">
+              <button class="button" type="submit">Check these readings</button>
+            </form></div>
+          </article>`;
+        }).join('')}
+      </div>
+      <div class="misfit-actions"><button class="button" type="button" data-action="show-rule">Show me the rule</button><button class="text-button" type="button" data-action="show-rule">You can also skip this.</button><button class="text-button" type="button" data-action="back-reading">Fix another reading</button></div>
+    </section>`;
+  main.querySelectorAll('.correction-form').forEach((form) => form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const index = Number(form.id.split('-')[1]);
+    const item = state.diagnosis.misfits[index];
+    updateReading(item.q, { q: form.elements[0].value.trim(), a: form.elements[1].value.trim() });
+    startDiagnosis();
+  }));
+  focusMain();
+}
+
+function cropStyle(index) {
+  if (state.sample !== 'noah' || index < 0) return `background-image:url('${state.sample ? `/samples/${state.sample}.jpg` : state.image}');background-size:cover;background-position:center`;
+  const column = index % 3;
+  const row = Math.floor(index / 3);
+  const left = column === 0 ? 0 : column === 1 ? -200 : -400;
+  const top = -20 - row * 180;
+  return `background-image:url('/samples/noah.jpg');background-size:600px auto;background-position:${left}px ${top}px`;
+}
+
+function updateReading(oldQuestion, changes) {
+  const index = state.reading.items.findIndex((item) => item.q === oldQuestion);
+  if (index >= 0) state.reading.items[index] = { ...state.reading.items[index], ...changes, unsure: false };
 }
 
 function renderOutcome() {

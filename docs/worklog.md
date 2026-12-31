@@ -119,3 +119,9 @@
 - Changed: added the reading screen with the original page, editable question and answer fields, yellow uncertain answers, upload previews, and a fresh diagnosis on submit. Added plain-language progress with a working stop button, and marked Mia’s two uncertain readings to match the design.
 - Reason: an adult must be able to correct every reading before a rule is trusted, and a slow Step 5 request must be interruptible.
 - Retest: Chromium walked Mia from the start screen to the reading screen at 390, 820 and 1280 pixels, with no page errors or horizontal overflow and with both uncertain answers highlighted. A corrected answer restarted diagnosis; Stop checking returned to the start screen. `npm test` passed 34 of 34 tests.
+
+## Part 2, step 3: the misfits
+
+- Changed: added the nearly-right-rule screen with close-ups of Noah’s two misfits, alternative-reading buttons, free-text corrections, show/skip-rule actions, and a route back to the full reading. Preserved uncertainty information for unchanged readings so the alternatives survive a diagnosis restart.
+- Reason: a nearly fitting rule is only useful after the adult has checked whether the apparent exceptions are reading mistakes rather than the child’s mistakes.
+- Retest: Chromium reached the 7-of-9 screen for Noah at 390, 820 and 1280 pixels with both close-ups and all alternative buttons visible, no page errors, and no horizontal overflow. “Something else” accepted a corrected answer and restarted diagnosis; “Fix another reading” returned to the editable page. `npm test` passed 34 of 34 tests.
