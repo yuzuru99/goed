@@ -72,6 +72,9 @@
 - Test before: the new 10-item, 3-rule, 4-round endless-loop test took 24,186 ms and failed the 1.5-second limit.
 - Changed: give the whole diagnosis one one-second sandbox budget, share it with question checking, cap each QuickJS call by the remaining budget, and yield between items so other requests can run.
 - Test after: `npm test` passed 27 of 27 tests; the endless page completed in about 1,001 ms.
++- Test after: `npm test` passed 27 of 27 tests; the endless page completed in about 1,001 ms.
++- Interaction check: a later regression showed that wall-clock time waiting for Step 5 was spending the sandbox budget. Before the fix, a 1.1-second fake reply ended as `none`; after tracking remaining sandbox time instead of a wall-clock deadline, the same page returned `fits`. The full suite then passed 33 of 33 tests.
+*** End Patch
 
 ### 7. Longer Step 5 timeout
 

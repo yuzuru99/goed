@@ -93,6 +93,17 @@ test('a page of endless rules has a shared one-second budget', async () => {
   assert.ok(Date.now() - started < 1500, `page took ${Date.now() - started}ms`);
 });
 
+test('time waiting for Step 5 does not spend the sandbox budget', async () => {
+  const result = await diagnose({
+    items: page,
+    step5: async () => {
+      await new Promise((resolve) => setTimeout(resolve, 1100));
+      return good;
+    }
+  });
+  assert.equal(result.outcome, 'fits');
+});
+
 test('two fitting rules are separated by the guess and the answer drops one', async () => {
   const add = 's=>{let p=s.split(" + ");return String(Number(p[0])+Number(p[1]));}';
   const multiply = 's=>{let p=s.split(" + ");return String(Number(p[0])*Number(p[1]));}';
