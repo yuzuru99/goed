@@ -4,8 +4,6 @@ Goed helps **parents and teachers of children aged 6–11** understand the rule 
 
 ![The Goed misfits screen, showing two of Noah’s answers beside their close-up photos](docs/goed-app.png)
 
-**Demo video: coming later.**
-
 ## How it works
 
 1. **Read the page.** Step 5 reads a homework photo and records each question and the child's exact answer, including mistakes.
@@ -20,15 +18,21 @@ Goed reports whether a rule fits, nearly fits, does not fit, or whether the page
 
 ## Comparison
 
-The benchmark gives Step 5 and a fixed list of published textbook mistakes the same page-only input, sandbox, and fit thresholds. It then checks how many new wrong answers each side predicts exactly. The textbook list cannot read a photo, so the photo comparison gives it the perfect reading and says so in the report.
+The sealed benchmark gives Step 5 and a fixed list of 363 published textbook mistakes the same 34 page-only inputs, sandbox, and fit thresholds. It checks exact new wrong answers, false rule claims, reading errors, time, and price. The textbook list was written with the practice pages in view; it cannot read a photo and receives the perfect reading.
 
-| Measure | Result |
-|---|---|
-| Next wrong answers predicted | Pending the live run |
-| Photo answers read exactly | Pending the live run |
-| Every failed page and why | [bench/results.md](bench/results.md) |
+| Measure | Step 5 | Textbook |
+|---|---:|---:|
+| Next wrong answers, all rule pages | 239/239 | 151/239 |
+| Common mistakes | 140/140 | 90/140 |
+| Unusual mistakes | 99/99 | 61/99 |
+| Pages without a rule or all right, called correctly | 9/9 | 7/9 |
+| Median time per page | 32.98 s | Not reported |
+| Price per page | $0.0335 | $0 (local) |
+| Photo answers read exactly | Second set: pending | Perfect reading |
 
-Until the sealed final inputs and live replies are available, `npm run bench` says that there are no saved replies yet. The final report keeps bad pages in the open rather than averaging them away.
+On the practice pages, JSON mode without thinking predicted 91 of 226 next wrong answers; working on paper first predicted 224 of 226. The photo tests also changed the app: the reader quietly calculated right answers instead of copying wrong ones, so Goed now compares it with a mark-by-mark copyist and asks an adult to settle disagreements.
+
+The page results and every failed page are in [bench/results.md](bench/results.md). The second photo set is pending; the first ten photos are archived in `bench/first-photos/` and excluded from the final result.
 
 ## Run it in two minutes
 
@@ -93,7 +97,7 @@ npm run bench:live
 
 ## Samples, digits, and fonts
 
-The sample pages and their children are **made up**. No real child’s homework is included. Some handwritten digits in the generated pages come from **MNIST**, created by **Yann LeCun** and **Corinna Cortes**, licensed under **CC BY-SA 3.0**.
+The sample pages and their children are **made up**. No real child’s homework is included. Some digits in the test photos are real handwriting from **MNIST**, created by **Yann LeCun** and **Corinna Cortes** and licensed under **CC BY-SA 3.0**; other digits come from the fonts Schoolbell, Indie Flower, Patrick Hand, Reenie Beanie, Nanum Pen Script and Just Me Again Down Here, or were drawn as vector strokes with Google Stitch.
 
 The app serves its fonts locally:
 
@@ -104,7 +108,7 @@ The app serves its fonts locally:
 
 - It is for one short-answer page at a time, not worksheets with long working, essays, or many-part word problems.
 - It handles English language items and the arithmetic, decimal, rounding, comparison, and clock formats shown in the samples; it is not a full curriculum.
-- An unclear photo can still be misread. An adult must check and correct the reading before trusting a rule.
+- An unclear photo can still be misread; disagreements between the two readings are marked for an adult to settle.
 - It looks for one consistent rule. A page made from several unrelated mistakes may correctly return “no single rule”.
 - It is a guided explanation, not a replacement for a teacher or tutor.
 - Reading your own photos needs a network connection, a valid Step 5 key, and account credit.

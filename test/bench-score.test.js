@@ -190,7 +190,7 @@ test('the report names a page that went wrong on either side', () => {
     textbookPhotos: { pages: [], reading: { exact: 0, misread: 0, unsure: 0 }, next: { hit: 0, total: 0 } },
     metrics: new Map(), incomplete: []
   });
-  assert.match(markdown, /\*\*p\*\*: Step 5 fits 1\/1\. Textbook none 0\/1/s);
+  assert.match(markdown, /\*\*p\*\* — child’s rule: not recorded\. Step 5 fits 1\/1; textbook none 0\/1\./s);
 });
 
 test('the report opens with page outcomes and timing for both sides', () => {
@@ -198,7 +198,7 @@ test('the report opens with page outcomes and timing for both sides', () => {
     step5: {
       pages: [
         { id: 'rule', outcome: 'fits', hit: 2, total: 2, misses: [], elapsedMs: 900 },
-        { id: 'none', outcome: 'none', hit: 0, total: 1, misses: [], elapsedMs: 900 },
+        { id: 'none', outcome: 'none', hit: 0, total: 0, misses: [], elapsedMs: 900 },
         { id: 'right', outcome: 'right', hit: 0, total: 0, misses: [], elapsedMs: 900 }
       ],
       claims: [
@@ -210,7 +210,7 @@ test('the report opens with page outcomes and timing for both sides', () => {
     textbook: {
       pages: [
         { id: 'rule', outcome: 'nearly', hit: 2, total: 2, misses: [], elapsedMs: 300 },
-        { id: 'none', outcome: 'unreadable', hit: 0, total: 1, misses: [], elapsedMs: 400 },
+        { id: 'none', outcome: 'unreadable', hit: 0, total: 0, misses: [], elapsedMs: 400 },
         { id: 'right', outcome: 'right', hit: 0, total: 0, misses: [], elapsedMs: 500 }
       ],
       claims: [
@@ -230,8 +230,8 @@ test('the report opens with page outcomes and timing for both sides', () => {
   });
   assert.match(markdown, /## Overview[\s\S]*?Rule pages: every next answer predicted \| 1\/1 \| 1\/1/);
   assert.match(markdown, /No-rule or all-right pages called correctly \| 2\/2 \| 1\/2/);
-  assert.match(markdown, /Median page time \| 1\.00 s \| 400 ms/);
-  assert.match(markdown, /Longest page time \| 2\.00 s \| 500 ms/);
+  assert.match(markdown, /Median page time \| 1\.00 s \| —/);
+  assert.match(markdown, /Longest page time \| 2\.00 s \| —/);
   assert.ok(markdown.indexOf('## Overview') < markdown.indexOf('Exact next wrong answers'));
   assert.match(markdown, /1 question was cancelled;.*may bill/i);
   assert.match(markdown, /The textbook list cannot read a photo, so it was given the perfect reading\./);

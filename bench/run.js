@@ -148,16 +148,25 @@ async function replayDiagnosis(repliesDir, id, page, replyId = id) {
   return result;
 }
 
-async function pageMetrics(repliesDir, id, files) {
+export async function pageMetrics(repliesDir, id, files) {
   const records = [];
   for (const file of files.filter((name) => name.startsWith(`${id}.`))) {
     const record = await loadReply(path.join(repliesDir, file));
-    if (record) records.push(record);
+    if (record) records.push({ file, ...record });
   }
-  const timed = records.filter((record) => record.startedAt && record.finishedAt);
-  const elapsedMs = timed.length
-    ? Math.max(...timed.map((record) => record.finishedAt)) - Math.min(...timed.map((record) => record.startedAt))
-    : records.reduce((sum, record) => sum + (record.elapsedMs || 0), 0);
+  const groups = new Map();
+  for (const record of records) {
+    if (record.cancelled) continue;
+    const duration = record.startedAt && record.finishedAt
+      ? record.finishedAt - record.startedAt
+      : record.elapsedMs;
+    if (!Number.isFinite(duration)) continue;
+    const group = /\.(?:read|copy)\.json$/.test(record.file)
+      ? 'reading'
+      : record.file.match(/\.r(\d+)\.q\d+\.json$/)?.[1] || 'other';
+    groups.set(group, Math.max(groups.get(group) || 0, duration));
+  }
+  const elapsedMs = [...groups.values()].reduce((sum, value) => sum + value, 0);
   return records.reduce((sum, record) => {
     const usage = record.usage || {};
     sum.input += usage.prompt_tokens || usage.input_tokens || 0;

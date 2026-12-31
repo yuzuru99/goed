@@ -20,6 +20,12 @@ test('the spec documents the measured two-question engine', async () => {
   assert.match(spec, /two pages at a time/i);
   assert.match(spec, /cancelled questions/i);
   assert.match(spec, /\.gitattributes/);
++  assert.match(spec, /25 ruled pages/);
++  assert.match(spec, /longest finished reply per round/);
++  assert.match(spec, /textbook milliseconds are omitted/);
++  assert.match(spec, /fresh-checkout regression/);
++  assert.match(spec, /copyist/);
++  assert.match(spec, /Second set: pending/);
 });
 
 test('the spec documents offline and live benchmark commands', async () => {

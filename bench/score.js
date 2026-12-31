@@ -57,7 +57,7 @@ export async function scorePages({ pages, keys, diagnose, stopOnError = false })
     const missing = key.next.filter((item) => !answered.has(item.q)).map((item) => ({ q: item.q, expected: item.child, predicted: null }));
     const misses = [...predictions, ...missing].filter((item) => item.predicted !== item.expected);
     const row = {
-      id: page.id, kind: key.kind, outcome: diagnosis.outcome,
+      id: page.id, kind: key.kind, rule: key.rule || null, outcome: diagnosis.outcome,
       hit: rowTotal(key) - misses.length, total: rowTotal(key), misses, elapsedMs
     };
     if (misses.length) row.why = !predictions.length
@@ -160,7 +160,7 @@ export async function scorePhotos({ photos, diagnose, diagnoseCorrected, read, s
     next.settledHit += corrected.hit;
     next.total += raw.total;
     rows.push({
-      id: photo.id, exact, misread, marked, unmarked, rightMarked,
+      id: photo.id, rule: photo.rule || null, exact, misread, marked, unmarked, rightMarked,
       corrections: settleMarkedReadings(photo, actual).corrections,
       outcome: diagnosis.outcome, hit: raw.hit, total: raw.total, misses: raw.misses,
       settledOutcome: settled.outcome, settledHit: corrected.hit, settledMisses: corrected.misses,

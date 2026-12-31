@@ -9,7 +9,6 @@ test('the README opens with what Goed is and an app picture', async () => {
   assert.match(readme, /parents and teachers/i);
   assert.match(readme, /!\[[^\]]*\]\(docs\/goed-app\.png\)/);
   await access(new URL('../docs/goed-app.png', import.meta.url));
-  assert.match(readme, /Demo video: coming later/i);
 });
 
 test('the README explains the workflow, Step 5 boundary, and comparison link', () => {
@@ -54,4 +53,21 @@ test('the README credits contributors and discloses made-up samples and licenses
 test('the README states limitations and has no Still missing section', () => {
   assert.match(readme, /## What it cannot do yet/);
   assert.doesNotMatch(readme, /Still missing/);
+});
+
+test('the README reports the real page numbers and pending second photo set', () => {
+  assert.match(readme, /239\/239 \| 151\/239/);
+  assert.match(readme, /140\/140 \| 90\/140/);
+  assert.match(readme, /99\/99 \| 61\/99/);
+  assert.match(readme, /9\/9 \| 7\/9/);
+  assert.match(readme, /32\.98 s/);
+  assert.match(readme, /Second set: pending/);
+  assert.match(readme, /91 of 226/);
+  assert.match(readme, /224 of 226/);
+  assert.match(readme, /Indie Flower/);
+  assert.match(readme, /Patrick Hand/);
+  assert.match(readme, /Reenie Beanie/);
+  assert.match(readme, /Nanum Pen Script/);
+  assert.match(readme, /Just Me Again Down Here/);
+  assert.match(readme, /Google Stitch/);
 });

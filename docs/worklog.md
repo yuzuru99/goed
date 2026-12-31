@@ -421,3 +421,11 @@ Final validation: `npm test` passed 515 of 515 tests with no failures, skips, or
 - Reason: the first photos caused the reading change and must not influence the final result; the second set arrives only after this code is committed.
 - Test before: the new archive, pages-only, dual-save, and correction tests failed first (8 failures), including missing archive files and no fresh corrected diagnosis.
 - Test after: focused tests passed 36 of 36, `npm run bench` scored the 34 pages and printed `Second set: pending.`, and `npm test` passed 555 of 555 tests.
+
+## Job 3: honest report and judge-facing README — 2026-12-31
+
+- Task: fix page denominators and resumed timing, name real rules, make the report reproducible, and replace pending README claims with measured page results.
+- Changed: the overview now uses all 25 ruled pages for both sides and nine claim pages; timing sums the longest finished reply per round plus reading; textbook milliseconds are omitted; wrong pages have one real-rule line; the report opens with the test, 363-mistake baseline, practice-page disclosure, and `357a29f` sealing history. Added a fresh-checkout, keyless, twice-run byte comparison and rewrote the README comparison, measurement history, and digit/font disclosure.
+- Reason: the old overview mixed photos with pages and changed denominators per side, `photo-11` included a 1,202-second resumed gap, and local textbook timing made the committed report machine-dependent.
+- Test before: the new report, timing, and determinism regressions failed on the old denominator, wall-clock span, and textbook milliseconds; README assertions found pending page results.
+- Test after: `npm run bench` reports Step 5 25/25 perfect rule pages and 239/239 next answers, textbook 15/25 and 151/239, with 9/9 versus 7/9 correct claims. The fresh-checkout test reproduced the report twice without a key. `npm test` passed 560 of 560 tests.

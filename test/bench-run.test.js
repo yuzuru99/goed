@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { runBenchmark, loadInputs } from '../bench/run.js';
+import { runBenchmark, loadInputs, pageMetrics } from '../bench/run.js';
 import { saveReply, replyPath, readPath, requestHash } from '../bench/replies.js';
 import { rulesPrompt, readPrompt } from '../lib/prompts.js';
 
@@ -60,6 +60,29 @@ test('offline benchmark works without a key and writes tables and costs', async 
     assert.match(result.markdown, /Time.*tokens.*price/i);
     assert.match(result.markdown, /\$0\.001280/);
     assert.equal(await readFile(path.join(f.benchDir, 'results.md'), 'utf8'), result.markdown);
+  } finally {
+    await rm(f.root, { recursive: true, force: true });
+  }
+});
+
+test('page time sums the longest finished reply per round plus reading, not resumed gaps', async () => {
+  const f = await fixture();
+  try {
+    const records = [
+      { startedAt: 1000, finishedAt: 2000 },
+      { startedAt: 1000, finishedAt: 4000 },
+      { startedAt: 10000, finishedAt: 12000 },
+      { startedAt: 20000, finishedAt: 20500, cancelled: true }
+    ];
+    for (const [index, record] of records.entries()) {
+      const round = index < 2 ? 1 : 2;
+      const question = index % 2 + 1;
+      await saveReply(replyPath(f.repliesDir, 'p1', round, question), record);
+    }
+    await saveReply(readPath(f.repliesDir, 'p1'), { startedAt: 30000, finishedAt: 31500 });
+    await saveReply(path.join(f.repliesDir, 'p1.copy.json'), { startedAt: 30000, finishedAt: 32000 });
+    const metrics = await pageMetrics(f.repliesDir, 'p1', await import('node:fs/promises').then((fs) => fs.readdir(f.repliesDir)));
+    assert.equal(metrics.elapsedMs, 7000);
   } finally {
     await rm(f.root, { recursive: true, force: true });
   }
