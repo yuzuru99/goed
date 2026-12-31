@@ -192,3 +192,9 @@
 - Changed: uploaded photos are decoded with EXIF orientation, drawn upright to a canvas, resized to a 1600-pixel longest edge without upscaling, and re-encoded as 0.85-quality JPEG before the data URL is stored or sent.
 - Reason: a 12-megapixel phone photo was sent at full resolution and could arrive sideways, making Step 5’s reading work harder and less reliable.
 - Retest: the new photo regression failed before the module existed and now checks landscape and portrait 12MP dimensions plus orientation and JPEG settings. Chromium generated a 4000 × 3000 JPEG with EXIF orientation 6, uploaded it, and decoded the actual request payload: it was upright at 1200 × 1600 with the original top on the right. `npm test` passed 50 of 50 tests.
+
+## Part 2 audit: final sweep
+
+- Changed: no further production changes; reran every audit regression and browser stand-in after all seven fixes.
+- Reason: the fixes share screen state, request cancellation, upload preparation, and text helpers, so the complete flows needed a final integration pass.
+- Retest: all five samples completed at 390, 820, and 1280 pixels with no browser errors or horizontal overflow. Separate Chromium stand-ins passed for missing names, Emma, slow reads, slow diagnosis, failed reads, failed checks, empty item lists, uploaded misfits, long handwriting, clock equations, and an oriented 12MP photo. `npm test` passed 50 of 50 tests; `git diff --check` was clean; no `design/`, `uji/`, or key files were tracked.
