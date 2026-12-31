@@ -1,0 +1,67 @@
+{
+  "requestHash": "a46e6a51647775fbf9f0ddf97c5aa79bb011aed3f49622239c178f2b7fcc063a",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "Subtract each digit in its own column and write 0 in any column where the top digit is smaller, without borrowing.",
+        "steps": [
+          "Line the numbers up by place value.",
+          "For hundreds, tens, and ones, subtract the bottom digit from the top digit only when the top digit is at least as large; otherwise write 0.",
+          "Join the column answers and drop any leading zero."
+        ],
+        "js": "s=>{const m=s.match(/([0-9]+)[^0-9]+([0-9]+)/);const a=m[1],b=m[2];const n=Math.max(a.length,b.length);const x=a.padStart(n,'0'),y=b.padStart(n,'0');let r='';for(let i=0;i<n;i++){const u=parseInt(x[i],10),v=parseInt(y[i],10);r+=u>=v?String(u-v):'0';}return String(parseInt(r,10));}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "352 - 178",
+        "right": "174",
+        "notice": "The ones column has 2 smaller than 8, so writing 0 there skips regrouping."
+      },
+      {
+        "q": "604 - 257",
+        "right": "347",
+        "notice": "A 0 on top does not always mean the answer digit is 0; check whether you must regroup."
+      },
+      {
+        "q": "721 - 346",
+        "right": "375",
+        "notice": "Check the ones and tens columns: both top digits are smaller than the bottom digits."
+      },
+      {
+        "q": "850 - 467",
+        "right": "383",
+        "notice": "The ones digit is 0, so regroup before subtracting."
+      },
+      {
+        "q": "913 - 528",
+        "right": "385",
+        "notice": "Two columns need regrouping here, not zeros."
+      },
+      {
+        "q": "406 - 219",
+        "right": "187",
+        "notice": "Add your answer to 219; if it does not make 406, check the columns that need regrouping."
+      }
+    ]
+  },
+  "content": "### 1. Check every item\n- 647 − 327: right answer 320; child wrote 320; right.\n- 822 − 549: right answer 273; child wrote 300; wrong.\n- 424 − 155: right answer 269; child wrote 300; wrong.\n- 693 − 682: right answer 11; child wrote 11; right.\n- 494 − 126: right answer 368; child wrote 370; wrong.\n- 447 − 207: right answer 240; child wrote what looks like 540; uncertain/wrong.\n- 787 − 208: right answer 579; child wrote 580; wrong.\n- 954 − 362: right answer 592; child wrote 602; wrong.\n- 503 − 298: right answer 205; child wrote 300; wrong.\n- 442 − 255: right answer 187; child wrote 200; wrong.\n\n### 2. Where the wrong answers differ\n- 822 − 549: child kept hundreds as 3, then wrote 0 for tens and ones because 2 < 4 and 2 < 9.\n- 424 − 155: child kept hundreds as 3, then wrote 0 for tens and ones because 2 < 5 and 4 < 5.\n- 494 − 126: child wrote 3, 7, 0; the ones column should borrow and give 8, not 0.\n- 447 − 207: the column rule gives 2, 4, 0 = 240. The photo looks like 540, but the alternative reading 240 fits the rule exactly.\n- 787 − 208: child wrote 5, 8, 0; the ones column should borrow and give 9, not 0.\n- 954 − 362: child wrote 6, 0, 2; the tens column should borrow and give 9, not 0.\n- 503 − 298: child wrote 3, 0, 0; both tens and ones need regrouping.\n- 442 − 255: child wrote 2, 0, 0; both tens and ones need regrouping.\n\n### 3. Rule ideas tested\n- Ordinary borrowing subtraction: fails immediately at 822 − 549, giving 273 instead of 300.\n- Round each number to the nearest hundred, then subtract: fails at 647 − 327, giving 300 instead of 320.\n- Subtract the larger digit from the smaller digit in each column: fails at 822 − 549, giving 327 instead of 300.\n- Subtract only the hundreds digits: fails at 647 − 327, giving 300 instead of 320.\n- Subtract each column separately, writing 0 when the top digit is smaller and never borrowing: matches 9 of 10 answers exactly. It predicts 240 for 447 − 207, so reading the uncertain handwritten answer as 240 gives a full match.\n\n### 4. Hand-check the best rule\n- 822 − 549: 8 − 5 = 3; 2 < 4, so write 0; 2 < 9, so write 0 → 300.\n- 447 − 207: 4 − 2 = 2; 4 − 0 = 4; 7 − 7 = 0 → 240.\n- 647 − 327: 6 − 3 = 3; 4 − 2 = 2; 7 − 7 = 0 → 320.\n\n```json\n{\"allRight\":false,\"rules\":[{\"rule\":\"Subtract each digit in its own column and write 0 in any column where the top digit is smaller, without borrowing.\",\"steps\":[\"Line the numbers up by place value.\",\"For hundreds, tens, and ones, subtract the bottom digit from the top digit only when the top digit is at least as large; otherwise write 0.\",\"Join the column answers and drop any leading zero.\"],\"js\":\"s=>{const m=s.match(/([0-9]+)[^0-9]+([0-9]+)/);const a=m[1],b=m[2];const n=Math.max(a.length,b.length);const x=a.padStart(n,'0'),y=b.padStart(n,'0');let r='';for(let i=0;i<n;i++){const u=parseInt(x[i],10),v=parseInt(y[i],10);r+=u>=v?String(u-v):'0';}return String(parseInt(r,10));}\"}],\"proposals\":[{\"q\":\"352 - 178\",\"right\":\"174\",\"notice\":\"The ones column has 2 smaller than 8, so writing 0 there skips regrouping.\"},{\"q\":\"604 - 257\",\"right\":\"347\",\"notice\":\"A 0 on top does not always mean the answer digit is 0; check whether you must regroup.\"},{\"q\":\"721 - 346\",\"right\":\"375\",\"notice\":\"Check the ones and tens columns: both top digits are smaller than the bottom digits.\"},{\"q\":\"850 - 467\",\"right\":\"383\",\"notice\":\"The ones digit is 0, so regroup before subtracting.\"},{\"q\":\"913 - 528\",\"right\":\"385\",\"notice\":\"Two columns need regrouping here, not zeros.\"},{\"q\":\"406 - 219\",\"right\":\"187\",\"notice\":\"Add your answer to 219; if it does not make 406, check the columns that need regrouping.\"}]}\n```",
+  "usage": {
+    "prompt_tokens": 2213,
+    "completion_tokens": 7933,
+    "total_tokens": 10146,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6757
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 42884,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798744778974,
+  "finishedAt": 1798744821858
+}

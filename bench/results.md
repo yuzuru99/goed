@@ -35,7 +35,20 @@ Exact next wrong answers. A page ending `none`, `right`, or `unreadable` predict
 
 ## Photos
 
-Second set: pending.
+| Reading | Count |
+|---|---:|
+| Exact | 83 |
+| Misread | 13 |
+| Misread, marked | 5 |
+| Misread, not marked | 8 |
+| Right answers marked for nothing | 7 |
+
+| From the photo to next wrong answers | Step 5 | Textbook |
+|---|---:|---:|
+| Nobody looking at the reading | 80/100 (80.0%) | 100/100 (100.0%) |
+| Adult settled only marked answers | 90/100 (90.0%) | 100/100 (100.0%) |
+
+The textbook list cannot read a photo, so it was given the perfect reading.
 
 ## Per-page time, tokens, and price
 
@@ -77,9 +90,19 @@ Step 5 price uses $1.00 per million input and $2.70 per million output tokens, t
 | page-32 | right | 0/0 | 0.00 | 0 | 0 | 0 | $0.000000 | right | 0/0 |
 | page-33 | none | 0/0 | 114.11 | 1482 | 31101 | 30154 | $0.0855 | none | 0/0 |
 | page-34 | fits | 10/10 | 14.55 | 718 | 2246 | 1499 | $0.006782 | fits | 10/10 |
-| **Total** | — | — | **1608.71** | **35244** | **408591** | **371901** | **$1.1384** | — | — |
+| photo-21 | fits | 10/10 | 22.21 | 4917 | 3403 | 1916 | $0.0141 | fits | 10/10 |
+| photo-22 | fits | 10/10 | 41.36 | 4967 | 8298 | 6205 | $0.0274 | fits | 10/10 |
+| photo-23 | fits | 10/10 | 28.00 | 4891 | 4790 | 3085 | $0.0178 | fits | 10/10 |
+| photo-24 | fits | 10/10 | 48.05 | 4891 | 9591 | 8018 | $0.0308 | fits | 10/10 |
+| photo-25 | fits | 10/10 | 28.61 | 4915 | 5062 | 3349 | $0.0186 | fits | 10/10 |
+| photo-26 | fits | 10/10 | 35.71 | 4891 | 6367 | 4769 | $0.0221 | fits | 10/10 |
+| photo-27 | fits | 10/10 | 23.85 | 4914 | 4042 | 2610 | $0.0158 | fits | 10/10 |
+| photo-28 | none | 0/10 | 107.21 | 10720 | 71047 | 69724 | $0.2025 | fits | 10/10 |
+| photo-29 | none | 0/10 | 132.95 | 15144 | 74777 | 69896 | $0.2170 | fits | 10/10 |
+| photo-30 | nearly | 10/10 | 96.86 | 11260 | 33252 | 28033 | $0.1010 | fits | 10/10 |
+| **Total** | — | — | **2173.53** | **106754** | **629220** | **569506** | **$1.8056** | — | — |
 
-21 questions were cancelled; the service may bill tokens written before cancellation, which are not available in the saved replies.
+47 questions were cancelled; the service may bill tokens written before cancellation, which are not available in the saved replies.
 
 ## Every page that went wrong
 
@@ -95,3 +118,6 @@ Step 5 price uses $1.00 per million input and $2.70 per million output tokens, t
 - **page-30** — child’s rule: Moves the hour on after 60 but takes only 50 minutes away. Step 5 fits 10/10; textbook none 0/10.
 - **page-01** — child’s rule: none (no single rule). Step 5 said none, textbook said nearly; expected no single rule.
 - **page-15** — child’s rule: none (no single rule). Step 5 said none, textbook said nearly; expected no single rule.
+- **photo-28** — child’s rule: not recorded in the photo key. Step 5 0/10, after marked corrections 0/10; textbook 10/10. Reading: 6 misread, 0 marked, 6 unmarked.
+- **photo-29** — child’s rule: not recorded in the photo key. Step 5 0/10, after marked corrections 10/10; textbook 10/10. Reading: 6 misread, 5 marked, 1 unmarked.
+- **photo-30** — child’s rule: not recorded in the photo key. Step 5 10/10, after marked corrections 10/10; textbook 10/10. Reading: 1 misread, 0 marked, 1 unmarked.

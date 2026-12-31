@@ -1,0 +1,77 @@
+{
+  "requestHash": "b435b8cc569ce38b7ed182bd74e8eec5276b4dfc286bdc6da161beb58a227488",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "Subtract each column on its own, adding ten to a smaller top digit without reducing the next column.",
+        "steps": [
+          "Start at the ones column and move left.",
+          "If the top digit is smaller, add ten to it before subtracting.",
+          "Leave the next column's top digit unchanged, even after borrowing."
+        ],
+        "js": "s=>{let p=s.indexOf(' - '),a=Number(s.slice(0,p)),b=Number(s.slice(p+3)),out='';while(a>0||b>0){let x=a%10,y=b%10;if(x<y)x+=10;out=String(x-y)+out;a=Math.floor(a/10);b=Math.floor(b/10)}return String(Number(out))}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "725 - 368",
+        "right": "357",
+        "notice": "After borrowing for the ones, check the tens again."
+      },
+      {
+        "q": "814 - 257",
+        "right": "557",
+        "notice": "When you borrow from the hundreds, make the hundreds one smaller."
+      },
+      {
+        "q": "640 - 275",
+        "right": "365",
+        "notice": "The zero in the tens needs a borrow that also reduces the hundreds."
+      },
+      {
+        "q": "503 - 128",
+        "right": "375",
+        "notice": "Borrowing twice must reduce both the tens and the hundreds."
+      },
+      {
+        "q": "386 - 194",
+        "right": "192",
+        "notice": "Borrowing for the tens must make the hundreds smaller."
+      },
+      {
+        "q": "450 - 126",
+        "right": "324",
+        "notice": "The zero in the tens is a place to check carefully."
+      },
+      {
+        "q": "648 - 237",
+        "right": "411",
+        "notice": "Here no borrowing is needed; compare each column directly."
+      },
+      {
+        "q": "731 - 458",
+        "right": "273",
+        "notice": "Each borrow must be paid back in the next column."
+      }
+    ]
+  },
+  "content": "### Paper work\n\n1. **Right answer → child’s answer**\n- 657 − 388: 269 → 379, wrong\n- 443 − 317: 126 → 136, wrong\n- 904 − 340: 564 → 664, wrong\n- 336 − 205: 131 → 131, right\n- 592 − 179: 413 → 423, wrong\n- 918 − 55: 863 → 963, wrong\n- 262 − 77: 185 → 295, wrong\n- 927 − 757: 170 → 270, wrong\n- 592 − 262: 330 → 330, right\n\n2. **Where the wrong answers differ**\n- 657 − 388: hundreds 2→3, tens 6→7, ones 9→9. The child borrowed in ones and tens but did not reduce the next column.\n- 443 − 317: hundreds 1→1, tens 2→3, ones 6→6. The child borrowed in ones but did not reduce the tens.\n- 904 − 340: hundreds 5→6, tens 6→6, ones 4→4. The child borrowed in tens but did not reduce the hundreds.\n- 592 − 179: hundreds 4→4, tens 1→2, ones 3→3. The child borrowed in ones but did not reduce the tens.\n- 918 − 55: hundreds 8→9, tens 6→6, ones 3→3. The child borrowed in tens but did not reduce the hundreds.\n- 262 − 77: hundreds 1→2, tens 8→9, ones 5→5. The child borrowed in both ones and tens without reducing the next column.\n- 927 − 757: hundreds 1→2, tens 7→7, ones 0→0. The child borrowed in tens but did not reduce the hundreds.\n- The two right answers need no borrowing, so this mistake stays hidden there.\n\n3. **Candidate rules**\n- Ordinary subtraction with proper borrowing: fails immediately, since 657 − 388 would give 269, not 379.\n- In every column, subtract the smaller digit from the larger: fails immediately, since 657 − 388 would give 331, not 379.\n- Work column by column; if the top digit is smaller, add ten to it before subtracting, but leave the next column unchanged: gives 379, 136, 664, 131, 423, 963, 295, 270, 330. This matches every answer.\n\n4. **Hand checks**\n- 657 − 388: ones 17 − 8 = 9; tens 15 − 8 = 7; hundreds 6 − 3 = 3, giving 379.\n- 262 − 77: ones 12 − 7 = 5; tens 16 − 7 = 9; hundreds 2 − 0 = 2, giving 295.\n- 592 − 262: no borrowing is needed; ones 2 − 2 = 0, tens 9 − 6 = 3, hundreds 5 − 2 = 3, giving the right answer 330.\n\n```json\n{\n  \"allRight\": false,\n  \"rules\": [\n    {\n      \"rule\": \"Subtract each column on its own, adding ten to a smaller top digit without reducing the next column.\",\n      \"steps\": [\n        \"Start at the ones column and move left.\",\n        \"If the top digit is smaller, add ten to it before subtracting.\",\n        \"Leave the next column's top digit unchanged, even after borrowing.\"\n      ],\n      \"js\": \"s=>{let p=s.indexOf(' - '),a=Number(s.slice(0,p)),b=Number(s.slice(p+3)),out='';while(a>0||b>0){let x=a%10,y=b%10;if(x<y)x+=10;out=String(x-y)+out;a=Math.floor(a/10);b=Math.floor(b/10)}return String(Number(out))}\"\n    }\n  ],\n  \"proposals\": [\n    {\n      \"q\": \"725 - 368\",\n      \"right\": \"357\",\n      \"notice\": \"After borrowing for the ones, check the tens again.\"\n    },\n    {\n      \"q\": \"814 - 257\",\n      \"right\": \"557\",\n      \"notice\": \"When you borrow from the hundreds, make the hundreds one smaller.\"\n    },\n    {\n      \"q\": \"640 - 275\",\n      \"right\": \"365\",\n      \"notice\": \"The zero in the tens needs a borrow that also reduces the hundreds.\"\n    },\n    {\n      \"q\": \"503 - 128\",\n      \"right\": \"375\",\n      \"notice\": \"Borrowing twice must reduce both the tens and the hundreds.\"\n    },\n    {\n      \"q\": \"386 - 194\",\n      \"right\": \"192\",\n      \"notice\": \"Borrowing for the tens must make the hundreds smaller.\"\n    },\n    {\n      \"q\": \"450 - 126\",\n      \"right\": \"324\",\n      \"notice\": \"The zero in the tens is a place to check carefully.\"\n    },\n    {\n      \"q\": \"648 - 237\",\n      \"right\": \"411\",\n      \"notice\": \"Here no borrowing is needed; compare each column directly.\"\n    },\n    {\n      \"q\": \"731 - 458\",\n      \"right\": \"273\",\n      \"notice\": \"Each borrow must be paid back in the next column.\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 1911,
+    "completion_tokens": 5975,
+    "total_tokens": 7886,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4769
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 32442,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798744233291,
+  "finishedAt": 1798744265734
+}

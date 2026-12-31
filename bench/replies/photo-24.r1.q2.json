@@ -1,0 +1,67 @@
+{
+  "requestHash": "a538172e543e7a1afff77090bf035fa6cded6b617e683a1acec24ef007b13f63",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "In the ones column, subtract the smaller digit from the larger and do not borrow; subtract the tens and hundreds normally, borrowing when needed.",
+        "steps": [
+          "Start at the ones column.",
+          "For the ones, write the larger digit minus the smaller digit and pass no borrow left.",
+          "For each remaining column, subtract normally, borrowing 10 from the next column when needed."
+        ],
+        "js": "s=>{const m=s.match(/(\\d+)\\s*-\\s*(\\d+)/);const n=Math.max(m[1].length,m[2].length),a=m[1].padStart(n,'0'),b=m[2].padStart(n,'0');let out='',borrow=0;for(let i=n-1;i>=0;i--){if(i===n-1){out=String(Math.abs(Number(a[i])-Number(b[i])))+out;borrow=0;}else{let x=Number(a[i])-borrow;const y=Number(b[i]);borrow=0;if(x<y){x+=10;borrow=1;}out=String(x-y)+out;}}return String(Number(out));}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "432 - 158",
+        "right": "274",
+        "notice": "Check the ones first: 2−8 requires a borrow, so the ones digit is 4, not 6."
+      },
+      {
+        "q": "726 - 389",
+        "right": "337",
+        "notice": "The ones digit should be 7 after borrowing from the 2, not 3."
+      },
+      {
+        "q": "650 - 274",
+        "right": "376",
+        "notice": "For 0−4, borrow 10 first; the ones digit is 6, not 4."
+      },
+      {
+        "q": "905 - 468",
+        "right": "437",
+        "notice": "Do the ones borrow first; it changes the tens column before you subtract 6."
+      },
+      {
+        "q": "317 - 128",
+        "right": "189",
+        "notice": "The ones column is 17−8 after borrowing, not 8−7."
+      },
+      {
+        "q": "580 - 196",
+        "right": "384",
+        "notice": "Borrow for the ones first; that changes the tens 8 to 7 before subtracting 9."
+      }
+    ]
+  },
+  "content": "### 1. Right answers and the child’s answers\n\n| Item | Right answer | Child wrote | Check |\n|---|---:|---:|---|\n| 895 − 788 | 107 | 113 | Wrong |\n| 318 − 194 | 124 | 124 | Right |\n| 475 − 123 | 352 | 352 | Right |\n| 951 − 566 | 385 | 395 | Wrong |\n| 718 − 609 | 109 | 111 | Wrong |\n| 748 − 390 | 358 | 358 | Right |\n| 681 − 185 | 496 | — | No answer |\n| 830 − 181 | 649 | 651 | Wrong |\n| 598 − 483 | 115 | 115 | Right |\n| 881 − 785 | 96 | 104 | Wrong |\n\n### 2. Where the wrong answers differ\n\n- **895 − 788:** child’s ones is 3 instead of 7; tens is 1 instead of 0; hundreds is correct. The child reversed the ones digits and did not pass a borrow to the tens.\n- **951 − 566:** ones and hundreds are correct; tens is 9 instead of 8. The child did not reduce the tens after the ones needed a borrow.\n- **718 − 609:** ones is 1 instead of 9; tens is 1 instead of 0; hundreds is correct. Again, the ones borrow was not passed left.\n- **830 − 181:** ones is 1 instead of 9; tens and hundreds are correct. The child reversed the ones digits instead of borrowing.\n- **881 − 785:** ones is 4 instead of 6; tens is 0 instead of 9; hundreds is 1 instead of 0. Not borrowing in the ones also prevented the later borrow through the tens.\n\n### 3. Ideas tested\n\n1. **Always subtract the smaller digit from the larger in every column, never borrowing.**  \n   Fits 895 − 788, but fails 318 − 194: it gives 284, not 124.\n\n2. **Borrow normally in the ones, but forget to reduce the tens afterward; handle the other columns normally.**  \n   Fails immediately on 895 − 788: it gives 117, not 113.\n\n3. **In the ones column, subtract the smaller digit from the larger and do not borrow; subtract the tens and hundreds normally, borrowing when needed.**  \n   Gives: 113, 124, 352, 395, 111, 358, 504, 651, 115, 104.  \n   The blank item is not evidence, but all nine written answers match.\n\n### 4. Hand-checking the best idea\n\n- **895 − 788:** ones \\(|5-8|=3\\); tens \\(9-8=1\\); hundreds \\(8-7=1\\) → **113**.\n- **830 − 181:** ones \\(|0-1|=1\\); tens \\(13-8=5\\), borrowing 1; hundreds \\(8-1-1=6\\) → **651**.\n- **318 − 194:** ones \\(8-4=4\\); tens \\(11-9=2\\), borrowing 1; hundreds \\(3-1-1=1\\) → **124**.\n\n```json\n{\"allRight\":false,\"rules\":[{\"rule\":\"In the ones column, subtract the smaller digit from the larger and do not borrow; subtract the tens and hundreds normally, borrowing when needed.\",\"steps\":[\"Start at the ones column.\",\"For the ones, write the larger digit minus the smaller digit and pass no borrow left.\",\"For each remaining column, subtract normally, borrowing 10 from the next column when needed.\"],\"js\":\"s=>{const m=s.match(/(\\\\d+)\\\\s*-\\\\s*(\\\\d+)/);const n=Math.max(m[1].length,m[2].length),a=m[1].padStart(n,'0'),b=m[2].padStart(n,'0');let out='',borrow=0;for(let i=n-1;i>=0;i--){if(i===n-1){out=String(Math.abs(Number(a[i])-Number(b[i])))+out;borrow=0;}else{let x=Number(a[i])-borrow;const y=Number(b[i]);borrow=0;if(x<y){x+=10;borrow=1;}out=String(x-y)+out;}}return String(Number(out));}\"}],\"proposals\":[{\"q\":\"432 - 158\",\"right\":\"274\",\"notice\":\"Check the ones first: 2−8 requires a borrow, so the ones digit is 4, not 6.\"},{\"q\":\"726 - 389\",\"right\":\"337\",\"notice\":\"The ones digit should be 7 after borrowing from the 2, not 3.\"},{\"q\":\"650 - 274\",\"right\":\"376\",\"notice\":\"For 0−4, borrow 10 first; the ones digit is 6, not 4.\"},{\"q\":\"905 - 468\",\"right\":\"437\",\"notice\":\"Do the ones borrow first; it changes the tens column before you subtract 6.\"},{\"q\":\"317 - 128\",\"right\":\"189\",\"notice\":\"The ones column is 17−8 after borrowing, not 8−7.\"},{\"q\":\"580 - 196\",\"right\":\"384\",\"notice\":\"Borrow for the ones first; that changes the tens 8 to 7 before subtracting 9.\"}]}\n```",
+  "usage": {
+    "prompt_tokens": 1911,
+    "completion_tokens": 9194,
+    "total_tokens": 11105,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 8018
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 44613,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798744156757,
+  "finishedAt": 1798744201371
+}

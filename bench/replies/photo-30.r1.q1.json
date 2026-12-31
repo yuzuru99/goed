@@ -1,0 +1,67 @@
+{
+  "requestHash": "3e1eeb59dd946575afcbf670a257f15d378e2c524752a40a66bf940f8ae0cf65",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "Subtract each place separately without borrowing, writing 0 when the top digit is smaller.",
+        "steps": [
+          "Line the numbers up by place value.",
+          "In each place, subtract only when the top digit is at least as large as the bottom digit; otherwise write 0.",
+          "Join the place results and remove any leading zero."
+        ],
+        "js": "s=>{const m=s.match(/([0-9]+)[^0-9]+([0-9]+)/);const a=m[1],b=m[2];const n=Math.max(a.length,b.length);const x=a.padStart(n,'0'),y=b.padStart(n,'0');let r='';for(let i=0;i<n;i++){const u=parseInt(x[i],10),v=parseInt(y[i],10);r+=u>=v?String(u-v):'0';}return String(parseInt(r,10));}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "652 - 348",
+        "right": "304",
+        "notice": "The ones need a ten from the 5, so check the tens after lending."
+      },
+      {
+        "q": "713 - 256",
+        "right": "457",
+        "notice": "Both the ones and tens need borrowing; follow each ten across."
+      },
+      {
+        "q": "805 - 367",
+        "right": "438",
+        "notice": "The zero in the tens place must get a ten from the hundreds first."
+      },
+      {
+        "q": "560 - 274",
+        "right": "286",
+        "notice": "Do not leave the tens as 6 - 7; the ones need that ten."
+      },
+      {
+        "q": "931 - 458",
+        "right": "473",
+        "notice": "After lending for the ones, subtract the tens again."
+      },
+      {
+        "q": "420 - 165",
+        "right": "255",
+        "notice": "Both lower places have larger digits on the bottom, so borrowing matters."
+      }
+    ]
+  },
+  "content": "## 1. Check each item\n\n| Item | Right answer | Child wrote | Check |\n|---|---:|---:|---|\n| 647 − 327 | 320 | 320 | Right |\n| 822 − 549 | 273 | 300 | Wrong |\n| 424 − 155 | 269 | 300 | Wrong |\n| 693 − 682 | 11 | 11 | Right |\n| 494 − 126 | 368 | 370 | Wrong |\n| 447 − 207 | 240 | 540 | Wrong |\n| 787 − 208 | 579 | 580 | Wrong |\n| 954 − 362 | 592 | 602 | Wrong |\n| 503 − 298 | 205 | 300 | Wrong |\n| 442 − 255 | 187 | 200 | Wrong |\n\n## 2. Where the wrong answers differ\n\n- **822 − 549:** Child wrote 3, 0, 0 instead of 2, 7, 3. This fits subtracting each place without borrowing and writing 0 when the top digit is smaller.\n- **424 − 155:** Child wrote 3, 0, 0 instead of 2, 6, 9. Same no-borrow pattern.\n- **494 − 126:** Only the ones place differs: child wrote 0 instead of 8. The child saw 4 < 6 and wrote 0.\n- **447 − 207:** Tens and ones match, but the child wrote 5 hundreds instead of 2. The best rule predicts 240, so this item remains unexplained; the child may have misread 447 as 747.\n- **787 − 208:** Only the ones place differs: 0 instead of 9. The child skipped borrowing.\n- **954 − 362:** Only the tens place differs: 0 instead of 9. The child skipped borrowing.\n- **503 − 298:** The child wrote 0 ones instead of 5 and skipped all borrowing.\n- **442 − 255:** The child wrote 0 tens and 0 ones instead of 8 and 7, skipping borrowing.\n\n## 3. Rule ideas tested\n\n1. **Ordinary subtraction:** Matches item 1, but item 2 gives 273, not 300. Drop.\n2. **Subtract only the hundreds and append two zeros:** Item 1 gives 300, not 320. Drop.\n3. **Join the absolute differences of the digits:** Item 1 gives 320, but item 2 gives 327, not 300. Drop.\n4. **Add 10 to a smaller top digit but do not reduce the next column:** Item 1 gives 320, but item 2 gives 383, not 300. Drop.\n5. **Subtract each place without borrowing; write 0 when the top digit is smaller:**  \n   Page-order results: 320, 300, 300, 11, 370, **240**, 580, 602, 300, 200.  \n   This matches 9 of 10 answers. Only 447 − 207 does not fit.\n\n## 4. Best rule and hand checks\n\n**Best supported rule:** Subtract each place separately without borrowing, writing 0 when the top digit is smaller.\n\n- **822 − 549:** 8 − 5 = 3; 2 < 4, so 0; 2 < 9, so 0 → **300**\n- **954 − 362:** 9 − 3 = 6; 5 < 6, so 0; 4 − 2 = 2 → **602**\n- **647 − 327:** 6 − 3 = 3; 4 − 2 = 2; 7 − 7 = 0 → **320**\n\n```json\n{\n  \"allRight\": false,\n  \"rules\": [\n    {\n      \"rule\": \"Subtract each place separately without borrowing, writing 0 when the top digit is smaller.\",\n      \"steps\": [\n        \"Line the numbers up by place value.\",\n        \"In each place, subtract only when the top digit is at least as large as the bottom digit; otherwise write 0.\",\n        \"Join the place results and remove any leading zero.\"\n      ],\n      \"js\": \"s=>{const m=s.match(/([0-9]+)[^0-9]+([0-9]+)/);const a=m[1],b=m[2];const n=Math.max(a.length,b.length);const x=a.padStart(n,'0'),y=b.padStart(n,'0');let r='';for(let i=0;i<n;i++){const u=parseInt(x[i],10),v=parseInt(y[i],10);r+=u>=v?String(u-v):'0';}return String(parseInt(r,10));}\"\n    }\n  ],\n  \"proposals\": [\n    {\n      \"q\": \"652 - 348\",\n      \"right\": \"304\",\n      \"notice\": \"The ones need a ten from the 5, so check the tens after lending.\"\n    },\n    {\n      \"q\": \"713 - 256\",\n      \"right\": \"457\",\n      \"notice\": \"Both the ones and tens need borrowing; follow each ten across.\"\n    },\n    {\n      \"q\": \"805 - 367\",\n      \"right\": \"438\",\n      \"notice\": \"The zero in the tens place must get a ten from the hundreds first.\"\n    },\n    {\n      \"q\": \"560 - 274\",\n      \"right\": \"286\",\n      \"notice\": \"Do not leave the tens as 6 - 7; the ones need that ten.\"\n    },\n    {\n      \"q\": \"931 - 458\",\n      \"right\": \"473\",\n      \"notice\": \"After lending for the ones, subtract the tens again.\"\n    },\n    {\n      \"q\": \"420 - 165\",\n      \"right\": \"255\",\n      \"notice\": \"Both lower places have larger digits on the bottom, so borrowing matters.\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 1927,
+    "completion_tokens": 9094,
+    "total_tokens": 11021,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 7803
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 46667,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798744728707,
+  "finishedAt": 1798744775374
+}

@@ -1,0 +1,77 @@
+{
+  "requestHash": "e95cc37fe4920e7bcd4b9dc84288b6a07f3b6afce9f671f1031ea1527081f916",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "Find the difference between the two digits in each column by always taking the larger digit minus the smaller, then write the tens difference followed by the ones difference.",
+        "steps": [
+          "Compare the two tens digits and subtract the smaller from the larger.",
+          "Compare the two ones digits and subtract the smaller from the larger.",
+          "Write the tens difference followed by the ones difference, leaving out a leading zero."
+        ],
+        "js": "s=>{const m=/(\\d)(\\d) - (\\d)(\\d)/.exec(s);const t=Math.abs(Number(m[1])-Number(m[3]));const o=Math.abs(Number(m[2])-Number(m[4]));return String(t*10+o);}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "52 - 38",
+        "right": "14",
+        "notice": "8 is larger than 2, so borrow a ten before subtracting the ones."
+      },
+      {
+        "q": "63 - 27",
+        "right": "36",
+        "notice": "7 is larger than 3, so borrowing changes both columns."
+      },
+      {
+        "q": "82 - 19",
+        "right": "63",
+        "notice": "Borrow first: 12 minus 9 gives the ones digit, and the tens digit changes too."
+      },
+      {
+        "q": "70 - 46",
+        "right": "24",
+        "notice": "With 0 ones, you must borrow before finding the ones answer."
+      },
+      {
+        "q": "95 - 68",
+        "right": "27",
+        "notice": "Borrowing gives 15 minus 8 for the ones, and the top tens digit becomes 8."
+      },
+      {
+        "q": "31 - 16",
+        "right": "15",
+        "notice": "Borrowing makes the tens column 2 minus 1, not 3 minus 1."
+      },
+      {
+        "q": "58 - 43",
+        "right": "15",
+        "notice": "No borrowing is needed here; compare this with the items above."
+      },
+      {
+        "q": "86 - 29",
+        "right": "57",
+        "notice": "Borrow first, then check both the ones column and the changed tens column."
+      }
+    ]
+  },
+  "content": "### 1. Right answer, child’s answer, and check\n\n| Item | Right answer | Child wrote | Check |\n|---|---:|---:|---|\n| 42 − 41 | 1 | 1 | Right |\n| 61 − 35 | 26 | 34 | Wrong |\n| 84 − 48 | 36 | 44 | Wrong |\n| 60 − 33 | 27 | 33 | Wrong |\n| 90 − 14 | 76 | 84 | Wrong |\n| 74 − 55 | 19 | 21 | Wrong |\n| 85 − 51 | 34 | 34 | Right |\n| 79 − 77 | 2 | 2 | Right |\n| 52 − 13 | 39 | 41 | Wrong |\n| 47 − 19 | 28 | 32 | Wrong |\n\n### 2. Where the wrong answers differ\n\n- **61 − 35:** Correct columns are 2 tens and 6 ones. Child wrote 3 tens and 4 ones: kept 6 − 3, but used 5 − 1.\n- **84 − 48:** Correct columns are 3 tens and 6 ones. Child wrote 4 tens and 4 ones: kept 8 − 4, but used 8 − 4 in ones.\n- **60 − 33:** Correct columns are 2 tens and 7 ones. Child wrote 3 tens and 3 ones: kept 6 − 3, but used 3 − 0.\n- **90 − 14:** Correct columns are 7 tens and 6 ones. Child wrote 8 tens and 4 ones: kept 9 − 1, but used 4 − 0.\n- **74 − 55:** Correct columns are 1 ten and 9 ones. Child wrote 2 tens and 1 one: kept 7 − 5, but used 5 − 4.\n- **52 − 13:** Correct columns are 3 tens and 9 ones. Child wrote 4 tens and 1 one: kept 5 − 1, but used 3 − 2.\n- **47 − 19:** Correct columns are 2 tens and 8 ones. Child wrote 3 tens and 2 ones: kept 4 − 1, but used 9 − 7.\n\nIn every wrong answer, the child avoided borrowing by reversing the ones subtraction when necessary.\n\n### 3. Ideas tested\n\n1. **Ordinary subtraction with borrowing:** Fails at 61 − 35, giving 26 instead of 34.\n2. **Subtract the smaller whole number from the larger:** Also fails at 61 − 35, giving 26 instead of 34.\n3. **Subtract the digits in each column independently, always taking the larger digit minus the smaller:** Matches every answer:  \n   **1, 34, 44, 33, 84, 21, 34, 2, 41, 32.**\n\n### 4. Hand-checking the best idea\n\n- **61 − 35:** Tens difference is |6 − 3| = 3. Ones difference is |1 − 5| = 4. Child writes **34**. Right answer is **26**.\n- **47 − 19:** Tens difference is |4 − 1| = 3. Ones difference is |7 − 9| = 2. Child writes **32**. Right answer is **28**.\n- **85 − 51:** Tens difference is 8 − 5 = 3. Ones difference is 5 − 1 = 4. Child writes **34**, which is right because no borrowing is needed.\n\n```json\n{\n  \"allRight\": false,\n  \"rules\": [\n    {\n      \"rule\": \"Find the difference between the two digits in each column by always taking the larger digit minus the smaller, then write the tens difference followed by the ones difference.\",\n      \"steps\": [\n        \"Compare the two tens digits and subtract the smaller from the larger.\",\n        \"Compare the two ones digits and subtract the smaller from the larger.\",\n        \"Write the tens difference followed by the ones difference, leaving out a leading zero.\"\n      ],\n      \"js\": \"s=>{const m=/(\\\\d)(\\\\d) - (\\\\d)(\\\\d)/.exec(s);const t=Math.abs(Number(m[1])-Number(m[3]));const o=Math.abs(Number(m[2])-Number(m[4]));return String(t*10+o);}\"\n    }\n  ],\n  \"proposals\": [\n    {\n      \"q\": \"52 - 38\",\n      \"right\": \"14\",\n      \"notice\": \"8 is larger than 2, so borrow a ten before subtracting the ones.\"\n    },\n    {\n      \"q\": \"63 - 27\",\n      \"right\": \"36\",\n      \"notice\": \"7 is larger than 3, so borrowing changes both columns.\"\n    },\n    {\n      \"q\": \"82 - 19\",\n      \"right\": \"63\",\n      \"notice\": \"Borrow first: 12 minus 9 gives the ones digit, and the tens digit changes too.\"\n    },\n    {\n      \"q\": \"70 - 46\",\n      \"right\": \"24\",\n      \"notice\": \"With 0 ones, you must borrow before finding the ones answer.\"\n    },\n    {\n      \"q\": \"95 - 68\",\n      \"right\": \"27\",\n      \"notice\": \"Borrowing gives 15 minus 8 for the ones, and the top tens digit becomes 8.\"\n    },\n    {\n      \"q\": \"31 - 16\",\n      \"right\": \"15\",\n      \"notice\": \"Borrowing makes the tens column 2 minus 1, not 3 minus 1.\"\n    },\n    {\n      \"q\": \"58 - 43\",\n      \"right\": \"15\",\n      \"notice\": \"No borrowing is needed here; compare this with the items above.\"\n    },\n    {\n      \"q\": \"86 - 29\",\n      \"right\": \"57\",\n      \"notice\": \"Borrow first, then check both the ones column and the changed tens column.\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "prompt_tokens": 1935,
+    "completion_tokens": 4671,
+    "total_tokens": 6606,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3349
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 25067,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798744204936,
+  "finishedAt": 1798744230004
+}

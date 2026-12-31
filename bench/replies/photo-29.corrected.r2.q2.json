@@ -1,0 +1,69 @@
+{
+  "requestHash": "8787fd7c096479daaaa1ad1c7b5a5aad6c190365a9cce1177476e3224daecba7",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "Add the tens digits and write their sum, then add the ones digits and write their sum without carrying.",
+        "steps": [
+          "Add the tens digits of the two numbers.",
+          "Write that sum first.",
+          "Add the ones digits of the two numbers.",
+          "Write that sum next without carrying."
+        ],
+        "js": "s=>{const m=s.match(/(\\d)\\s*(\\d)\\s*\\+\\s*(\\d)\\s*(\\d)/);return String(parseInt(m[1])+parseInt(m[3]))+String(parseInt(m[2])+parseInt(m[4]));}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "28 + 47",
+        "right": "75",
+        "notice": "The ones make 15, so carry 1 to the tens."
+      },
+      {
+        "q": "56 + 37",
+        "right": "93",
+        "notice": "Since 6 + 7 = 13, keep 3 and carry 1."
+      },
+      {
+        "q": "68 + 29",
+        "right": "97",
+        "notice": "The ones make 17; carry rather than writing 17 separately."
+      },
+      {
+        "q": "75 + 18",
+        "right": "93",
+        "notice": "Since 5 + 8 = 13, keep 3 and carry 1."
+      },
+      {
+        "q": "83 + 57",
+        "right": "140",
+        "notice": "The ones make 10, so carry 1 to the tens total."
+      },
+      {
+        "q": "49 + 26",
+        "right": "75",
+        "notice": "Since 9 + 6 = 15, keep 5 and carry 1."
+      }
+    ]
+  },
+  "content": "### 1. Right answers and the child’s answers\n\n| Item | Right answer | Child wrote | Child right? |\n|---|---:|---:|:---:|\n| 44 + 77 | 121 | 1111 | No |\n| 36 + 48 | 84 | 714 | No |\n| 97 + 50 | 147 | 245 | No |\n| 66 + 94 | 160 | 1510 | No |\n| 39 + 85 | 124 | 1114 | No |\n| 47 + 67 | 114 | 1014 | No |\n| 42 + 42 | 84 | 84 | Yes |\n| 42 + 32 | 74 | 74 | Yes |\n| 85 + 86 | 171 | 1611 | No |\n| 54 + 72 | 126 | 126 | Yes |\n\n### 2. Where the wrong answers differ\n\n- **44 + 77:** The child writes the tens sum, 11, followed by the ones sum, 11. Normal addition carries and gives 121.\n- **36 + 48:** The child writes tens sum 7 and ones sum 14. Normal addition makes 84.\n- **97 + 50:** The child wrote 245. The separate-column rule would give 147, so this answer does not fit that rule.\n- **66 + 94:** The child writes tens sum 15 and ones sum 10. Normal addition gives 160.\n- **39 + 85:** The child writes tens sum 11 and ones sum 14. Normal addition gives 124.\n- **47 + 67:** The child writes tens sum 10 and ones sum 14. Normal addition gives 114.\n- **85 + 86:** The child writes tens sum 16 and ones sum 11. Normal addition gives 171.\n\nThe three correct answers also fit the separate-column rule because no problematic carrying is needed in the ones column.\n\n### 3. Ideas tested\n\n1. **Use ordinary addition with carrying.**  \n   Dropped immediately: 44 + 77 would be 121, not 1111.\n\n2. **Add the tens digits, write that result, then add the ones digits and write that result, without carrying.**  \n   Checks in page order: 1111, 714, **147 instead of 245**, 1510, 1114, 1014, 84, 74, 1611, 126.  \n   This fits 9 of 10 answers.\n\n3. **Add the ones digits first, then the tens digits, and join the results.**  \n   Dropped at 36 + 48: this would give 147, not 714.\n\nThe second idea is the best general rule. The answer 245 for 97 + 50 appears inconsistent rather than evidence for another general rule.\n\n### 4. Hand-checking the best rule\n\n- **44 + 77:** Tens: 4 + 7 = 11. Ones: 4 + 7 = 11. Write 11 then 11: **1111**. This matches the child but is not normal addition.\n- **66 + 94:** Tens: 6 + 9 = 15. Ones: 6 + 4 = 10. Write 15 then 10: **1510**. This matches the child.\n- **42 + 32:** Tens: 4 + 3 = 7. Ones: 2 + 2 = 4. Write 7 then 4: **74**. This matches both the child and normal addition.\n\n```json\n{\n  \"allRight\": false,\n  \"rules\": [\n    {\n      \"rule\": \"Add the tens digits and write their sum, then add the ones digits and write their sum without carrying.\",\n      \"steps\": [\n        \"Add the tens digits of the two numbers.\",\n        \"Write that sum first.\",\n        \"Add the ones digits of the two numbers.\",\n        \"Write that sum next without carrying.\"\n      ],\n      \"js\": \"s=>{const m=s.match(/(\\\\d)\\\\s*(\\\\d)\\\\s*\\\\+\\\\s*(\\\\d)\\\\s*(\\\\d)/);return String(parseInt(m[1])+parseInt(m[3]))+String(parseInt(m[2])+parseInt(m[4]));}\"\n    }\n  ],\n  \"proposals\": [\n    {\n      \"q\": \"28 + 47\",\n      \"right\": \"75\",\n      \"notice\": \"The ones make 15, so carry 1 to the tens.\"\n    },\n    {\n      \"q\": \"56 + 37\",\n      \"right\": \"93\",\n      \"notice\": \"Since 6 + 7 = 13, keep 3 and carry 1.\"\n    },\n    {\n      \"q\": \"68 + 29\",\n      \"right\": \"97\",\n      \"notice\": \"The ones make 17; carry rather than writing 17 separately.\"\n    },\n    {\n      \"q\": \"75 + 18\",\n      \"right\": \"93\",\n      \"notice\": \"Since 5 + 8 = 13, keep 3 and carry 1.\"\n    },\n    {\n      \"q\": \"83 + 57\",\n      \"right\": \"140\",\n      \"notice\": \"The ones make 10, so carry 1 to the tens total.\"\n    },\n    {\n      \"q\": \"49 + 26\",\n      \"right\": \"75\",\n      \"notice\": \"Since 9 + 6 = 15, keep 5 and carry 1.\"\n    }\n  ]\n}\n```",
+  "usage": {
+    "cached_tokens": 1024,
+    "prompt_tokens": 2159,
+    "completion_tokens": 3955,
+    "total_tokens": 6114,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2768
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 21820,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798744690396,
+  "finishedAt": 1798744712217
+}

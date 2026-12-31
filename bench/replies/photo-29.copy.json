@@ -1,0 +1,87 @@
+{
+  "requestHash": "2eaa57f17c1f78f1395154d40e0e3c165760acb48af0884cae79d87ea11f7242",
+  "reply": {
+    "name": "",
+    "subject": "Adding",
+    "blank": [],
+    "items": [
+      {
+        "q": "44 + 77",
+        "count": 4,
+        "marks": "7 7 7 7",
+        "unsure": false
+      },
+      {
+        "q": "36 + 48",
+        "count": 3,
+        "marks": "7 9 4",
+        "unsure": false
+      },
+      {
+        "q": "97 + 50",
+        "count": 3,
+        "marks": "2 4 5",
+        "unsure": false
+      },
+      {
+        "q": "66 + 94",
+        "count": 4,
+        "marks": "1 5 1 0",
+        "unsure": false
+      },
+      {
+        "q": "39 + 85",
+        "count": 4,
+        "marks": "1 7 1 4",
+        "unsure": false
+      },
+      {
+        "q": "47 + 67",
+        "count": 4,
+        "marks": "1 0 1 4",
+        "unsure": false
+      },
+      {
+        "q": "42 + 42",
+        "count": 2,
+        "marks": "8 4",
+        "unsure": false
+      },
+      {
+        "q": "42 + 32",
+        "count": 3,
+        "marks": "7 4",
+        "unsure": "answer may be 3 characters with a trailing mark, or 2 characters: 7 4"
+      },
+      {
+        "q": "85 + 86",
+        "count": 4,
+        "marks": "1 6 1 1",
+        "unsure": false
+      },
+      {
+        "q": "54 + 72",
+        "count": 3,
+        "marks": "1 2 6",
+        "unsure": false
+      }
+    ]
+  },
+  "content": "{\"name\":\"\",\"subject\":\"Adding\",\"blank\":[],\"items\":[{\"q\":\"44 + 77\",\"count\":4,\"marks\":\"7 7 7 7\",\"unsure\":false},{\"q\":\"36 + 48\",\"count\":3,\"marks\":\"7 9 4\",\"unsure\":false},{\"q\":\"97 + 50\",\"count\":3,\"marks\":\"2 4 5\",\"unsure\":false},{\"q\":\"66 + 94\",\"count\":4,\"marks\":\"1 5 1 0\",\"unsure\":false},{\"q\":\"39 + 85\",\"count\":4,\"marks\":\"1 7 1 4\",\"unsure\":false},{\"q\":\"47 + 67\",\"count\":4,\"marks\":\"1 0 1 4\",\"unsure\":false},{\"q\":\"42 + 42\",\"count\":2,\"marks\":\"8 4\",\"unsure\":false},{\"q\":\"42 + 32\",\"count\":3,\"marks\":\"7 4\",\"unsure\":\"answer may be 3 characters with a trailing mark, or 2 characters: 7 4\"},{\"q\":\"85 + 86\",\"count\":4,\"marks\":\"1 6 1 1\",\"unsure\":false},{\"q\":\"54 + 72\",\"count\":3,\"marks\":\"1 2 6\",\"unsure\":false}]}",
+  "usage": {
+    "prompt_tokens": 1585,
+    "completion_tokens": 283,
+    "total_tokens": 1868,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 3945,
+  "attempts": 1,
+  "startedAt": 1798744498250,
+  "finishedAt": 1798744502195
+}

@@ -1,0 +1,72 @@
+{
+  "requestHash": "a46e6a51647775fbf9f0ddf97c5aa79bb011aed3f49622239c178f2b7fcc063a",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "Subtract each digit column on its own, writing 0 instead of borrowing when the top digit is smaller.",
+        "steps": [
+          "Line the numbers up by place value.",
+          "In each column, subtract the bottom digit from the top digit only when the top digit is at least as large; otherwise write 0.",
+          "Join the column results and remove any leading zero."
+        ],
+        "js": "s=>{const m=s.match(/([0-9]+)[^0-9]+([0-9]+)/);const a=m[1],b=m[2];const n=Math.max(a.length,b.length);const x=a.padStart(n,'0'),y=b.padStart(n,'0');let r='';for(let i=0;i<n;i++){const u=parseInt(x[i],10),v=parseInt(y[i],10);r+=u>=v?String(u-v):'0';}return String(parseInt(r,10));}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "532 - 214",
+        "right": "318",
+        "notice": "The ones digit is smaller on top, so borrow before deciding that column."
+      },
+      {
+        "q": "760 - 235",
+        "right": "525",
+        "notice": "A zero on top can still lend; check the tens and ones after borrowing."
+      },
+      {
+        "q": "681 - 249",
+        "right": "432",
+        "notice": "Check each column after lending; a smaller top digit does not simply become 0."
+      },
+      {
+        "q": "836 - 417",
+        "right": "419",
+        "notice": "The ones are 6 minus 7, so borrow before subtracting there."
+      },
+      {
+        "q": "705 - 168",
+        "right": "537",
+        "notice": "The middle top digit is 0, so borrow through the hundreds first."
+      },
+      {
+        "q": "928 - 364",
+        "right": "564",
+        "notice": "Borrow for the tens column, then check whether the hundreds digit changed."
+      },
+      {
+        "q": "856 - 423",
+        "right": "433",
+        "notice": "This one needs no borrowing; check that every column was subtracted."
+      }
+    ]
+  },
+  "content": "### 1. Right answers and the child’s answers\n\n| Item | Right answer | Child wrote | Right? |\n|---|---:|---:|---|\n| 647 − 327 | 320 | 320 | Yes |\n| 822 − 549 | 273 | 300 | No |\n| 424 − 155 | 269 | 300 | No |\n| 693 − 682 | 11 | 11 | Yes |\n| 494 − 126 | 368 | 370 | No |\n| 447 − 207 | 240 | 540 | No |\n| 787 − 208 | 579 | 580 | No |\n| 954 − 362 | 592 | 602 | No |\n| 503 − 298 | 205 | 300 | No |\n| 442 − 255 | 187 | 200 | No |\n\n### 2. Where the wrong answers differ\n\nWriting hundreds, tens, ones:\n\n- **822 − 549:** child **300**, right **273**. The child wrote 0 for both smaller top digits instead of borrowing.\n- **424 − 155:** child **300**, right **269**. Again, smaller top digits became 0.\n- **494 − 126:** child **370**, right **368**. The ones column should be 8, not 0.\n- **447 − 207:** child **540**, right **240**. Only the hundreds digit differs: 5 instead of 2. This is the one answer not explained by the main pattern.\n- **787 − 208:** child **580**, right **579**. The ones column should be 9, not 0.\n- **954 − 362:** child **602**, right **592**. The tens column should be 9, and the hundreds digit should then be reduced.\n- **503 − 298:** child **300**, right **205**. The child did not borrow through the zero.\n- **442 − 255:** child **200**, right **187**. Both smaller top digits became 0 instead of being borrowed from.\n\nThe handwritten answer for **447 − 207** still appears to be **540**. If it were **240**, the main rule would fit every item.\n\n### 3. Ideas tried\n\n- Ordinary correct subtraction fails immediately at **822 − 549**.\n- Rounding the correct answer to the nearest ten also fails at **822 − 549**: it would give **270**, not **300**.\n- Subtracting each column independently, writing **0** when the top digit is smaller, matches **9 of 10** answers. Only **447 − 207** differs.\n\n### 4. Best rule, checked by hand\n\n- **494 − 126:** 4−1 = 3, 9−2 = 7, and 4 is smaller than 6, so write 0 → **370**.\n- **954 − 362:** 9−3 = 6, 5 is smaller than 6 so write 0, and 4−2 = 2 → **602**.\n- **693 − 682:** 6−6 = 0, 9−8 = 1, and 3−2 = 1 → **11**.\n\n```json\n{\"allRight\":false,\"rules\":[{\"rule\":\"Subtract each digit column on its own, writing 0 instead of borrowing when the top digit is smaller.\",\"steps\":[\"Line the numbers up by place value.\",\"In each column, subtract the bottom digit from the top digit only when the top digit is at least as large; otherwise write 0.\",\"Join the column results and remove any leading zero.\"],\"js\":\"s=>{const m=s.match(/([0-9]+)[^0-9]+([0-9]+)/);const a=m[1],b=m[2];const n=Math.max(a.length,b.length);const x=a.padStart(n,'0'),y=b.padStart(n,'0');let r='';for(let i=0;i<n;i++){const u=parseInt(x[i],10),v=parseInt(y[i],10);r+=u>=v?String(u-v):'0';}return String(parseInt(r,10));}\"}],\"proposals\":[{\"q\":\"532 - 214\",\"right\":\"318\",\"notice\":\"The ones digit is smaller on top, so borrow before deciding that column.\"},{\"q\":\"760 - 235\",\"right\":\"525\",\"notice\":\"A zero on top can still lend; check the tens and ones after borrowing.\"},{\"q\":\"681 - 249\",\"right\":\"432\",\"notice\":\"Check each column after lending; a smaller top digit does not simply become 0.\"},{\"q\":\"836 - 417\",\"right\":\"419\",\"notice\":\"The ones are 6 minus 7, so borrow before subtracting there.\"},{\"q\":\"705 - 168\",\"right\":\"537\",\"notice\":\"The middle top digit is 0, so borrow through the hundreds first.\"},{\"q\":\"928 - 364\",\"right\":\"564\",\"notice\":\"Borrow for the tens column, then check whether the hundreds digit changed.\"},{\"q\":\"856 - 423\",\"right\":\"433\",\"notice\":\"This one needs no borrowing; check that every column was subtracted.\"}]}\n```",
+  "usage": {
+    "prompt_tokens": 2213,
+    "completion_tokens": 5886,
+    "total_tokens": 8099,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4783
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 33259,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798744778977,
+  "finishedAt": 1798744812237
+}

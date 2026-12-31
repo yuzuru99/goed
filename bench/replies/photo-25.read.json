@@ -1,0 +1,76 @@
+{
+  "requestHash": "4c17376958bf55d3bd5c2bff31495878df8705013da2d8f8fa5f0f1e74e609b2",
+  "reply": {
+    "name": "",
+    "items": [
+      {
+        "q": "42 - 41",
+        "a": "1",
+        "unsure": false
+      },
+      {
+        "q": "61 - 35",
+        "a": "34",
+        "unsure": false
+      },
+      {
+        "q": "84 - 48",
+        "a": "44",
+        "unsure": false
+      },
+      {
+        "q": "60 - 33",
+        "a": "33",
+        "unsure": false
+      },
+      {
+        "q": "90 - 14",
+        "a": "84",
+        "unsure": false
+      },
+      {
+        "q": "74 - 55",
+        "a": "21",
+        "unsure": false
+      },
+      {
+        "q": "85 - 51",
+        "a": "34",
+        "unsure": false
+      },
+      {
+        "q": "79 - 77",
+        "a": "2",
+        "unsure": false
+      },
+      {
+        "q": "52 - 13",
+        "a": "41",
+        "unsure": false
+      },
+      {
+        "q": "47 - 19",
+        "a": "32",
+        "unsure": false
+      }
+    ],
+    "subject": "subtraction"
+  },
+  "content": "{\"name\":\"\",\"items\":[{\"q\":\"42 - 41\",\"a\":\"1\",\"unsure\":false},{\"q\":\"61 - 35\",\"a\":\"34\",\"unsure\":false},{\"q\":\"84 - 48\",\"a\":\"44\",\"unsure\":false},{\"q\":\"60 - 33\",\"a\":\"33\",\"unsure\":false},{\"q\":\"90 - 14\",\"a\":\"84\",\"unsure\":false},{\"q\":\"74 - 55\",\"a\":\"21\",\"unsure\":false},{\"q\":\"85 - 51\",\"a\":\"34\",\"unsure\":false},{\"q\":\"79 - 77\",\"a\":\"2\",\"unsure\":false},{\"q\":\"52 - 13\",\"a\":\"41\",\"unsure\":false},{\"q\":\"47 - 19\",\"a\":\"32\",\"unsure\":false}],\"subject\":\"subtraction\"}",
+  "usage": {
+    "prompt_tokens": 1395,
+    "completion_tokens": 174,
+    "total_tokens": 1569,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 2779,
+  "attempts": 1,
+  "startedAt": 1798744201384,
+  "finishedAt": 1798744204163
+}

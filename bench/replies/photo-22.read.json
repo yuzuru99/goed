@@ -1,0 +1,76 @@
+{
+  "requestHash": "6b00c07328c1f180bd3c127f1e21d9464e6da776515f02b27692b2362cb68c65",
+  "reply": {
+    "name": "",
+    "items": [
+      {
+        "q": "3.23 + 7.45",
+        "a": "10.68",
+        "unsure": false
+      },
+      {
+        "q": "1.1 + 9.8",
+        "a": "10.9",
+        "unsure": false
+      },
+      {
+        "q": "9.72 + 8.1",
+        "a": "17.73",
+        "unsure": false
+      },
+      {
+        "q": "3.41 + 6.9",
+        "a": "9.50",
+        "unsure": false
+      },
+      {
+        "q": "8.9 + 4.75",
+        "a": "12.84",
+        "unsure": false
+      },
+      {
+        "q": "3.60 + 5.72",
+        "a": "8.132",
+        "unsure": false
+      },
+      {
+        "q": "2.5 + 7.55",
+        "a": "9.60",
+        "unsure": false
+      },
+      {
+        "q": "2.92 + 8.79",
+        "a": "10.171",
+        "unsure": false
+      },
+      {
+        "q": "1.4 + 7.3",
+        "a": "8.7",
+        "unsure": false
+      },
+      {
+        "q": "8.9 + 2.78",
+        "a": "10.87",
+        "unsure": false
+      }
+    ],
+    "subject": "addition"
+  },
+  "content": "{\n  \"name\": \"\",\n  \"items\": [\n    {\"q\": \"3.23 + 7.45\", \"a\": \"10.68\", \"unsure\": false},\n    {\"q\": \"1.1 + 9.8\", \"a\": \"10.9\", \"unsure\": false},\n    {\"q\": \"9.72 + 8.1\", \"a\": \"17.73\", \"unsure\": false},\n    {\"q\": \"3.41 + 6.9\", \"a\": \"9.50\", \"unsure\": false},\n    {\"q\": \"8.9 + 4.75\", \"a\": \"12.84\", \"unsure\": false},\n    {\"q\": \"3.60 + 5.72\", \"a\": \"8.132\", \"unsure\": false},\n    {\"q\": \"2.5 + 7.55\", \"a\": \"9.60\", \"unsure\": false},\n    {\"q\": \"2.92 + 8.79\", \"a\": \"10.171\", \"unsure\": false},\n    {\"q\": \"1.4 + 7.3\", \"a\": \"8.7\", \"unsure\": false},\n    {\"q\": \"8.9 + 2.78\", \"a\": \"10.87\", \"unsure\": false}\n  ],\n  \"subject\": \"addition\"\n}",
+  "usage": {
+    "prompt_tokens": 1395,
+    "completion_tokens": 303,
+    "total_tokens": 1698,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 3315,
+  "attempts": 1,
+  "startedAt": 1798744083910,
+  "finishedAt": 1798744087225
+}

@@ -1,0 +1,67 @@
+{
+  "requestHash": "000868b56e2c7b0858ae0827452c06e43c4c5fe48ee833c150131d5c5b67fa7d",
+  "reply": {
+    "allRight": false,
+    "rules": [],
+    "proposals": [
+      {
+        "q": "52 - 27",
+        "right": "25",
+        "notice": "Regroup one ten before subtracting the ones."
+      },
+      {
+        "q": "83 - 46",
+        "right": "37",
+        "notice": "After regrouping, take one ten away from the tens."
+      },
+      {
+        "q": "32 - 47",
+        "right": "-15",
+        "notice": "The top number is smaller, so the answer is negative."
+      },
+      {
+        "q": "71 - 58",
+        "right": "13",
+        "notice": "Check the ones after regrouping: 11 - 8 = 3."
+      },
+      {
+        "q": "90 - 80",
+        "right": "10",
+        "notice": "Subtract the tens; the ones are both zero."
+      },
+      {
+        "q": "95 - 68",
+        "right": "27",
+        "notice": "Regroup, then subtract both columns."
+      },
+      {
+        "q": "46 - 29",
+        "right": "17",
+        "notice": "Do not reverse the ones difference; regroup first."
+      },
+      {
+        "q": "60 - 60",
+        "right": "0",
+        "notice": "Equal numbers have a difference of zero."
+      }
+    ]
+  },
+  "content": "### 1. Check each item\n\n- 82 - 80: right answer 2; child wrote 1; wrong.\n- 77 - 19: right answer 58; child wrote 22; wrong.\n- 29 - 39: right answer -10; child wrote 10; wrong.\n- 44 - 19: right answer 25; child wrote 35; wrong.\n- 67 - 63: right answer 4; child wrote 4; right.\n- 64 - 13: right answer 51; child wrote 51; right.\n- 34 - 13: right answer 21; child wrote 53; wrong.\n- 72 - 59: right answer 13; child wrote 28; wrong.\n- 61 - 24: right answer 37; child wrote 43; wrong.\n- 81 - 80: right answer 1; child wrote 1; right.\n\n### 2. Where the wrong answers differ\n\n- 82 - 80: the ones answer should be 2, not 1.\n- 77 - 19: after borrowing, the tens should be 5 and the ones 8. The child’s 2 and 2 match neither column.\n- 29 - 39: the child has the right size, 10, but lost the minus sign.\n- 44 - 19: the ones answer 5 is right. The tens should be 2 after borrowing, but the child wrote 3.\n- 34 - 13: the tens should be 2 and the ones 1. The child’s 5 and 3 match neither column.\n- 72 - 59: after borrowing, the tens should be 1 and the ones 3. The child’s 2 and 8 match neither column.\n- 61 - 24: after borrowing, the tens should be 3 and the ones 7. The child wrote 4 and 3.\n\n### 3. Ideas tried\n\n- Ordinary subtraction, making negative answers positive: fails at 82 - 80, giving 2 instead of 1.\n- Subtract each column separately and always take the positive digit difference: fails at 82 - 80, giving 2 instead of 1.\n- Add ten to the top ones when needed, but do not reduce the tens: fails at 82 - 80, giving 2 instead of 1.\n- Subtract normally, then reverse the answer’s digits: fails at 82 - 80, giving 2 instead of 1.\n- Add the digits of each number, then subtract those totals: fails at 82 - 80, giving 2 instead of 1.\n\nThe closest near-miss is the separate-column positive-difference idea. It matches 6 of 10 items, but two thirds of this page would require at least 7 matches.\n\n### 4. Hand-check the rejected near-miss\n\nRejected function:\n\n` s=>{let p=s.split(\" - \"),a=Number(p[0]),b=Number(p[1]);let x=Math.floor(a/10),y=a%10,z=Math.floor(b/10),w=b%10;return String(Math.abs(x-z)*10+Math.abs(y-w));}`\n\n- 77 - 19 gives 62, not the child’s 22.\n- 34 - 13 gives 21, not the child’s 53.\n- 64 - 13 gives 51, which matches.\n\n```json\n{\"allRight\":false,\"rules\":[],\"proposals\":[{\"q\":\"52 - 27\",\"right\":\"25\",\"notice\":\"Regroup one ten before subtracting the ones.\"},{\"q\":\"83 - 46\",\"right\":\"37\",\"notice\":\"After regrouping, take one ten away from the tens.\"},{\"q\":\"32 - 47\",\"right\":\"-15\",\"notice\":\"The top number is smaller, so the answer is negative.\"},{\"q\":\"71 - 58\",\"right\":\"13\",\"notice\":\"Check the ones after regrouping: 11 - 8 = 3.\"},{\"q\":\"90 - 80\",\"right\":\"10\",\"notice\":\"Subtract the tens; the ones are both zero.\"},{\"q\":\"95 - 68\",\"right\":\"27\",\"notice\":\"Regroup, then subtract both columns.\"},{\"q\":\"46 - 29\",\"right\":\"17\",\"notice\":\"Do not reverse the ones difference; regroup first.\"},{\"q\":\"60 - 60\",\"right\":\"0\",\"notice\":\"Equal numbers have a difference of zero.\"}]}\n```",
+  "usage": {
+    "prompt_tokens": 1927,
+    "completion_tokens": 16677,
+    "total_tokens": 18604,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 15724
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 90585,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798744396852,
+  "finishedAt": 1798744487438
+}

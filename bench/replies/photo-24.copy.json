@@ -1,0 +1,83 @@
+{
+  "requestHash": "cf6ca1661209bde21188cbb3dd8ce4e7ad6deb9e28d32bbceebd727f1424ca81",
+  "reply": {
+    "name": "",
+    "subject": "Take away",
+    "blank": [
+      "681 - 185"
+    ],
+    "items": [
+      {
+        "q": "895 - 788",
+        "count": 3,
+        "marks": "1 1 3",
+        "unsure": false
+      },
+      {
+        "q": "318 - 194",
+        "count": 3,
+        "marks": "1 2 4",
+        "unsure": false
+      },
+      {
+        "q": "475 - 123",
+        "count": 3,
+        "marks": "3 5 2",
+        "unsure": false
+      },
+      {
+        "q": "951 - 566",
+        "count": 3,
+        "marks": "3 9 5",
+        "unsure": false
+      },
+      {
+        "q": "718 - 609",
+        "count": 3,
+        "marks": "1 1 1",
+        "unsure": false
+      },
+      {
+        "q": "748 - 390",
+        "count": 3,
+        "marks": "3 5 8",
+        "unsure": false
+      },
+      {
+        "q": "830 - 181",
+        "count": 3,
+        "marks": "6 5 1",
+        "unsure": false
+      },
+      {
+        "q": "598 - 483",
+        "count": 3,
+        "marks": "1 1 5",
+        "unsure": false
+      },
+      {
+        "q": "881 - 785",
+        "count": 3,
+        "marks": "1 0 4",
+        "unsure": false
+      }
+    ]
+  },
+  "content": "{\"name\":\"\",\"subject\":\"Take away\",\"blank\":[\"681 - 185\"],\"items\":[{\"q\":\"895 - 788\",\"count\":3,\"marks\":\"1 1 3\",\"unsure\":false},{\"q\":\"318 - 194\",\"count\":3,\"marks\":\"1 2 4\",\"unsure\":false},{\"q\":\"475 - 123\",\"count\":3,\"marks\":\"3 5 2\",\"unsure\":false},{\"q\":\"951 - 566\",\"count\":3,\"marks\":\"3 9 5\",\"unsure\":false},{\"q\":\"718 - 609\",\"count\":3,\"marks\":\"1 1 1\",\"unsure\":false},{\"q\":\"748 - 390\",\"count\":3,\"marks\":\"3 5 8\",\"unsure\":false},{\"q\":\"830 - 181\",\"count\":3,\"marks\":\"6 5 1\",\"unsure\":false},{\"q\":\"598 - 483\",\"count\":3,\"marks\":\"1 1 5\",\"unsure\":false},{\"q\":\"881 - 785\",\"count\":3,\"marks\":\"1 0 4\",\"unsure\":false}]}",
+  "usage": {
+    "prompt_tokens": 1585,
+    "completion_tokens": 239,
+    "total_tokens": 1824,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 3436,
+  "attempts": 1,
+  "startedAt": 1798744153315,
+  "finishedAt": 1798744156751
+}

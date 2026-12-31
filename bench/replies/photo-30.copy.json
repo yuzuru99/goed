@@ -1,0 +1,87 @@
+{
+  "requestHash": "40e057b9652ecf13a67f01d52d22fa88e8d3cd4de64ac8f2b96c47fd295d9a1d",
+  "reply": {
+    "name": "",
+    "subject": "Take away",
+    "blank": [],
+    "items": [
+      {
+        "q": "647 - 327",
+        "count": 3,
+        "marks": "3 2 0",
+        "unsure": false
+      },
+      {
+        "q": "822 - 549",
+        "count": 3,
+        "marks": "3 0 0",
+        "unsure": false
+      },
+      {
+        "q": "424 - 155",
+        "count": 3,
+        "marks": "3 0 0",
+        "unsure": false
+      },
+      {
+        "q": "693 - 682",
+        "count": 2,
+        "marks": "1 1",
+        "unsure": false
+      },
+      {
+        "q": "494 - 126",
+        "count": 3,
+        "marks": "3 7 0",
+        "unsure": false
+      },
+      {
+        "q": "447 - 207",
+        "count": 3,
+        "marks": "5 4 0",
+        "unsure": false
+      },
+      {
+        "q": "787 - 208",
+        "count": 3,
+        "marks": "5 8 0",
+        "unsure": false
+      },
+      {
+        "q": "954 - 362",
+        "count": 3,
+        "marks": "6 0 2",
+        "unsure": false
+      },
+      {
+        "q": "503 - 298",
+        "count": 3,
+        "marks": "3 0 0",
+        "unsure": false
+      },
+      {
+        "q": "442 - 255",
+        "count": 3,
+        "marks": "2 0 0",
+        "unsure": false
+      }
+    ]
+  },
+  "content": "{\"name\":\"\",\"subject\":\"Take away\",\"blank\":[],\"items\":[{\"q\":\"647 - 327\",\"count\":3,\"marks\":\"3 2 0\",\"unsure\":false},{\"q\":\"822 - 549\",\"count\":3,\"marks\":\"3 0 0\",\"unsure\":false},{\"q\":\"424 - 155\",\"count\":3,\"marks\":\"3 0 0\",\"unsure\":false},{\"q\":\"693 - 682\",\"count\":2,\"marks\":\"1 1\",\"unsure\":false},{\"q\":\"494 - 126\",\"count\":3,\"marks\":\"3 7 0\",\"unsure\":false},{\"q\":\"447 - 207\",\"count\":3,\"marks\":\"5 4 0\",\"unsure\":false},{\"q\":\"787 - 208\",\"count\":3,\"marks\":\"5 8 0\",\"unsure\":false},{\"q\":\"954 - 362\",\"count\":3,\"marks\":\"6 0 2\",\"unsure\":false},{\"q\":\"503 - 298\",\"count\":3,\"marks\":\"3 0 0\",\"unsure\":false},{\"q\":\"442 - 255\",\"count\":3,\"marks\":\"2 0 0\",\"unsure\":false}]}",
+  "usage": {
+    "prompt_tokens": 1585,
+    "completion_tokens": 256,
+    "total_tokens": 1841,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 3721,
+  "attempts": 1,
+  "startedAt": 1798744724983,
+  "finishedAt": 1798744728705
+}

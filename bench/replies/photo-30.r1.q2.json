@@ -1,0 +1,73 @@
+{
+  "requestHash": "3e1eeb59dd946575afcbf670a257f15d378e2c524752a40a66bf940f8ae0cf65",
+  "reply": {
+    "allRight": false,
+    "rules": [
+      {
+        "rule": "Subtract each column separately, writing 0 instead of borrowing when the top digit is smaller.",
+        "steps": [
+          "Start with the hundreds column and move right.",
+          "Subtract the bottom digit from the top digit when the top digit is large enough.",
+          "If the top digit is smaller, write 0 and do not borrow.",
+          "Leave off any leading zero."
+        ],
+        "js": "s=>{const m=s.match(/(\\d+)\\s*-\\s*(\\d+)/);const a=m[1],b=m[2].padStart(a.length,\"0\");let r=\"\";for(let i=0;i<a.length;i++){const x=Number(a[i]),y=Number(b[i]);r+=x>=y?String(x-y):\"0\";}return r.replace(/^0+(?=\\d)/,\"\");}"
+      }
+    ],
+    "proposals": [
+      {
+        "q": "376 - 189",
+        "right": "187",
+        "notice": "The tens and ones need to borrow; a smaller top digit does not become zero."
+      },
+      {
+        "q": "512 - 347",
+        "right": "165",
+        "notice": "Borrow for the tens and ones, then subtract each column."
+      },
+      {
+        "q": "705 - 268",
+        "right": "437",
+        "notice": "A zero on top can still borrow from the hundreds."
+      },
+      {
+        "q": "860 - 475",
+        "right": "385",
+        "notice": "When the top tens digit is smaller, borrow rather than write zero."
+      },
+      {
+        "q": "231 - 158",
+        "right": "73",
+        "notice": "Borrow from the hundreds through the tens when both lower columns need help."
+      },
+      {
+        "q": "604 - 329",
+        "right": "275",
+        "notice": "Borrow for the tens and ones before subtracting; do not replace each hard column with zero."
+      },
+      {
+        "q": "842 - 365",
+        "right": "477",
+        "notice": "Use borrowing in the tens and ones, then check the hundreds again."
+      }
+    ]
+  },
+  "content": "1. Page check\n\n647 - 327: right 320; child 320; right.  \n822 - 549: right 273; child 300; wrong.  \n424 - 155: right 269; child 300; wrong.  \n693 - 682: right 11; child 11; right.  \n494 - 126: right 368; child 370; wrong.  \n447 - 207: right 240; child 540; wrong.  \n787 - 208: right 579; child 580; wrong.  \n954 - 362: right 592; child 602; wrong.  \n503 - 298: right 205; child 300; wrong.  \n442 - 255: right 187; child 200; wrong.\n\n2. Wrong-item diagnosis\n\n822 - 549: child wrote hundreds 3, tens 0, ones 0. This looks like 8 - 5, then writing 0 because 2 is smaller than 4 and 2 is smaller than 9, with no borrowing.  \n424 - 155: child wrote 3, 0, 0. This looks like 4 - 1, then 0 for the smaller tens and ones digits, with no borrowing.  \n494 - 126: child wrote 3, 7, 0. The hundreds and tens match separate subtraction; the ones became 0 instead of borrowing to make 8.  \n447 - 207: child wrote 5, 4, 0. The tens and ones match separate subtraction, but the hundreds should be 2, not 5. This is the one item not explained by the best repeated rule.  \n787 - 208: child wrote 5, 8, 0. The ones became 0 instead of borrowing to make 9, so the tens were not reduced.  \n954 - 362: child wrote 6, 0, 2. The tens became 0 instead of borrowing to make 9, so the hundreds were not reduced.  \n503 - 298: child wrote 3, 0, 0. The smaller tens and ones digits became 0, with no borrowing through the zero.  \n442 - 255: child wrote 2, 0, 0. Both smaller lower columns became 0, with no borrowing, so the hundreds stayed 2.\n\n3. Ideas tested\n\nUsual borrowing subtraction: stops at 822 - 549, because it gives 273, not 300.  \nRound the correct answer to the nearest ten: stops at 822 - 549, because it gives 270, not 300.  \nRound the correct answer to the nearest hundred: stops at 647 - 327, because it gives 300, not 320.  \nSubtract hundreds and tens only, put 0 in the ones place, and never borrow: stops at 693 - 682, because it gives 10, not 11.  \nSubtract each column separately; if the top digit is smaller, write 0 and do not borrow: gives 320, 300, 300, 11, 370, 240, 580, 602, 300, 200. This matches 9 of 10 answers.\n\n4. Hand checks for the best rule\n\n822 - 549: 8 - 5 gives 3; 2 is smaller than 4, so write 0; 2 is smaller than 9, so write 0. Result: 300.  \n954 - 362: 9 - 3 gives 6; 5 is smaller than 6, so write 0; 4 - 2 gives 2. Result: 602.  \n647 - 327: 6 - 3 gives 3; 4 - 2 gives 2; 7 - 7 gives 0. Result: 320.\n\n```json\n{\"allRight\":false,\"rules\":[{\"rule\":\"Subtract each column separately, writing 0 instead of borrowing when the top digit is smaller.\",\"steps\":[\"Start with the hundreds column and move right.\",\"Subtract the bottom digit from the top digit when the top digit is large enough.\",\"If the top digit is smaller, write 0 and do not borrow.\",\"Leave off any leading zero.\"],\"js\":\"s=>{const m=s.match(/(\\\\d+)\\\\s*-\\\\s*(\\\\d+)/);const a=m[1],b=m[2].padStart(a.length,\\\"0\\\");let r=\\\"\\\";for(let i=0;i<a.length;i++){const x=Number(a[i]),y=Number(b[i]);r+=x>=y?String(x-y):\\\"0\\\";}return r.replace(/^0+(?=\\\\d)/,\\\"\\\");}\"}],\"proposals\":[{\"q\":\"376 - 189\",\"right\":\"187\",\"notice\":\"The tens and ones need to borrow; a smaller top digit does not become zero.\"},{\"q\":\"512 - 347\",\"right\":\"165\",\"notice\":\"Borrow for the tens and ones, then subtract each column.\"},{\"q\":\"705 - 268\",\"right\":\"437\",\"notice\":\"A zero on top can still borrow from the hundreds.\"},{\"q\":\"860 - 475\",\"right\":\"385\",\"notice\":\"When the top tens digit is smaller, borrow rather than write zero.\"},{\"q\":\"231 - 158\",\"right\":\"73\",\"notice\":\"Borrow from the hundreds through the tens when both lower columns need help.\"},{\"q\":\"604 - 329\",\"right\":\"275\",\"notice\":\"Borrow for the tens and ones before subtracting; do not replace each hard column with zero.\"},{\"q\":\"842 - 365\",\"right\":\"477\",\"notice\":\"Use borrowing in the tens and ones, then check the hundreds again.\"}]}\n```",
+  "usage": {
+    "prompt_tokens": 1927,
+    "completion_tokens": 9909,
+    "total_tokens": 11836,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 8690
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 50254,
+  "attempts": 1,
+  "cancelledQuestions": 0,
+  "startedAt": 1798744728711,
+  "finishedAt": 1798744778965
+}

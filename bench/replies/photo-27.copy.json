@@ -1,0 +1,87 @@
+{
+  "requestHash": "731b5db22567e4fccf5c6cd14bdb9bd872ebf2a5e07fa38f9c39268bb113d062",
+  "reply": {
+    "name": "",
+    "subject": "Times",
+    "blank": [],
+    "items": [
+      {
+        "q": "82 x 8",
+        "count": 3,
+        "marks": "6 4 6",
+        "unsure": false
+      },
+      {
+        "q": "94 x 7",
+        "count": 3,
+        "marks": "6 3 8",
+        "unsure": false
+      },
+      {
+        "q": "91 x 7",
+        "count": 3,
+        "marks": "6 3 7",
+        "unsure": false
+      },
+      {
+        "q": "40 x 9",
+        "count": 3,
+        "marks": "3 6 0",
+        "unsure": false
+      },
+      {
+        "q": "44 x 6",
+        "count": 3,
+        "marks": "2 4 4",
+        "unsure": false
+      },
+      {
+        "q": "35 x 8",
+        "count": 3,
+        "marks": "2 4 0",
+        "unsure": false
+      },
+      {
+        "q": "18 x 4",
+        "count": 2,
+        "marks": "4 2",
+        "unsure": false
+      },
+      {
+        "q": "57 x 7",
+        "count": 3,
+        "marks": "3 9 9",
+        "unsure": false
+      },
+      {
+        "q": "91 x 6",
+        "count": 3,
+        "marks": "5 4 6",
+        "unsure": false
+      },
+      {
+        "q": "39 x 4",
+        "count": 3,
+        "marks": "1 2 6",
+        "unsure": false
+      }
+    ]
+  },
+  "content": "{\"name\":\"\",\"subject\":\"Times\",\"blank\":[],\"items\":[{\"q\":\"82 x 8\",\"count\":3,\"marks\":\"6 4 6\",\"unsure\":false},{\"q\":\"94 x 7\",\"count\":3,\"marks\":\"6 3 8\",\"unsure\":false},{\"q\":\"91 x 7\",\"count\":3,\"marks\":\"6 3 7\",\"unsure\":false},{\"q\":\"40 x 9\",\"count\":3,\"marks\":\"3 6 0\",\"unsure\":false},{\"q\":\"44 x 6\",\"count\":3,\"marks\":\"2 4 4\",\"unsure\":false},{\"q\":\"35 x 8\",\"count\":3,\"marks\":\"2 4 0\",\"unsure\":false},{\"q\":\"18 x 4\",\"count\":2,\"marks\":\"4 2\",\"unsure\":false},{\"q\":\"57 x 7\",\"count\":3,\"marks\":\"3 9 9\",\"unsure\":false},{\"q\":\"91 x 6\",\"count\":3,\"marks\":\"5 4 6\",\"unsure\":false},{\"q\":\"39 x 4\",\"count\":3,\"marks\":\"1 2 6\",\"unsure\":false}]}",
+  "usage": {
+    "prompt_tokens": 1585,
+    "completion_tokens": 255,
+    "total_tokens": 1840,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 3769,
+  "attempts": 1,
+  "startedAt": 1798744265752,
+  "finishedAt": 1798744269521
+}

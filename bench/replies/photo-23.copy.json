@@ -1,0 +1,81 @@
+{
+  "requestHash": "6e2a4471a3477d697460d50b7ad2f882740e805d6da42a2e638e420e74a4b406",
+  "reply": {
+    "name": "",
+    "subject": "Multiplication",
+    "blank": [],
+    "items": [
+      {
+        "q": "88 x 5",
+        "count": 3,
+        "marks": "4 0 0",
+        "unsure": false
+      },
+      {
+        "q": "29 x 5",
+        "count": 3,
+        "marks": "1 0 5",
+        "unsure": false
+      },
+      {
+        "q": "27 x 7",
+        "count": 3,
+        "marks": "1 4 9",
+        "unsure": false
+      },
+      {
+        "q": "94 x 5",
+        "count": 3,
+        "marks": "4 5 0",
+        "unsure": false
+      },
+      {
+        "q": "39 x 9",
+        "count": 3,
+        "marks": "2 7 1",
+        "unsure": false
+      },
+      {
+        "q": "73 x 3",
+        "count": 3,
+        "marks": "2 1 9",
+        "unsure": false
+      },
+      {
+        "q": "67 x 7",
+        "count": 3,
+        "marks": "4 2 9",
+        "unsure": false
+      },
+      {
+        "q": "14 x 8",
+        "count": 2,
+        "marks": "8 2",
+        "unsure": false
+      },
+      {
+        "q": "86 x 7",
+        "count": 3,
+        "marks": "5 6 2",
+        "unsure": false
+      }
+    ]
+  },
+  "content": "{\"name\":\"\",\"subject\":\"Multiplication\",\"blank\":[],\"items\":[{\"q\":\"88 x 5\",\"count\":3,\"marks\":\"4 0 0\",\"unsure\":false},{\"q\":\"29 x 5\",\"count\":3,\"marks\":\"1 0 5\",\"unsure\":false},{\"q\":\"27 x 7\",\"count\":3,\"marks\":\"1 4 9\",\"unsure\":false},{\"q\":\"94 x 5\",\"count\":3,\"marks\":\"4 5 0\",\"unsure\":false},{\"q\":\"39 x 9\",\"count\":3,\"marks\":\"2 7 1\",\"unsure\":false},{\"q\":\"73 x 3\",\"count\":3,\"marks\":\"2 1 9\",\"unsure\":false},{\"q\":\"67 x 7\",\"count\":3,\"marks\":\"4 2 9\",\"unsure\":false},{\"q\":\"14 x 8\",\"count\":2,\"marks\":\"8 2\",\"unsure\":false},{\"q\":\"86 x 7\",\"count\":3,\"marks\":\"5 6 2\",\"unsure\":false}]}",
+  "usage": {
+    "prompt_tokens": 1585,
+    "completion_tokens": 231,
+    "total_tokens": 1816,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 3234,
+  "attempts": 1,
+  "startedAt": 1798744125288,
+  "finishedAt": 1798744128522
+}

@@ -1,0 +1,81 @@
+{
+  "requestHash": "8ab238fc6dc44b860abb7591a7b425c095d6deb10be6b0d1727b144c109e7005",
+  "reply": {
+    "name": "",
+    "subject": "Arithmetic",
+    "blank": [],
+    "items": [
+      {
+        "q": "657 - 388",
+        "count": 4,
+        "marks": "3 7 9",
+        "unsure": false
+      },
+      {
+        "q": "443 - 317",
+        "count": 3,
+        "marks": "1 3 6",
+        "unsure": false
+      },
+      {
+        "q": "904 - 340",
+        "count": 3,
+        "marks": "6 6 4",
+        "unsure": false
+      },
+      {
+        "q": "336 - 205",
+        "count": 3,
+        "marks": "1 3 1",
+        "unsure": false
+      },
+      {
+        "q": "592 - 179",
+        "count": 3,
+        "marks": "4 2 3",
+        "unsure": false
+      },
+      {
+        "q": "918 - 55",
+        "count": 3,
+        "marks": "9 6 3",
+        "unsure": false
+      },
+      {
+        "q": "262 - 77",
+        "count": 3,
+        "marks": "2 9 5",
+        "unsure": false
+      },
+      {
+        "q": "927 - 757",
+        "count": 3,
+        "marks": "2 7 0",
+        "unsure": false
+      },
+      {
+        "q": "592 - 262",
+        "count": 3,
+        "marks": "3 3 0",
+        "unsure": false
+      }
+    ]
+  },
+  "content": "{\"name\":\"\",\"subject\":\"Arithmetic\",\"blank\":[],\"items\":[{\"q\":\"657 - 388\",\"count\":4,\"marks\":\"3 7 9\",\"unsure\":false},{\"q\":\"443 - 317\",\"count\":3,\"marks\":\"1 3 6\",\"unsure\":false},{\"q\":\"904 - 340\",\"count\":3,\"marks\":\"6 6 4\",\"unsure\":false},{\"q\":\"336 - 205\",\"count\":3,\"marks\":\"1 3 1\",\"unsure\":false},{\"q\":\"592 - 179\",\"count\":3,\"marks\":\"4 2 3\",\"unsure\":false},{\"q\":\"918 - 55\",\"count\":3,\"marks\":\"9 6 3\",\"unsure\":false},{\"q\":\"262 - 77\",\"count\":3,\"marks\":\"2 9 5\",\"unsure\":false},{\"q\":\"927 - 757\",\"count\":3,\"marks\":\"2 7 0\",\"unsure\":false},{\"q\":\"592 - 262\",\"count\":3,\"marks\":\"3 3 0\",\"unsure\":false}]}",
+  "usage": {
+    "prompt_tokens": 1585,
+    "completion_tokens": 234,
+    "total_tokens": 1819,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 3032,
+  "attempts": 1,
+  "startedAt": 1798744230018,
+  "finishedAt": 1798744233051
+}

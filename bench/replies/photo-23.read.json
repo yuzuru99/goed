@@ -1,0 +1,71 @@
+{
+  "requestHash": "a2e9098cd6bd3604e5c76424ba0e2ac4bce79720e685547b74060c02b656671f",
+  "reply": {
+    "name": "",
+    "items": [
+      {
+        "q": "88 x 5",
+        "a": "400",
+        "unsure": false
+      },
+      {
+        "q": "29 x 5",
+        "a": "105",
+        "unsure": false
+      },
+      {
+        "q": "27 x 7",
+        "a": "149",
+        "unsure": false
+      },
+      {
+        "q": "94 x 5",
+        "a": "450",
+        "unsure": false
+      },
+      {
+        "q": "39 x 9",
+        "a": "271",
+        "unsure": false
+      },
+      {
+        "q": "73 x 3",
+        "a": "219",
+        "unsure": false
+      },
+      {
+        "q": "67 x 7",
+        "a": "429",
+        "unsure": false
+      },
+      {
+        "q": "14 x 8",
+        "a": "82",
+        "unsure": false
+      },
+      {
+        "q": "86 x 7",
+        "a": "562",
+        "unsure": false
+      }
+    ],
+    "subject": "multiplication"
+  },
+  "content": "{\"name\":\"\",\"items\":[{\"q\":\"88 x 5\",\"a\":\"400\",\"unsure\":false},{\"q\":\"29 x 5\",\"a\":\"105\",\"unsure\":false},{\"q\":\"27 x 7\",\"a\":\"149\",\"unsure\":false},{\"q\":\"94 x 5\",\"a\":\"450\",\"unsure\":false},{\"q\":\"39 x 9\",\"a\":\"271\",\"unsure\":false},{\"q\":\"73 x 3\",\"a\":\"219\",\"unsure\":false},{\"q\":\"67 x 7\",\"a\":\"429\",\"unsure\":false},{\"q\":\"14 x 8\",\"a\":\"82\",\"unsure\":false},{\"q\":\"86 x 7\",\"a\":\"562\",\"unsure\":false}],\"subject\":\"multiplication\"}",
+  "usage": {
+    "prompt_tokens": 1395,
+    "completion_tokens": 158,
+    "total_tokens": 1553,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 2504,
+  "attempts": 1,
+  "startedAt": 1798744125286,
+  "finishedAt": 1798744127790
+}
