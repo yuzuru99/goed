@@ -1,4 +1,4 @@
-import { localAnswer } from '../lib/answers.js';
+import { localAnswer } from './answers.js';
 
 export { localAnswer };
 
