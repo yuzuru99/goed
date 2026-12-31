@@ -11,6 +11,8 @@
     "node": ">=20"
   },
   "dependencies": {
+    "@fontsource/andika": "^6.0.2",
+    "@fontsource/schoolbell": "^6.0.0",
     "quickjs-emscripten": "^0.23.0"
   }
 }

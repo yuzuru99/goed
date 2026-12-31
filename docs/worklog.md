@@ -107,3 +107,9 @@
 - Test after: pending full-suite run.
 +- Test after: `npm test` passed 32 of 32 tests; Ada has no slip and all ten answers match.
 *** End Patch
+
+## Part 2, step 1: start screen and shared shell
+
+- Changed: added the responsive Goed shell and start screen, upload/sample controls, locally served Andika and Schoolbell fonts, and the WOFF2 MIME type. Preserved 12-hour clock results while keeping times that start above 12 on a 24-hour clock.
+- Reason: the root URL returned 404, so none of the designed screens could be reached; 24-hour times also needed to remain distinguishable from 12-hour times.
+- Retest: the new root-page regression failed with 404 before implementation and now passes. `npm test` passed 34 of 34 tests, including `14:50 + 20 = 15:10` and `23:50 + 20 = 00:10`. Chromium screenshots at 390, 820 and 1280 pixels matched the start-screen composition with no horizontal overflow.

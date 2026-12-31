@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d9e9f4">
+  <title>Goed — find the rule behind a mistake</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><a class="wordmark" href="/" aria-label="Goed home">Goed</a></header>
+  <main id="main" tabindex="-1">
+    <section class="start-grid" aria-labelledby="start-title">
+      <div class="start-copy">
+        <h1 id="start-title">A child who writes “goed” is following a rule.</h1>
+        <p class="lede">Photograph one page of homework. Goed works out the rule behind the wrong answers, then guesses the next one so you can see if it is right.</p>
+        <div class="start-actions">
+          <button class="button" id="take-photo" type="button">Take a photo of a page</button>
+          <button class="button button-light" id="choose-picture" type="button">Choose a picture</button>
+        </div>
+        <input class="visually-hidden" id="photo-input" type="file" accept="image/*" capture="environment" aria-label="Choose a homework photo">
+        <p class="sample-prompt">No page at hand? Try one of these.</p>
+        <div class="sample-grid" id="sample-grid">
+          <button class="sample-card" type="button" data-sample="mia"><img src="/samples/mia.jpg" alt="Mia’s subtraction page"><span>Mia, subtraction</span></button>
+          <button class="sample-card" type="button" data-sample="leo"><img src="/samples/leo.jpg" alt="Leo’s past-tense page"><span>Leo, past tense</span></button>
+          <button class="sample-card" type="button" data-sample="ada"><img src="/samples/ada.jpg" alt="Ada’s clock-times page"><span>Ada, clock times</span></button>
+        </div>
+        <details class="more-samples">
+          <summary>Try Noah or Sam</summary>
+          <div class="sample-grid">
+            <button class="sample-card" type="button" data-sample="noah"><img src="/samples/noah.jpg" alt="Noah’s addition page"><span>Noah, addition</span></button>
+            <button class="sample-card" type="button" data-sample="sam"><img src="/samples/sam.jpg" alt="Sam’s subtraction page"><span>Sam, subtraction</span></button>
+          </div>
+        </details>
+      </div>
+      <div class="start-picture paper-frame" aria-label="Example of Goed guessing Leo’s next answer">
+        <img src="/samples/leo.jpg" alt="Leo’s past-tense homework with ticks and crosses">
+        <aside class="example-guess"><span>Next word: <strong>run</strong></span><span>Leo will write <b class="handwritten">runed</b></span></aside>
+      </div>
+    </section>
+  </main>
+  <div id="live" class="visually-hidden" role="status" aria-live="polite"></div>
+  <div id="print-sheet" aria-hidden="true"></div>
+</body>
+</html>
