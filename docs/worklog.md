@@ -298,3 +298,11 @@ The two single replies that failed: one said that everything is right about a pa
 - Reason: browser cancellation alone did not abort the server's two upstream requests, and “a little while” understated the measured wait.
 - Test before: the progress module did not exist, and the HTTP cancellation regression showed neither Step 5 signal aborted (its first run also timed out while the server kept the unanswered request).
 - Test after: progress and HTTP cancellation tests passed 2 of 2; both upstream signals were aborted after Stop. `npm test` passed 265 of 265.
+
+## Measured engine, step 4: specification
+
+- Task: bring `docs/spec.md` in line with the implemented engine and the sealed comparison contract.
+- Changed: documented paired questions, local confirmation, two-round feedback, fenced JSON, 200-second rules calls, honest progress, cancellation, sample replay, benchmark commands, hashes, scoring, and cost accounting.
+- Reason: the specification still promised four rounds, bare JSON, and an unspecified comparison.
+- Test before: both new specification regressions failed against the old text.
+- Test after: pending final run with the benchmark work.

@@ -7,8 +7,8 @@ The name: a child who writes "goed" instead of "went" is not careless. The child
 ## How it works
 
 1. **Read.** Step 5 looks at the photo and returns every item with exactly what the child wrote, mistakes included.
-2. **Find.** Step 5 writes up to three candidate rules, each as a small function `s => text` that returns what this child would write.
-3. **Check.** Our own code runs each function on the page in a sandbox. What does not match goes back to Step 5, at most four rounds. The model never decides by itself that it is right.
+2. **Find.** Two independent Step 5 questions run at the same time. Each works through the page on paper, then writes up to three candidate rules, each as a small function `s => text` that returns what this child would write.
+3. **Check.** Our own code runs each function on the page in a sandbox. The first reply with a rule confirmed on every item wins and cancels the other question. Otherwise the better nearly-right rule goes back for feedback, with two questions again, for at most two rounds. The model never decides by itself that it is right.
 4. **Guess.** Step 5 proposes new items with their right answers. Our code runs the rule on them and picks one where the rule gives a wrong answer. When two rules are left, it picks an item on which they differ.
 5. **Practise.** Three items on which the wrong rule and the right answer are far apart, with a way for the child to notice it alone.
 
@@ -18,15 +18,17 @@ The name: a child who writes "goed" instead of "went" is not careless. The child
 |---|---|---|
 | `fits` | one rule gives every answer | the rule and the guess |
 | `nearly` | one rule gives at least two thirds of the answers and at most three do not fit | "One rule fits 7 of Noah's 9 answers", then the cut-out of each item that does not fit, with the readings that are possible |
-| `none` | no rule gives two thirds of the page | "There is no single rule behind this page", and what to do instead |
-| `right` | every answer is right | "Nothing to fix here" |
+| `none` | both questions found no rule and no nearly-right rule remains | "There is no single rule behind this page", and what to do instead |
+| `right` | every answer is right, and local calculation does not know a wrong answer | "Nothing to fix here" |
 | `unreadable` | fewer than four answers could be read | what to do for a better photo, and a way to type the answers |
 
 ## Technical frame
 
 - Node 20 or newer. One server file with the built-in `http` module, plain JavaScript modules, plain HTML and CSS in the browser. No build step. The only runtime dependency is `quickjs-emscripten`.
 - Must work on Windows and on Linux. `npm install`, `npm test`, `npm start`.
-- Step 5 is called from the server only: `POST https://api.stepfun.ai/v1/chat/completions`, model `step-5`, key from the environment variable `STEP_API_KEY`. Photos go in as a base64 data URL with `detail: "high"` (the default `low` is too coarse for handwriting). Use `response_format: {"type":"json_object"}` and `reasoning_effort: "high"`.
+- Step 5 is called from the server only: `POST https://api.stepfun.ai/v1/chat/completions`, model `step-5`, key from the environment variable `STEP_API_KEY`. Photos go in as a base64 data URL with `detail: "high"` (the default `low` is too coarse for handwriting). Reading keeps `response_format: {"type":"json_object"}` and `reasoning_effort: "high"`. Rules use the measured paper-first prompt, `reasoning_effort: "high"`, `max_tokens: 18000`, no `response_format`, and a 200-second limit. The JSON is taken from the last fenced block; text before it is allowed. A cut-off reply or one without JSON counts as finding nothing.
+- Two questions may fail independently. One usable reply is enough; if both fail, the existing clear key, credit, busy, timeout, or server messages reach the adult. Stop aborts both upstream calls.
+- Where right answers can be calculated, a locally known wrong answer vetoes an `allRight` claim. The progress screen says that most pages take about half a minute and hard ones can take two minutes or more.
 - The key never reaches the browser, a log or the repository. Photos are not stored.
 - Functions written by the model run in QuickJS with a time limit of 200 ms and a memory limit of 16 MB. They see nothing of Node: no `process`, no `require`, no `fetch`. A function that contains three or more of the page's own answers as literals is refused, because it remembers the page and explains nothing.
 
@@ -47,14 +49,14 @@ test/*.test.js       node --test
 ## Routes
 
 - `POST /api/read` with `{image}` or `{sample}` gives `{name, items: [{q, a, unsure}], subject}`
-- `POST /api/diagnose` with `{items, sample?}` gives `{outcome, rule, steps, js, misfits: [{q, a, maybe}], guess: {q, child, right}, practice: [{q, child, right, notice}], rounds}`
+- `POST /api/diagnose` with `{items, sample?}` gives `{outcome, rule, steps, js, misfits: [{q, a, maybe}], guess: {q, child, right}, practice: [{q, child, right, notice}], rounds}`; `rounds` is at most 2
 - `POST /api/answer` with `{diagnosis, answer}` gives `{holds, message}`; when two rules were left, it drops the one that the answer rules out
 
 Every error comes back as `{error: {code, message}}` with a message an adult can act on.
 
 ## Without a key
 
-The sample pages work without a key, from recorded replies of Step 5. The page then says "Saved reply from Step 5". Uploading an own photo without a key gives a clear message, never a crash. The checking code runs live in both cases.
+The five sample pages work without a key, from their recorded replies of Step 5. The page then says "Saved reply from Step 5". Uploading an own photo without a key gives a clear message, never a crash. The checking code runs live in both cases.
 
 ## Done when: part 1, the engine
 
@@ -62,8 +64,8 @@ The sample pages work without a key, from recorded replies of Step 5. The page t
 2. For all five sample pages the outcome is as expected: Mia `fits`, Leo `fits`, Ada `fits`, Noah `nearly` with exactly the two items 19 + 27 and 39 + 37 as misfits, Sam `none`.
 3. An endless loop in a function ends within a second and counts as "does not match". `process`, `require` and `fetch` are undefined inside the sandbox.
 4. A function that lists the page's answers is refused.
-5. With a fake Step 5 that answers wrongly twice and correctly the third time, the loop ends with `fits` and `rounds: 3`. With one that never gets there, it stops after four rounds.
-6. A reply that is not JSON, a timeout, and the statuses 401, 402 and 429 each give their own clear message.
+5. With fake Step 5 questions that answer wrongly in round 1 and correctly in round 2, the loop ends with `fits` and `rounds: 2`. With one that never gets there, it stops after two rounds and four questions. The first confirmed fitting reply cancels the other question.
+6. A reading reply that is not JSON, a timeout, and the statuses 401, 402 and 429 each give their own clear message. A rules reply without usable JSON counts as no rule. One failed question is harmless if the other answers.
 7. The guess is always an item on which the rule gives a wrong answer and which is not on the page. The practice items are three different ones.
 8. When two rules fit the page, the guess separates them, and the child's answer drops the wrong one.
 
@@ -77,4 +79,6 @@ The sample pages work without a key, from recorded replies of Step 5. The page t
 
 ## Done when: part 3, the comparison
 
-A command `npm run bench` prints, for the same pages, how many next wrong answers are predicted with Step 5 and with a fixed list of textbook mistakes without Step 5. It writes the numbers to `bench/results.md`.
+`npm run bench` replays `bench/replies/` without a key or network, prints the comparison tables, and writes `bench/results.md`. With no saved replies it says so. `npm run bench:live` asks Step 5 and resumes interrupted runs; `npm run bench:try` asks about two pages and one photo. Replies are saved as they arrive, at most four requests run at once, and busy responses are waited out. Made-up replies exist only in `test/`.
+
+The final inputs are `bench/pages.json`, `bench/next.json`, `bench/photos.json`, and `bench/photos/*.jpg`. `bench/SEALED.md` records their SHA-256 sums so the comparison code is fixed before the final answer key arrives. Both sides see only the page: Step 5 runs the app's actual engine; the model-free side runs committed `bench/textbook.js` through the same check and thresholds. The score counts exact next wrong answers, separates common and unusual mistakes, audits no-rule/all-right claims, and reports photo reading errors and the uncorrected end-to-end photo score. Results include per-page and total time, tokens, and price at $1.00 per million input and $2.70 per million output tokens, thinking included.
