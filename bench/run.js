@@ -103,7 +103,7 @@ function liveQuestion(repliesDir, id, page, { apiKey, fetchImpl, retryDelayMs })
   };
 }
 
-async function replayReader(repliesDir) {
+function replayReader(repliesDir) {
   return async (photo) => {
     const image = `data:image/jpeg;base64,${(await readFile(path.join(repliesDir, '..', 'photos', `${photo.id}.jpg`))).toString('base64')}`;
     const record = await savedRecord(readPath(repliesDir, photo.id), readPrompt(image));
@@ -182,7 +182,10 @@ export async function runBenchmark({
       const options = { apiKey, fetchImpl: limitedFetch, retryDelayMs };
       const reading = await liveReader(repliesDir, options)(photo);
       const image = `data:image/jpeg;base64,${(await readFile(path.join(benchDir, 'photos', `${photo.id}.jpg`))).toString('base64')}`;
-      await diagnose({ items: reading.items, step5: liveQuestion(repliesDir, photo.id, { ...photo, image }, options) });
+      await diagnose({
+        items: reading.items,
+        step5: liveQuestion(repliesDir, photo.id, { ...photo, subject: reading.subject || photo.subject, image }, options)
+      });
     }
   }
 

@@ -197,6 +197,36 @@ test('busy responses are waited out in live mode', async () => {
   }
 });
 
+test('photo diagnosis uses the subject returned by the reading call', async () => {
+  const f = await fixture({ pageCount: 0, photoCount: 1 });
+  try {
+    const rule = { rules: [{ rule: 'Add two.', steps: [], js: 's=>{let p=s.split(" - ");return String(Number(p[0])-Number(p[1])+2);}' }], proposals: [] };
+    const prompts = [];
+    let calls = 0;
+    const fetchImpl = async (_, options) => {
+      calls += 1;
+      const body = JSON.parse(options.body);
+      if (body.response_format) {
+        const content = JSON.stringify({ name: '', subject: 'subject from reading', items: f.photos[0].items });
+        return new Response(JSON.stringify({ choices: [{ message: { content }, finish_reason: 'stop' }], usage: {} }), { status: 200 });
+      }
+      prompts.push(body.messages[1].content.find((part) => part.type === 'text').text);
+      return new Response(JSON.stringify({ choices: [{ message: { content: `\`\`\`json\n${JSON.stringify(rule)}\n\`\`\`` }, finish_reason: 'stop' }], usage: {} }), { status: 200 });
+    };
+    const live = await runBenchmark({ benchDir: f.benchDir, hashes: f.hashes, live: true, apiKey: 'test-key', fetchImpl });
+    assert.equal(live.incomplete.length, 0, live.incomplete.join('; '));
+    assert.equal(live.step5Photos.next.hit, 1);
+    assert.ok(prompts.every((prompt) => /Subject: subject from reading/.test(prompt)), prompts.join('\n---\n'));
+    const beforeReplay = calls;
+    const replay = await runBenchmark({ benchDir: f.benchDir, hashes: f.hashes, fetchImpl });
+    assert.equal(calls, beforeReplay);
+    assert.equal(replay.incomplete.length, 0);
+    assert.equal(replay.step5Photos.next.hit, 1);
+  } finally {
+    await rm(f.root, { recursive: true, force: true });
+  }
+});
+
 test('input hashes are verified before any scoring', async () => {
   const f = await fixture();
   try {

@@ -89,7 +89,11 @@ export async function scorePhotos({ photos, diagnose, read }) {
     let diagnosis;
     try {
       actual = await read(photo);
-      diagnosis = await diagnose({ ...photo, items: Array.isArray(actual?.items) ? actual.items : [] });
+      diagnosis = await diagnose({
+        ...photo,
+        subject: actual?.subject || photo.subject,
+        items: Array.isArray(actual?.items) ? actual.items : []
+      });
     } catch (error) {
       errors.push(`${photo.id}: ${error.message}`);
       continue;

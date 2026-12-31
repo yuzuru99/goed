@@ -346,3 +346,11 @@ The two single replies that failed: one said that everything is right about a pa
 - Reason: `AbortSignal.any` is absent from early Node 20 releases, URL pathnames are not Windows filesystem paths, and the reading call was supposed to stay as it was.
 - Test before: the portability test failed because the signal helper and separate timeout constants did not exist.
 - Test after: portability, HTTP cancellation, and client tests passed 22 of 22; final full-suite result is recorded below.
+
+## Final benchmark photo-path check
+
+- Task: make photo diagnosis use exactly the app's reading output and prove that a live photo run replays offline.
+- Changed: `bench/score.js` passes the reading call's subject into diagnosis; `bench/run.js` uses that subject for live photo questions and returns the replay reader function directly instead of an async Promise.
+- Reason: the app diagnoses with the subject Step 5 returned while reading, not the benchmark file's label, and scoring needs a callable reader rather than a Promise.
+- Test before: the new live-to-replay photo regression failed with `photo1: read is not a function`; the audit also found the subject-label mismatch.
+- Test after: the focused photo regression passed 1 of 1, including offline reuse with no extra requests; `npm test` passed 303 of 303.
