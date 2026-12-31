@@ -204,3 +204,9 @@
 - Changed: corrected the remaining singular-they case errors: “their rule”, “let them”, “tell them”, and “not them”. Removed the now-unused pronoun helpers.
 - Reason: the first language pass fixed gender assumptions but still used the subject form “they” where object or possessive forms were required.
 - Retest: the new copy regression failed on the four bad constructions and now passes. Read the rendered text of every reading, misfits, rule, flap, practice, and no-rule screen for all five samples at 390 and 1280 pixels; no gendered or mis-cased pronouns, undefined text, or name gaps remained. `npm test` passed 51 of 51 tests.
+
+## Part 2 second audit 2: readable misfit photos
+
+- Changed: replaced Noah’s estimated CSS crop with two exact cropped photos that include the complete question and answer. Uploaded photos now appear in a 250%-zoom, scrollable viewport so the adult can inspect the actual handwriting instead of a tiny whole page.
+- Reason: the old 39 + 37 crop cut off the answer, and an uploaded page was reduced to an unreadable thumbnail.
+- Retest: the new crop regression failed before the helper and assets existed and now passes. Chromium checked Noah and an uploaded page at 390 and 1280 pixels: both Noah crops contained the full question and answer, and uploaded photos rendered at least twice the viewport width with working scroll. `npm test` passed 53 of 53 tests.

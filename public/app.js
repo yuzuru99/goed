@@ -5,6 +5,7 @@ import { errorActions, normaliseReading } from './recovery.js';
 import { misfitContext } from './misfits.js';
 import { noRuleAdvice, whyExplanation } from './explanations.js';
 import { preparePhoto } from './photo.js';
+import { sampleMisfitPhoto } from './misfit-photo.js';
 
 const main = document.querySelector('#main');
 const live = document.querySelector('#live');
@@ -272,7 +273,7 @@ function renderMisfits() {
           const choices = String(item.maybe || '').match(/\d+/g) || [];
           const title = /second number/i.test(item.maybe || '') ? 'What is the second number?' : /answer/i.test(item.maybe || '') ? 'What is their answer?' : `What did ${escapeHtml(name)} write?`;
           return `<article class="panel misfit-card">
-            <div class="misfit-crop" role="img" aria-label="Close-up of ${escapeHtml(item.q)}" style="${cropStyle(readingIndex)}"></div>
+            ${misfitPhoto(item, readingIndex)}
             <div class="misfit-question"><p class="misfit-reading" aria-label="${escapeHtml(misfitContext(item))}"><span>${escapeHtml(item.q)}</span> <span>=</span> <span class="handwritten">${escapeHtml(item.a)}</span></p><h2>${title}</h2><div class="choice-list">
               ${choices.map((choice) => `<button class="choice" type="button" data-misfit="${index}" data-choice="${escapeHtml(choice)}">${escapeHtml(choice)}</button>`).join('')}
               <button class="choice" type="button" data-action="something-else" data-misfit="${index}">Something else</button>
@@ -293,16 +294,24 @@ function renderMisfits() {
     updateReading(item.q, { q: form.elements[0].value.trim(), a: form.elements[1].value.trim() });
     startDiagnosis();
   }));
+  main.querySelectorAll('.misfit-photo-scroll img').forEach((image) => image.addEventListener('load', positionMisfitPhotos, { once: true }));
+  requestAnimationFrame(positionMisfitPhotos);
   focusMain();
 }
 
-function cropStyle(index) {
-  if (state.sample !== 'noah' || index < 0) return `background-image:url('${state.sample ? `/samples/${state.sample}.jpg` : state.image}');background-size:cover;background-position:center`;
-  const column = index % 3;
-  const row = Math.floor(index / 3);
-  const left = column === 0 ? 0 : column === 1 ? -200 : -400;
-  const top = -20 - row * 180;
-  return `background-image:url('/samples/noah.jpg');background-size:600px auto;background-position:${left}px ${top}px`;
+function positionMisfitPhotos() {
+  main.querySelectorAll('.misfit-photo-scroll').forEach((viewport) => {
+    viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+    viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight) / 2;
+  });
+}
+
+function misfitPhoto(item, readingIndex) {
+  const exact = sampleMisfitPhoto(state.sample, item.q);
+  if (exact) {
+    return `<img class="misfit-sample-photo" src="${exact}" alt="Close-up of ${escapeHtml(item.q)} and the child’s answer">`;
+  }
+  return `<div class="misfit-photo-scroll" tabindex="0" role="group" aria-label="Zoomed homework photo. Scroll to inspect the handwriting." data-reading-index="${readingIndex}"><img src="${escapeHtml(state.image)}" alt="Zoomed homework photo"></div><p class="misfit-photo-hint">Scroll the photo to look closer.</p>`;
 }
 
 function updateReading(oldQuestion, changes) {
