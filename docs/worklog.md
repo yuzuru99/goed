@@ -34,3 +34,11 @@
 - Changed: no production code changes; recorded the final validation here.
 - Test before: the engine and route smoke tests were passing.
 - Test after: `npm ci && npm test` passed 21 of 21 tests with 0 failures; `npm ci` reported 0 vulnerabilities. `git diff --check` was clean, the working tree was clean, and the four commit messages contain no co-author lines. `uji/` and `design/` remain ignored and untracked.
+
+## Review fixes
+
+### 1. Real Step 5 response envelope
+
+- Test before: the new envelope test failed because `callStep5` returned `choices[0].message.content`'s envelope instead of the JSON object inside the message text.
+- Changed: parse the chat-completions envelope, require text content, and parse that text as JSON; updated successful fakes to use the real envelope shape.
+- Test after: `npm test` passed 22 of 22 tests.

@@ -4,17 +4,32 @@ import { callStep5 } from '../lib/step5.js';
 
 const request = { system: 'system', prompt: 'prompt' };
 
+const realReply = (value) => new Response(JSON.stringify({
+  choices: [{ message: { content: JSON.stringify(value) } }]
+}), { status: 200 });
+
 test('returns parsed JSON from Step 5', async () => {
   const result = await callStep5(request, {
     apiKey: 'test-key',
-    fetchImpl: async () => new Response(JSON.stringify({ ok: true }), { status: 200 })
+    fetchImpl: async () => realReply({ ok: true })
   });
   assert.deepEqual(result, { ok: true });
 });
 
+test('unwraps the real chat completions envelope', async () => {
+  const result = await callStep5(request, {
+    apiKey: 'test-key',
+    fetchImpl: async () => realReply({ name: 'Mia', items: [], subject: 'subtraction' })
+  });
+  assert.deepEqual(result, { name: 'Mia', items: [], subject: 'subtraction' });
+});
+
 test('non-JSON gets a clear message', async () => {
   await assert.rejects(
-    callStep5(request, { apiKey: 'test-key', fetchImpl: async () => new Response('not json', { status: 200 }) }),
+    callStep5(request, {
+      apiKey: 'test-key',
+      fetchImpl: async () => new Response(JSON.stringify({ choices: [{ message: { content: 'not json' } }] }), { status: 200 })
+    }),
     (error) => error.code === 'BAD_JSON' && /valid JSON/i.test(error.message)
   );
 });
@@ -45,7 +60,7 @@ test('one transient failure is retried', async () => {
     apiKey: 'test-key',
     fetchImpl: async () => ++calls === 1
       ? new Response('{}', { status: 429 })
-      : new Response(JSON.stringify({ ok: true }), { status: 200 })
+      : realReply({ ok: true })
   });
   assert.deepEqual(result, { ok: true });
   assert.equal(calls, 2);
