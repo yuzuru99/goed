@@ -41,7 +41,7 @@ export function replayQuestion(dir, id) {
     const file = replyPath(dir, id, request.round, options.question);
     const saved = await loadReply(file);
     const hash = requestHash(request);
-    if (saved) {
+    if (saved && !saved.cancelled) {
       if (saved.requestHash !== hash) throw Object.assign(new Error(`Saved reply ${path.basename(file)} does not match the current prompt. Run bench:live again.`), { code: 'STALE_REPLY' });
       if (saved.error) throw Object.assign(new Error(saved.error.message), { code: saved.error.code });
       return saved.reply;

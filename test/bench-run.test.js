@@ -224,6 +224,29 @@ test('live mode asks about two pages at the same time', async () => {
   }
 });
 
+test('a cancelled live question is saved and counted in the report', async () => {
+  const f = await fixture();
+  try {
+    const reply = { rules: [{ rule: 'Add two.', steps: [], js: 's=>{let p=s.split(" - ");return String(Number(p[0])-Number(p[1])+2);}' }], proposals: [] };
+    let calls = 0;
+    const result = await runBenchmark({
+      benchDir: f.benchDir, hashes: f.hashes, live: true, apiKey: 'test-key',
+      fetchImpl: async (_, options) => {
+        calls += 1;
+        if (calls === 1) {
+          return new Response(JSON.stringify({ choices: [{ message: { content: `\`\`\`json\n${JSON.stringify(reply)}\n\`\`\`` }, finish_reason: 'stop' }], usage: { prompt_tokens: 10, completion_tokens: 20 } }), { status: 200 });
+        }
+        return new Promise((_, reject) => options.signal.addEventListener('abort', () => reject(new DOMException('Stopped', 'AbortError')), { once: true }));
+      }
+    });
+    assert.equal(result.metrics.get('p1').cancelled, 1);
+    assert.match(result.markdown, /1 question was cancelled;.*may bill/i);
+    assert.match(await readFile(replyPath(f.repliesDir, 'p1', 1, 2), 'utf8'), /"cancelled": true/);
+  } finally {
+    await rm(f.root, { recursive: true, force: true });
+  }
+});
+
 test('photo diagnosis uses the subject returned by the reading call', async () => {
   const f = await fixture({ pageCount: 0, photoCount: 1 });
   try {

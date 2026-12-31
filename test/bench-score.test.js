@@ -165,3 +165,47 @@ test('the report names a page that went wrong on either side', () => {
   });
   assert.match(markdown, /\*\*p\*\*: Step 5 fits 1\/1\. Textbook none 0\/1/s);
 });
+
+test('the report opens with page outcomes and timing for both sides', () => {
+  const markdown = renderReport({
+    step5: {
+      pages: [
+        { id: 'rule', outcome: 'fits', hit: 2, total: 2, misses: [], elapsedMs: 900 },
+        { id: 'none', outcome: 'none', hit: 0, total: 1, misses: [], elapsedMs: 900 },
+        { id: 'right', outcome: 'right', hit: 0, total: 0, misses: [], elapsedMs: 900 }
+      ],
+      claims: [
+        { id: 'none', kind: 'no single rule', outcome: 'none', correct: true },
+        { id: 'right', kind: 'all right', outcome: 'right', correct: true }
+      ],
+      totals: { common: { hit: 2, total: 3 }, unusual: { hit: 0, total: 0 }, all: { hit: 2, total: 3 } }
+    },
+    textbook: {
+      pages: [
+        { id: 'rule', outcome: 'nearly', hit: 2, total: 2, misses: [], elapsedMs: 300 },
+        { id: 'none', outcome: 'unreadable', hit: 0, total: 1, misses: [], elapsedMs: 400 },
+        { id: 'right', outcome: 'right', hit: 0, total: 0, misses: [], elapsedMs: 500 }
+      ],
+      claims: [
+        { id: 'none', kind: 'no single rule', outcome: 'fits', correct: false },
+        { id: 'right', kind: 'all right', outcome: 'right', correct: true }
+      ],
+      totals: { common: { hit: 2, total: 3 }, unusual: { hit: 0, total: 0 }, all: { hit: 2, total: 3 } }
+    },
+    step5Photos: { pages: [], reading: { exact: 0, misread: 0, unsure: 0 }, next: { hit: 0, total: 0 } },
+    textbookPhotos: { pages: [], reading: { exact: 0, misread: 0, unsure: 0 }, next: { hit: 0, total: 0 } },
+    metrics: new Map([
+      ['rule', { elapsedMs: 1000, input: 0, output: 0, reasoning: 0, cancelled: 0 }],
+      ['none', { elapsedMs: 2000, input: 0, output: 0, reasoning: 0, cancelled: 0 }],
+      ['right', { elapsedMs: 500, input: 0, output: 0, reasoning: 0, cancelled: 1 }]
+    ]),
+    incomplete: []
+  });
+  assert.match(markdown, /## Overview[\s\S]*?Rule pages: every next answer predicted \| 1\/1 \| 1\/1/);
+  assert.match(markdown, /No-rule or all-right pages called correctly \| 2\/2 \| 1\/2/);
+  assert.match(markdown, /Median page time \| 1\.00 s \| 400 ms/);
+  assert.match(markdown, /Longest page time \| 2\.00 s \| 500 ms/);
+  assert.ok(markdown.indexOf('## Overview') < markdown.indexOf('Exact next wrong answers'));
+  assert.match(markdown, /1 question was cancelled;.*may bill/i);
+  assert.match(markdown, /The textbook list cannot read a photo, so it was given the perfect reading\./);
+});

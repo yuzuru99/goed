@@ -11,14 +11,48 @@ function usageTotals(metrics) {
     elapsedMs: sum.elapsedMs + item.elapsedMs,
     input: sum.input + item.input,
     output: sum.output + item.output,
-    reasoning: sum.reasoning + item.reasoning
-  }), { elapsedMs: 0, input: 0, output: 0, reasoning: 0 });
+    reasoning: sum.reasoning + item.reasoning,
+    cancelled: sum.cancelled + (item.cancelled || 0)
+  }), { elapsedMs: 0, input: 0, output: 0, reasoning: 0, cancelled: 0 });
+}
+
+function median(values) {
+  if (!values.length) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
+function pageTime(ms) {
+  return ms === null ? '—' : ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms} ms`;
+}
+
+function overview({ step5, textbook, step5Photos, textbookPhotos, metrics }) {
+  const rows = (side, photos) => [...side.pages, ...photos.pages];
+  const step5Rows = rows(step5, step5Photos);
+  const textbookRows = rows(textbook, textbookPhotos);
+  const perfectRules = (items) => {
+    const eligible = items.filter((row) => row.total > 0 && ['fits', 'nearly'].includes(row.outcome));
+    return `${eligible.filter((row) => row.hit === row.total).length}/${eligible.length}`;
+  };
+  const correctClaims = (claims) => `${claims.filter((claim) => claim.correct).length}/${claims.length}`;
+  const times = (items) => items.map((row) => row.elapsedMs).filter((value) => Number.isFinite(value));
+  const step5Times = step5Rows.map((row) => metrics.get(row.id)?.elapsedMs).filter(Number.isFinite);
+  return [
+    '## Overview', '',
+    '| Measure | Step 5 | Textbook |', '|---|---:|---:|',
+    `| Rule pages: every next answer predicted | ${perfectRules(step5Rows)} | ${perfectRules(textbookRows)} |`,
+    `| No-rule or all-right pages called correctly | ${correctClaims(step5.claims)} | ${correctClaims(textbook.claims)} |`,
+    `| Median page time | ${pageTime(median(step5Times))} | ${pageTime(median(times(textbookRows)))} |`,
+    `| Longest page time | ${pageTime(step5Times.length ? Math.max(...step5Times) : null)} | ${pageTime(times(textbookRows).length ? Math.max(...times(textbookRows)) : null)} |`, ''
+  ];
 }
 
 export function renderReport({ step5, textbook, step5Photos, textbookPhotos, metrics, incomplete, message }) {
   if (message) return `# Goed comparison\n\n${message}\n`;
   const lines = [
     '# Goed comparison', '',
+    ...overview({ step5, textbook, step5Photos, textbookPhotos, metrics }),
     'Exact next wrong answers. A page ending `none`, `right`, or `unreadable` predicts nothing.', '',
     '| Kind | Step 5 | Step 5 % | Textbook | Textbook % |',
     '|---|---:|---:|---:|---:|'
@@ -46,6 +80,7 @@ export function renderReport({ step5, textbook, step5Photos, textbookPhotos, met
     `| Marked unsure | ${step5Photos.reading.unsure} |`, '',
     '| End-to-end, uncorrected | Step 5 | Textbook |', '|---|---:|---:|',
     `| Next wrong answers | ${step5Photos.next.hit}/${step5Photos.next.total} (${percent(step5Photos.next.hit, step5Photos.next.total)}) | ${textbookPhotos.next.hit}/${textbookPhotos.next.total} (${percent(textbookPhotos.next.hit, textbookPhotos.next.total)}) |`, '',
+    'The textbook list cannot read a photo, so it was given the perfect reading.', '',
     '## Per-page time, tokens, and price', '',
     'Step 5 price uses $1.00 per million input and $2.70 per million output tokens, thinking included. Time is the saved request wall time; textbook time is local checking time.', '',
     '| Page | Step 5 outcome | Step 5 score | Step 5 seconds | Input tokens | Output tokens | Reasoning tokens | Step 5 price | Textbook outcome | Textbook score | Textbook ms |',
@@ -69,6 +104,7 @@ export function renderReport({ step5, textbook, step5Photos, textbookPhotos, met
   const totalPrice = allUsage.input / 1e6 + allUsage.output * 2.7 / 1e6;
   const textbookMs = [...textbook.pages, ...textbookPhotos.pages].reduce((sum, row) => sum + row.elapsedMs, 0);
   lines.push(`| **Total** | — | — | **${(allUsage.elapsedMs / 1000).toFixed(2)}** | **${allUsage.input}** | **${allUsage.output}** | **${allUsage.reasoning}** | **${money(totalPrice)}** | — | — | **${textbookMs}** |`, '',
+    `${allUsage.cancelled} ${allUsage.cancelled === 1 ? 'question was' : 'questions were'} cancelled; the service may bill tokens written before cancellation, which are not available in the saved replies.`, '',
     '## Every page that went wrong', '');
   let wrong = 0;
   const step5Rows = new Map([...step5.pages, ...step5Photos.pages].map((row) => [row.id, row]));

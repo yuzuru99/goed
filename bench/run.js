@@ -45,6 +45,7 @@ async function savedFiles(repliesDir) {
 
 function savedRecord(file, prompt) {
   return loadReply(file).then((record) => {
+    if (record?.cancelled) return null;
     if (record && record.requestHash !== requestHash(prompt)) {
       throw Object.assign(new Error(`Saved reply ${path.basename(file)} does not match the current prompt. Run bench:live again.`), { code: 'STALE_REPLY' });
     }
@@ -97,7 +98,8 @@ function liveQuestion(repliesDir, id, page, { apiKey, fetchImpl, retryDelayMs })
       await saveReply(file, { requestHash: requestHash(prompt), ...detail, startedAt, finishedAt: Date.now() });
       return detail.reply;
     } catch (error) {
-      if (error.name !== 'AbortError') await saveReply(file, { requestHash: requestHash(prompt), error: { code: error.code || 'STEP5', message: error.message }, startedAt, finishedAt: Date.now() });
+      if (error.name === 'AbortError') await saveReply(file, { requestHash: requestHash(prompt), cancelled: true, startedAt, finishedAt: Date.now() });
+      else await saveReply(file, { requestHash: requestHash(prompt), error: { code: error.code || 'STEP5', message: error.message }, startedAt, finishedAt: Date.now() });
       throw error;
     }
   };
@@ -151,7 +153,7 @@ async function pageMetrics(repliesDir, id, files) {
     sum.output += usage.completion_tokens || usage.output_tokens || 0;
     sum.reasoning += usage.completion_tokens_details?.reasoning_tokens || usage.reasoning_tokens || 0;
     return sum;
-  }, { elapsedMs, input: 0, output: 0, reasoning: 0 });
+  }, { elapsedMs, input: 0, output: 0, reasoning: 0, cancelled: records.filter((record) => record.cancelled).length });
 }
 
 export async function runBenchmark({
