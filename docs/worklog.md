@@ -131,3 +131,9 @@
 - Changed: added the rule explanation, worked example, answer flap, answer checking, two-rule elimination feedback, and practice navigation. The flap is a native keyboard-operated button, animates upwards around its top edge, and becomes instant under reduced motion. Updated Mia’s first proposal to the designed `83 - 57` guess and locked it with a sample regression.
 - Reason: the adult needs to see both the evidence for the rule and a concrete prediction that the child can confirm or disprove.
 - Retest: Chromium checked closed and open screens at 390, 820 and 1280 pixels with no horizontal overflow or page errors. Enter on the focused flap opened it, `34` produced “Mia wrote 34 too. The rule holds.”, Close restored the flap, and reduced motion reported a 0-second transition. Focused sample tests passed 5 of 5; the final full suite passed 34 of 34 tests.
+
+## Part 2, step 5: practice
+
+- Changed: added the three-question practice screen, count-up circles for close subtraction questions, a borrowing explanation, and print/restart actions. Added a print-only sheet containing just the three questions and blank answer lines. Updated Mia’s proposals to the designed practice set and locked the questions and answer keys with sample assertions.
+- Reason: the child needs to discover the missing step without being told the answer, while the adult needs a clean page to print.
+- Retest: Chromium walked Mia through the flap to practice at 390, 820 and 1280 pixels with no horizontal overflow or page errors. Count-up circles and all three designed questions were visible. The print button called `window.print`; print-media emulation exposed exactly three question lines and no rule answers, count-up help, or feedback. `npm test` passed 34 of 34 tests.

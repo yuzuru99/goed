@@ -22,6 +22,8 @@ for (const [name, outcome] of Object.entries(expected)) {
     assert.equal(result.outcome, outcome);
     if (name === 'mia') {
       assert.deepEqual(result.guess, { q: '83 - 57', child: '34', right: '26' });
+      assert.deepEqual(result.practice.map((item) => item.q), ['60 - 58', '52 - 49', '43 - 39']);
+      assert.deepEqual(result.practice.map((item) => item.right), ['2', '3', '4']);
     }
     if (name === 'ada') {
       assert.equal(sample.replies[0].slip ?? null, null);

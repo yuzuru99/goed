@@ -93,6 +93,7 @@ main.addEventListener('click', async (event) => {
   if (button.dataset.action === 'show-rule') return renderRule();
   if (button.dataset.action === 'back-reading') return renderReading();
   if (button.dataset.action === 'practice') return renderPractice();
+  if (button.dataset.action === 'print') return window.print();
   if (button.dataset.action === 'home' || button.dataset.action === 'cancel') {
     stopChecking();
     focusMain();
@@ -185,6 +186,10 @@ function renderReading() {
 }
 
 function pronoun(name) {
+  return ['Mia', 'Ada'].includes(name) ? 'her' : 'his';
+}
+
+function possessive(name) {
   return ['Mia', 'Ada'].includes(name) ? 'her' : 'his';
 }
 
@@ -362,7 +367,53 @@ function closeFlap() {
 }
 
 function renderPractice() {
-  main.innerHTML = '<section class="panel"><h1>Practice screen</h1><p>Next: three questions and a print-only page.</p></section>';
+  const { name } = state.reading;
+  const practice = state.diagnosis.practice;
+  const countUp = practice.length === 3 && practice.every((item) => countUpSteps(item).length);
+  document.title = `Practice for ${name} — Goed`;
+  printSheet.innerHTML = `<h1>Practice for ${escapeHtml(name)}</h1>${practice.map((item) => `<p class="print-question">${escapeHtml(item.q)} =</p>`).join('')}`;
+  main.innerHTML = `
+    <section aria-labelledby="practice-title">
+      <h1 id="practice-title">Three questions ${pronoun(name)} rule cannot survive</h1>
+      <p class="lede">${countUp ? `The two numbers are close together, so ${escapeHtml(name)} can check by counting up. Let ${pronoun(name)} find out that ${possessive(name)} answer is far too big. Do not tell ${pronoun(name)} first.` : `Let ${escapeHtml(name)} try these three questions. Each one exposes a different part of the rule. Do not give the answers first.`}</p>
+      <div class="panel practice-panel">
+        ${practice.map((item) => `<article class="practice-row">
+          <div class="practice-question">${escapeHtml(item.q)}</div>
+          <div class="practice-rule">${pronoun(name)[0].toUpperCase() + pronoun(name).slice(1)} rule gives <span class="handwritten">${escapeHtml(item.child)}</span></div>
+          <div class="practice-check">${countUp ? countUpMarkup(item) : `<p>${escapeHtml(item.notice)}</p>`}</div>
+        </article>`).join('')}
+      </div>
+      <div class="practice-footer"><p>${whyText(practice.find((item) => {
+    const parts = item.q.match(/^(\d+)\s*-\s*(\d+)$/);
+    return parts && Number(parts[1]) % 10 < Number(parts[2]) % 10;
+  }) || practice[0])}</p><div class="button-row"><button class="button" type="button" data-action="print">Print a page for ${escapeHtml(name)}</button><button class="button button-light" type="button" data-action="home">Check another page</button></div></div>
+    </section>`;
+  focusMain();
+}
+
+function countUpSteps(item) {
+  const match = item.q.match(/^(\d+)\s*-\s*(\d+)$/);
+  if (!match) return [];
+  const start = Number(match[2]);
+  const end = Number(match[1]);
+  if (end < start || end - start > 12) return [];
+  return Array.from({ length: end - start }, (_, index) => start + index + 1);
+}
+
+function countUpMarkup(item) {
+  const match = item.q.match(/^(\d+)\s*-\s*(\d+)$/);
+  return `<span>Count up from ${escapeHtml(match[2])}:</span><div class="count-up">${countUpSteps(item).map((number) => `<span>${number}</span>`).join('')}</div><span>That is ${escapeHtml(localAnswer(item.q))}.</span>`;
+}
+
+function whyText(item) {
+  const match = item?.q.match(/^(\d+)\s*-\s*(\d+)$/);
+  if (match && Number(match[1]) % 10 < Number(match[2]) % 10) {
+    const tens = Math.floor(Number(match[1]) / 10);
+    const ones = Number(match[1]) % 10;
+    const onesToTake = Number(match[2]) % 10;
+    return `When ${state.reading.name} asks why, put out ${tens} tens and ${ones} ones. To take away ${onesToTake} ${onesToTake === 1 ? 'one' : 'ones'} ${state.reading.name} has to swap a ten first. That is the step missing from ${possessive(state.reading.name)} rule.`;
+  }
+  return `When ${state.reading.name} asks why, use the notice beside the question and work through one step together.`;
 }
 
 function renderOutcome() {
