@@ -84,3 +84,9 @@
 - Test before: Noah's misfits both said only “This reading is uncertain”, and the rule prompt dropped the photo.
 - Changed: ask Step 5 for alternative readings as text, preserve those strings in `maybe`, pass the photo into rule feedback, and record Noah's useful alternatives in the sample.
 - Test after: `npm test` passed 29 of 29 tests; Noah now offers “21 or 27” and “616 or 1016”.
+
+### 9. Verify proposed answer keys
+
+- Test before: the new answer-key test accepted `52 - 38 = 15`; it also covered a wrong decimal key and a wrong clock key.
+- Changed: calculate right answers locally for integer and decimal `+`, `-`, and `x`, plus clock-time addition, and replace Step 5's key when parsing succeeds.
+- Test after: `npm test` passed 30 of 30 tests; the three bad keys were corrected to `14`, `0.3`, and `2:10`.

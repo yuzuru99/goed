@@ -53,3 +53,20 @@ test('equivalent wordings still produce a guess and practice', async () => {
   assert.equal(result.practice.length, 3);
   assert.deepEqual(result.separates, ['5', '5']);
 });
+
+test('arithmetic proposal keys are corrected by our own calculation', async () => {
+  const cases = [
+    ['52 - 38', '15', '14'],
+    ['0.1 + 0.2', '0.4', '0.3'],
+    ['1:50 + 20', '1:70', '2:10']
+  ];
+  for (const [q, wrongRight, expectedRight] of cases) {
+    const result = await pickQuestions({
+      pageItems: [{ q: '9 + 9', a: '18' }],
+      candidates: [{ js: 's=>"wrong"' }],
+      proposals: [{ q, right: wrongRight, notice: 'Check the answer.' }]
+    });
+    assert.equal(result.guess.right, expectedRight);
+    assert.notEqual(result.guess.child, result.guess.right);
+  }
+});
